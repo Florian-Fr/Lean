@@ -6,10 +6,10 @@ unset LEAN_PATH
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
 lake env lean --version
 lake build OptimalBrouwer
-lake env lean -DwarningAsError=true Audit.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true Audit.lean
 (
   cd ../../lib
-  lake env lean -DwarningAsError=true Audit/WeightedVariance.lean
+  lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true Audit/WeightedVariance.lean
 )
 while IFS= read -r module; do
   lake env "${LEANCHECKER:-leanchecker}" -v "$module"

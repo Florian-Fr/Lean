@@ -12,9 +12,9 @@ echo "Toolchain"
 lake env lean --version
 lake build TopologicalFLM
 echo "Declarations and transitive axioms"
-lake env lean -DwarningAsError=true Audit.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true Audit.lean
 echo "Running the small computational examples"
-lake env lean -DwarningAsError=true Examples.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true Examples.lean
 echo "Replaying the paper's modules through Lean's kernel"
 # Use a separate process for each module to limit peak memory. The root module `TopologicalFLM`
 # only re-exports imports (leanchecker segfaults on modules without declarations of their own), so
@@ -22,6 +22,6 @@ echo "Replaying the paper's modules through Lean's kernel"
 lake env bash -eu -c '
   find TopologicalFLM -name "*.lean" |
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
+    xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" "${LEANCHECKER:-leanchecker}" -v
 '
 echo "Paper verification passed."

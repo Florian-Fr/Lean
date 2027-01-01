@@ -11,8 +11,8 @@ echo "Toolchain"
 lake env lean --version
 lake build HausdorffGH
 echo "Declarations and transitive axioms"
-lake env lean -DwarningAsError=true Audit.lean
-lake env lean -DwarningAsError=true ../../lib/Audit/GromovHausdorff.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true Audit.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true ../../lib/Audit/GromovHausdorff.lean
 echo "Replaying the modules through Lean's kernel"
 modules=(
   PaperLib.Topology.Homotopy.SectionalCategory
@@ -46,7 +46,7 @@ for module in "${modules[@]}"; do
   fi
 done
 echo "Functorial nerve lemma: library audit and kernel replay"
-lake env lean -DwarningAsError=true ../../lib/Audit/NerveFunctorial.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true ../../lib/Audit/NerveFunctorial.lean
 nerve_modules=(
   PaperLib.AlgebraicTopology.SingularHomology.MappingCone
   PaperLib.AlgebraicTopology.FundamentalGroup.Cone
@@ -71,9 +71,9 @@ for module in "${nerve_modules[@]}"; do
   fi
 done
 echo "Riemannian geometry, Section 7 and the flat torus: library audits and kernel replay"
-lake env lean -DwarningAsError=true ../../lib/Audit/Riemannian.lean
-lake env lean -DwarningAsError=true ../../lib/Audit/JungModel.lean
-lake env lean -DwarningAsError=true ../../lib/Audit/FlatTorus.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true ../../lib/Audit/Riemannian.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true ../../lib/Audit/JungModel.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true ../../lib/Audit/FlatTorus.lean
 riemann_modules=(
   TopComb.Riemannian.Convexity
   TopComb.Riemannian.ConvexContractible

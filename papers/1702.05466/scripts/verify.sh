@@ -15,11 +15,11 @@ mapfile -t volovikov_modules < <(
 )
 lake --wfail build AffineTverbergType "${volovikov_modules[@]/#/+}"
 echo "Declarations and transitive axioms"
-lake env lean -DwarningAsError=true Audit.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true Audit.lean
 echo "Chessboard library declarations and transitive axioms"
-lake env lean -DwarningAsError=true ../../lib/Audit/Chessboard.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true ../../lib/Audit/Chessboard.lean
 echo "Volovikov library declarations and transitive axioms"
-lake env lean -DwarningAsError=true ../../lib/Audit/VolovikovSphere.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true ../../lib/Audit/VolovikovSphere.lean
 echo "Replaying the paper, chessboard, and Volovikov modules through Lean's kernel"
 # Use a separate process for each module to limit peak memory. The root module
 # `AffineTverbergType` only re-exports imports and has no declarations of its own, so it is
@@ -30,6 +30,6 @@ lake env bash -eu -c '
     find ../../lib/TopComb/Combinatorics/Chessboard -name "*.lean" |
       sed -e "s|../../lib/||"; } |
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
+    xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" "${LEANCHECKER:-leanchecker}" -v
 ' _ "${volovikov_modules[@]}"
 echo "Paper verification passed."

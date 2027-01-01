@@ -14,9 +14,9 @@ lake env lean --version
 echo "Build"
 lake --wfail build RamosCounterexamples
 echo "Declarations and transitive axioms"
-lake env lean -DwarningAsError=true Audit.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true Audit.lean
 echo "Library declarations and transitive axioms (phase retrieval)"
-lake env lean -DwarningAsError=true ../../lib/Audit/PhaseRetrieval.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true ../../lib/Audit/PhaseRetrieval.lean
 echo "Replaying the paper's modules through Lean's kernel"
 # Use a separate process for each module to limit peak memory. The root module
 # `RamosCounterexamples` only re-exports imports and has no declarations of its own, so it is
@@ -24,7 +24,7 @@ echo "Replaying the paper's modules through Lean's kernel"
 lake env bash -euo pipefail -c '
   find RamosCounterexamples -type f -name "*.lean" |
     sed -e "s/\.lean$//" -e "s|/|.|g" | LC_ALL=C sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
+    xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" "${LEANCHECKER:-leanchecker}" -v
 '
 echo "Replaying the library modules for Corollary 5.1 through Lean's kernel"
 # The bounds of Blagojević, Frick, Haase and Ziegler: the D₄ obstruction (`Index/Dihedral`), the
@@ -40,6 +40,6 @@ lake env bash -euo pipefail -c '
     echo TopComb/PhaseRetrieval/GenericConverse.lean
     echo TopComb/PhaseRetrieval/GenericTopology.lean
   } | sed -e "s/\.lean$//" -e "s|/|.|g" | LC_ALL=C sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
+    xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" "${LEANCHECKER:-leanchecker}" -v
 '
 echo "Paper verification passed."

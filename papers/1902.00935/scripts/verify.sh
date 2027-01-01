@@ -11,14 +11,14 @@ echo "Toolchain"
 lake env lean --version
 lake --wfail build StiefelBU
 echo "Declarations and transitive axioms"
-lake env lean -DwarningAsError=true Audit.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true Audit.lean
 echo "Replaying the paper's modules through Lean's kernel"
 # Use a separate process for each module to limit peak memory. The root module
 # `StiefelBU` only re-exports imports and has no declarations of its own, so it is skipped.
 lake env bash -eu -c '
   find StiefelBU -name "*.lean" |
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
+    xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" "${LEANCHECKER:-leanchecker}" -v
 '
 # Library modules for the paper's results: the Ramos parity, the equivariant extension on Stiefel
 # manifolds, hemisphere coordinates and the degree parity, local indices, equivariant avoidance,
@@ -48,9 +48,9 @@ lib_modules=(
 lake --wfail build "${lib_modules[@]/#/+}"
 echo "Library declarations and transitive axioms"
 for audit in BoundaryDegree Ramos RamosDegree RegularLevel; do
-  lake env lean -DwarningAsError=true "../../lib/Audit/$audit.lean"
+  lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true "../../lib/Audit/$audit.lean"
 done
 echo "Replaying the library modules through Lean's kernel"
 printf '%s\n' "${lib_modules[@]}" |
-  lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
+  lake env xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" "${LEANCHECKER:-leanchecker}" -v
 echo "Paper verification passed."

@@ -10,7 +10,7 @@ echo "Toolchain"
 lake env lean --version
 lake build ConstrainedBarycenters
 echo "Declarations and transitive axioms"
-lake env lean -DwarningAsError=true Audit.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true Audit.lean
 echo "Replaying the paper's modules through Lean's kernel"
 # One process per module, to limit peak memory. The root module `ConstrainedBarycenters` only
 # re-exports imports and has no declarations of its own, so it is skipped.

@@ -11,13 +11,13 @@ echo "Toolchain"
 lake env lean --version
 lake build RandomComplexTorsion
 echo "Declarations and transitive axioms"
-lake env lean -DwarningAsError=true Audit.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true Audit.lean
 echo "Replaying the library modules of this package through Lean's kernel"
 # Use a separate process for each module to limit peak memory. The root module
 # `RandomComplexTorsion` only re-exports imports and has no declarations of its own, so it is skipped.
 lake env bash -euo pipefail -c '
   (cd ../../lib && find TopComb/Probability/RandomGraph -type f \( -name "Torsion*.lean" -o -name "PentagonPattern.lean" \)) |
     sed -e "s/\.lean$//" -e "s|/|.|g" | LC_ALL=C sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
+    xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" "${LEANCHECKER:-leanchecker}" -v
 '
 echo "Verification passed."

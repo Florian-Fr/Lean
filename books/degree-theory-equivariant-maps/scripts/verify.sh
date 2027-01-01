@@ -10,13 +10,13 @@ lake env lean --version
 lake --wfail build KushkuleyBalanov
 echo "Declarations and transitive axioms"
 for audit in Audit*.lean ../../lib/Audit/KushkuleyBalanov*.lean; do
-  lake env lean -DautoImplicit=false -DwarningAsError=true "$audit"
+  lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true "$audit"
 done
 echo "Replaying the book and library modules through Lean's kernel"
 lake env bash -euo pipefail -c '
   {
     find KushkuleyBalanov -name "*.lean" | sed -e "s/\.lean$//" -e "s|/|.|g"
     sed -n "s/^import \\(TopComb\\..*\\)$/\\1/p" ../../lib/Audit/KushkuleyBalanov*.lean
-  } | sort -u | xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
+  } | sort -u | xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" "${LEANCHECKER:-leanchecker}" -v
 '
 echo "Package verification passed."

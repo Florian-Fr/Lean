@@ -19,7 +19,7 @@ lean --version
 echo "Declarations and transitive axioms"
 lean -DautoImplicit=false -DwarningAsError=true Audit.lean
 echo "Replaying the paper modules through Lean's kernel"
-printf '%s\n' "$@" | xargs -n 1 -P "${REPLAY_JOBS:-1}" \
+printf '%s\n' "$@" | xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" \
     sh -c 'if [ -n "${LEANCHECKER:-}" ]; then exec "$LEANCHECKER" -v "$1"; fi; DRAWABLE_REPLAY_MODULE="$1" lean KernelReplay.lean' _
 VERIFY
 echo "Vendored Jordan curve theorem: build and kernel replay"
@@ -29,7 +29,7 @@ lake build PaperLib.Combinatorics.GraphMinor.RobertsonSeymour.Surface.Jordan
 lake env bash -euo pipefail -c '
   (cd ../../lib/Vendor && find PaperLib/Combinatorics/GraphMinor/RobertsonSeymour -name "*.lean") |
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" \
+    xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" \
       sh -c "if [ -n \"\${LEANCHECKER:-}\" ]; then exec \"\$LEANCHECKER\" -v \"\$1\"; fi; DRAWABLE_REPLAY_MODULE=\"\$1\" lean KernelReplay.lean" _
 '
 echo "Paper verification passed."

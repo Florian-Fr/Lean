@@ -11,7 +11,7 @@ echo "Toolchain"
 lake env lean --version
 lake build VietorisThickenings
 echo "Declarations and transitive axioms"
-lake env lean -DwarningAsError=true Audit.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true Audit.lean
 echo "Replaying the modules of the results through Lean's kernel"
 # Use a separate process for each module to limit peak memory. The root module
 # `VietorisThickenings` only re-exports imports and has no declarations of its own.

@@ -11,7 +11,7 @@ echo "Toolchain"
 lake env lean --version
 lake build RandomThresholds
 echo "Declarations and transitive axioms"
-lake env lean -DwarningAsError=true Audit.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true Audit.lean
 echo "Replaying the package's modules through Lean's kernel"
 # Use a separate process for each module to limit peak memory. The root module
 # `RandomThresholds` only re-exports imports and has no declarations of its own, so it is
@@ -19,6 +19,6 @@ echo "Replaying the package's modules through Lean's kernel"
 lake env bash -euo pipefail -c '
   find RandomThresholds -type f -name "*.lean" |
     sed -e "s/\.lean$//" -e "s|/|.|g" | LC_ALL=C sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
+    xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" "${LEANCHECKER:-leanchecker}" -v
 '
 echo "Verification passed."

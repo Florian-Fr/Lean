@@ -21,7 +21,7 @@ lean -DautoImplicit=false -DwarningAsError=true Audit.lean
 echo "Constraint-map library audit"
 lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/BlockConstraint.lean
 echo "Replaying the paper and constraint-map library modules through Lean's kernel"
-printf '%s\n' "$@" | xargs -n 1 -P "${REPLAY_JOBS:-1}" \
+printf '%s\n' "$@" | xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" \
     sh -c 'if [ -n "${LEANCHECKER:-}" ]; then exec "$LEANCHECKER" -v "$1"; fi; FAIR_SPLITTINGS_REPLAY_MODULE="$1" lean KernelReplay.lean' _
 echo "Paper verification passed."
 VERIFY

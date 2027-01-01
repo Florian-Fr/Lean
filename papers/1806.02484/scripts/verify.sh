@@ -12,9 +12,9 @@ echo "Build"
 lake --wfail build SplittingLoops
 
 echo "Paper declarations and transitive axioms"
-lake env lean -DwarningAsError=true Audit.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true Audit.lean
 echo "Cyclic obstruction library declarations and transitive axioms"
-lake env lean -DwarningAsError=true ../../lib/Audit/CyclicObstruction.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true ../../lib/Audit/CyclicObstruction.lean
 
 echo "Replaying the paper and cyclic obstruction modules through Lean's kernel"
 # Each module is replayed in a separate process. SplittingLoops only re-exports imports.
@@ -35,6 +35,6 @@ lake env bash -euo pipefail -c '
       TopComb.Necklace.ColoredCyclic
   } |
     LC_ALL=C sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
+    xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" "${LEANCHECKER:-leanchecker}" -v
 '
 echo "Paper verification passed."

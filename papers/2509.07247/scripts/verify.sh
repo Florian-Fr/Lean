@@ -11,18 +11,18 @@ echo "Toolchain"
 lake env lean --version
 lake --wfail build FanCovering
 echo "Declarations and transitive axioms"
-lake env lean -DautoImplicit=false -DwarningAsError=true Audit.lean
-lake env lean -DautoImplicit=false -DwarningAsError=true AuditSignedClosedSets.lean
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/Crosspolytope.lean
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/MomentRadon.lean
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/LabelingComplex.lean
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/KneserBoxComplex.lean
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/TopologicalHall.lean
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/HalfSpace.lean
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/JoinSphere.lean
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/Staircase.lean
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/AntipodalCoincidence.lean
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/BorsukDegree.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true Audit.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true AuditSignedClosedSets.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/Crosspolytope.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/MomentRadon.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/LabelingComplex.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/KneserBoxComplex.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/TopologicalHall.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/HalfSpace.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/JoinSphere.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/Staircase.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/AntipodalCoincidence.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/BorsukDegree.lean
 echo "Replaying the paper's modules through Lean's kernel"
 modules=(
   TopComb.Tverberg.Constraints.Crosspolytope

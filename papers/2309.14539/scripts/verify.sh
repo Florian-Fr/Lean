@@ -9,15 +9,15 @@ echo "Toolchain"
 lake env lean --version
 lake build ColorfulBU
 echo "Declarations and transitive axioms"
-lake env lean -DwarningAsError=true Audit.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true Audit.lean
 for audit in BorsukUlam SignedMatching HalfSpace JoinSphere BorsukDegree; do
-  lake env lean -DwarningAsError=true "../../lib/Audit/$audit.lean"
+  lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true "../../lib/Audit/$audit.lean"
 done
 echo "Replaying the paper's modules through Lean's kernel"
 lake env bash -eu -c '
   find ColorfulBU -name "*.lean" |
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
+    xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" "${LEANCHECKER:-leanchecker}" -v
 '
 echo "Replaying the supporting library modules through Lean's kernel"
 for module in TopComb.BorsukUlamSurjective TopComb.Combinatorics.SignedMatching \

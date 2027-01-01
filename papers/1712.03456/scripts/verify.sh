@@ -17,8 +17,8 @@ lake build ErdosKneser TopComb.Kneser.Greedy TopComb.Kneser.Sarkaria TopComb.Kne
   TopComb.Kneser.KrizWidth TopComb.Kneser.StableConjecture TopComb.Kneser.SchrijverCritical \
   TopComb.Kneser.SphereKneser
 echo "Declarations and transitive axioms"
-lake env lean -DwarningAsError=true Audit.lean
-lake env lean -DwarningAsError=true ../../lib/Audit/Kneser.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true Audit.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true ../../lib/Audit/Kneser.lean
 echo "Replaying the paper's modules through Lean's kernel"
 # One process per module, to limit peak memory. The root module `ErdosKneser` only re-exports
 # imports and has no declarations of its own, so it is skipped.

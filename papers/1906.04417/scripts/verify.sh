@@ -7,11 +7,11 @@ unset LEAN_PATH
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
 lake env lean --version
 lake build NonlinearLL
-lake env lean -DwarningAsError=true Audit.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true Audit.lean
 (
   cd ../../lib
-  lake env lean -DwarningAsError=true Audit/MotionPlanning.lean
-  lake env lean -DwarningAsError=true Audit/HobbyRice.lean
+  lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true Audit/MotionPlanning.lean
+  lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true Audit/HobbyRice.lean
 )
 # Each invocation checks one module and limits peak memory. Dependencies are
 # kernel-checked at their own package boundary; no native_decide is used here.

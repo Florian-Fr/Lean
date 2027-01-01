@@ -11,7 +11,7 @@ echo "Toolchain"
 lake env lean --version
 lake --wfail build NeuralCodes
 echo "Declarations and transitive axioms"
-lake env lean -DautoImplicit=false -DwarningAsError=true Audit.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true Audit.lean
 echo "Replaying the paper's modules through Lean's kernel"
 # Use a separate process for each module to limit peak memory. The root module
 # `NeuralCodes` only re-exports imports and has no declarations of its own, so it is
@@ -19,6 +19,6 @@ echo "Replaying the paper's modules through Lean's kernel"
 lake env bash -eu -o pipefail -c '
   find NeuralCodes -name "*.lean" |
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
+    xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" "${LEANCHECKER:-leanchecker}" -v
 '
 echo "Paper verification passed."

@@ -12,7 +12,7 @@ echo "Toolchain"
 lake env lean --version
 lake --wfail build FairDivisionKKM
 echo "Declarations and transitive axioms"
-lake env lean -DwarningAsError=true Audit.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true Audit.lean
 echo "Replaying the paper's modules and the library necklace modules through Lean's kernel"
 # Use a separate process for each module to limit peak memory. The root module
 # `FairDivisionKKM` only re-exports imports and has no declarations of its own, so it is
@@ -28,7 +28,7 @@ lake env bash -euo pipefail -c '
       TopComb.Necklace.BeadRounding
   } |
     LC_ALL=C sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
+    xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" "${LEANCHECKER:-leanchecker}" -v
 '
 echo "Replaying the library modules behind Theorem 2.2 through Lean's kernel"
 # The equipartitions of masses (`MassPartition/Masses`, `MassPartition/TestMap`) and the bounds of
@@ -43,7 +43,7 @@ lake env bash -euo pipefail -c '
     echo TopComb/MassPartition/TwoHyperplanes.lean
     echo TopComb/MassPartition/Masses.lean
   } | sed -e "s/\.lean$//" -e "s|/|.|g" | LC_ALL=C sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
+    xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" "${LEANCHECKER:-leanchecker}" -v
 '
 echo "Replaying the library modules behind Theorem 2.2 for k = 3 through Lean's kernel"
 # The values Δ(2, 3) = 5 and Δ(4, 3) = 10 of arXiv:1509.02959 (`MassPartition/OddEquiparting`): the
@@ -58,7 +58,7 @@ lake env bash -euo pipefail -c '
       echo "TopComb.Combinatorics.$m"
     done
     echo TopComb.MassPartition.OddEquiparting
-  } | LC_ALL=C sort | xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
+  } | LC_ALL=C sort | xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" "${LEANCHECKER:-leanchecker}" -v
 '
 echo "Replaying the library modules behind Theorem 4.1 through Lean's kernel"
 # Pebble families of polytopes (`Polytope/Pebbles`), the polytopal Sperner lemma of De Loera,
@@ -66,7 +66,7 @@ echo "Replaying the library modules behind Theorem 4.1 through Lean's kernel"
 lake env bash -euo pipefail -c '
   printf "%s\n" TopComb.FairDivision.Interpolation TopComb.Polytope.Pebbles \
       TopComb.Polytope.Sperner |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
+    xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" "${LEANCHECKER:-leanchecker}" -v
 '
 echo "Replaying the library modules of Section 4 through Lean's kernel"
 # The library modules on pseudomanifolds that the results of Section 4 use; the rest of the
@@ -80,7 +80,7 @@ lake env bash -euo pipefail -c '
     TopComb.Combinatorics.Pseudomanifold.PathFollowing \
     TopComb.Combinatorics.Pseudomanifold.Stacking \
     TopComb.Combinatorics.Pseudomanifold.Rainbow |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
+    xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" "${LEANCHECKER:-leanchecker}" -v
 '
 echo "Replaying the library modules behind Theorems 4.2 and 4.4 through Lean's kernel"
 # Combinatorial spheres as pseudomanifolds and their subdivisions of the boundary of a simplex,
@@ -116,6 +116,6 @@ lake env bash -euo pipefail -c '
     PaperLib.Order.Interval.Intermediate \
     PaperLib.Order.Interval.ShellablePoset \
     PaperLib.Order.SpecialMatching.Basic |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
+    xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" "${LEANCHECKER:-leanchecker}" -v
 '
 echo "Paper verification passed."

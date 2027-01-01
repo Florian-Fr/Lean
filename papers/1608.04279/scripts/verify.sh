@@ -12,10 +12,10 @@ echo "Toolchain"
 lake env lean --version
 lake --wfail build ReayThrackles
 echo "Declarations and transitive axioms"
-lake env lean -DwarningAsError=true Audit.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true Audit.lean
 echo "Supporting library audits"
 for area in Reay ThrackleIncidence; do
-  lake env lean -DwarningAsError=true "../../lib/Audit/$area.lean"
+  lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true "../../lib/Audit/$area.lean"
 done
 echo "Replaying the modules through Lean's kernel"
 # Use a separate process for each module to limit peak memory. The root module
@@ -31,6 +31,6 @@ lib_modules=(
 lake env bash -eu -c '
   { printf "%s\n" "$@"
     find ReayThrackles -name "*.lean" | sed -e "s/\.lean$//" -e "s|/|.|g" | sort; } |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
+    xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" "${LEANCHECKER:-leanchecker}" -v
 ' _ "${lib_modules[@]}"
 echo "Paper verification passed."

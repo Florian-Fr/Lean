@@ -9,9 +9,9 @@ echo "Toolchain"
 lake env lean --version
 lake build TverbergConstraints
 echo "Declarations and transitive axioms"
-lake env lean -DwarningAsError=true Audit.lean
-lake env lean -DwarningAsError=true AuditTypeBNumber.lean
-lake env lean -DwarningAsError=true ../../lib/Audit/TverbergConstraints.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true Audit.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true AuditTypeBNumber.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true ../../lib/Audit/TverbergConstraints.lean
 echo "Replaying the shared and paper modules through Lean's kernel"
 # Use one exact proof-module name per process: leanchecker starts concurrent
 # import tasks for all modules matching a prefix, which can exhaust memory.

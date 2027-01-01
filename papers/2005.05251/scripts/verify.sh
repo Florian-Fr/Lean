@@ -12,11 +12,11 @@ lake env lean --version
 lake --wfail build BeyondPrimePowers
 lake build TopComb.Volovikov.FreeRepresentation
 echo "Declarations and transitive axioms"
-lake env lean -DautoImplicit=false -DwarningAsError=true Audit.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true Audit.lean
 echo "Shared declarations and transitive axioms (join test map audit)"
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/JoinTestMap.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/JoinTestMap.lean
 echo "Shared declarations and transitive axioms (planar winding audit)"
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/PlanarWinding.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/PlanarWinding.lean
 echo "Replaying the paper's modules and the join test map through Lean's kernel"
 modules=(
   TopComb.Tverberg.JoinTestMap
@@ -52,6 +52,6 @@ modules=(
 )
 # The root module contains imports only. Each declaration-bearing module is replayed separately.
 printf '%s\n' "${modules[@]}" |
-  lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" \
+  lake env xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" \
     sh -c 'if [ -n "${LEANCHECKER:-}" ]; then exec "$LEANCHECKER" -v "$1"; fi; BEYOND_PRIME_POWERS_REPLAY_MODULE="$1" lean KernelReplay.lean' _
 echo "arXiv:2005.05251 verification passed."

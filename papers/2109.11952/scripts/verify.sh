@@ -12,8 +12,8 @@ echo "Toolchain"
 lake env lean --version
 lake build FreeAbelianPi1
 echo "Declarations and transitive axioms"
-lake env lean -DwarningAsError=true Audit.lean
-lake env lean -DwarningAsError=true ../../lib/Audit/Presentations.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true Audit.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true ../../lib/Audit/Presentations.lean
 echo "Replaying the modules through Lean's kernel"
 # Use a separate process for each module to limit peak memory. The root module
 # `FreeAbelianPi1` only re-exports imports and has no declarations of its own, so it is
@@ -32,6 +32,6 @@ lib_modules=(
 lake env bash -eu -c '
   { printf "%s\n" "$@"
     find FreeAbelianPi1 -name "*.lean" | sed -e "s/\.lean$//" -e "s|/|.|g" | sort; } |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
+    xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" "${LEANCHECKER:-leanchecker}" -v
 ' _ "${lib_modules[@]}"
 echo "Paper verification passed."

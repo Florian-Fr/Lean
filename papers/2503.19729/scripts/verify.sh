@@ -11,7 +11,7 @@ echo "Toolchain"
 lake env lean --version
 lake build ZeroMeanRoots
 echo "Declarations and transitive axioms"
-lake env lean -DwarningAsError=true Audit.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true Audit.lean
 echo "Replaying the paper's modules through Lean's kernel"
 # Use a separate process for each module to limit peak memory. The root module
 # `ZeroMeanRoots` only re-exports imports and has no declarations of its own, so it is
@@ -19,7 +19,7 @@ echo "Replaying the paper's modules through Lean's kernel"
 lake env bash -eu -c '
   find ZeroMeanRoots -name "*.lean" |
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
+    xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" "${LEANCHECKER:-leanchecker}" -v
 '
 # Library modules for Theorem 1.3: the cyclic symmetry of the clique complexes of evenly spaced
 # points of the circle.
@@ -28,8 +28,8 @@ shift_modules=(
 )
 lake --wfail build "${shift_modules[@]/#/+}"
 echo "Library declarations and transitive axioms (Theorem 1.3)"
-lake env lean -DwarningAsError=true ../../lib/Audit/NerveShift.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true ../../lib/Audit/NerveShift.lean
 echo "Replaying the library modules of Theorem 1.3 through Lean's kernel"
 printf '%s\n' "${shift_modules[@]}" |
-  lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
+  lake env xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" "${LEANCHECKER:-leanchecker}" -v
 echo "Paper verification passed."

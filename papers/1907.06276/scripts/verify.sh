@@ -12,7 +12,7 @@ echo "Toolchain"
 lake env lean --version
 lake --wfail build ThickeningsOrbitopes
 echo "Declarations and transitive axioms"
-lake env lean -DwarningAsError=true Audit.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true Audit.lean
 echo "Replaying the paper's modules through Lean's kernel"
 # Use a separate process for each module to limit peak memory. The root module
 # `ThickeningsOrbitopes` only re-exports imports and has no declarations of its own, so it is
@@ -20,7 +20,7 @@ echo "Replaying the paper's modules through Lean's kernel"
 lake env bash -eu -c '
   find ThickeningsOrbitopes -name "*.lean" |
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
+    xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" "${LEANCHECKER:-leanchecker}" -v
 '
 # Library modules for Theorems 1–3: compactness for convex combinations, zeros of odd maps in
 # small simplices of Vietoris–Rips complexes, and orthogonal circle samples.
@@ -31,10 +31,10 @@ borsuk_ulam_modules=(
 )
 lake --wfail build "${borsuk_ulam_modules[@]/#/+}"
 echo "Library declarations and transitive axioms (Theorems 1–3)"
-lake env lean -DwarningAsError=true ../../lib/Audit/ThickeningsBorsukUlam.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true ../../lib/Audit/ThickeningsBorsukUlam.lean
 echo "Replaying the library modules of Theorems 1–3 through Lean's kernel"
 printf '%s\n' "${borsuk_ulam_modules[@]}" |
-  lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
+  lake env xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" "${LEANCHECKER:-leanchecker}" -v
 # Library modules for Section 5: linear homotopies in metric thickenings and compact sets of
 # laws with a bounded number of atoms.
 thickening_maps_modules=(
@@ -43,10 +43,10 @@ thickening_maps_modules=(
 )
 lake --wfail build "${thickening_maps_modules[@]/#/+}"
 echo "Library declarations and transitive axioms (Section 5)"
-lake env lean -DwarningAsError=true ../../lib/Audit/ThickeningsLinearHomotopy.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true ../../lib/Audit/ThickeningsLinearHomotopy.lean
 echo "Replaying the library modules of Section 5 through Lean's kernel"
 printf '%s\n' "${thickening_maps_modules[@]}" |
-  lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
+  lake env xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" "${LEANCHECKER:-leanchecker}" -v
 # Shared circle-thickening and orbitope results, including the homotopy equivalences.
 circle_modules=(
   TopComb.MetricThickening.Circle.Arc
@@ -75,8 +75,8 @@ circle_modules=(
 )
 lake --wfail build "${circle_modules[@]/#/+}"
 echo "Library declarations and transitive axioms (circle thickenings and orbitopes)"
-lake env lean -DwarningAsError=true ../../lib/Audit/CircleThickening.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true ../../lib/Audit/CircleThickening.lean
 echo "Replaying the circle-thickening and orbitope library modules through Lean's kernel"
 printf '%s\n' "${circle_modules[@]}" |
-  lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
+  lake env xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" "${LEANCHECKER:-leanchecker}" -v
 echo "Paper verification passed."

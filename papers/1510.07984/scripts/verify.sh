@@ -8,8 +8,8 @@ export LAKE_CONFIG="$PWD/../../scripts/lake-cache.toml"
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
 lake env lean --version
 lake build TverbergViaConstraints
-lake env lean -DwarningAsError=true Audit.lean
-lake env lean -DwarningAsError=true ../../lib/Audit/TverbergNumbers.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true Audit.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true ../../lib/Audit/TverbergNumbers.lean
 modules=(
   TopComb.Tverberg.NumberBasic
   TopComb.Tverberg.Number

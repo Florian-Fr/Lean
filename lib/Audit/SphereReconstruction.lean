@@ -1,6 +1,7 @@
 import TopComb.SphereReconstruction.Costars
 import TopComb.SphereReconstruction.LiftExample
 import TopComb.SphereReconstruction.Main
+import TopComb.SphereReconstruction.Counts
 
 /-! # Reconstruction from facet-ridge graphs, arXiv:2401.04220 -/
 
@@ -33,6 +34,24 @@ import TopComb.SphereReconstruction.Main
 [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.SphereReconstruction.Good.shells
+
+#check TopComb.SphereReconstruction.IsFacetGraph.sinkWeight
+/-- info: 'TopComb.SphereReconstruction.IsFacetGraph.sinkWeight' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.SphereReconstruction.IsFacetGraph.sinkWeight
+
+#check TopComb.SphereReconstruction.Shells.minimum
+/-- info: 'TopComb.SphereReconstruction.Shells.minimum' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.SphereReconstruction.Shells.minimum
+
+#check TopComb.SphereReconstruction.Good.principal_frames
+/-- info: 'TopComb.SphereReconstruction.Good.principal_frames' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.SphereReconstruction.Good.principal_frames
 
 #check TopComb.SphereReconstruction.IsFacetGraph.isStarSystem
 /-- info: 'TopComb.SphereReconstruction.IsFacetGraph.isStarSystem' depends on axioms:

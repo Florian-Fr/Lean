@@ -10,13 +10,13 @@ echo "Toolchain"
 lake env lean --version
 lake build EuclideanRips
 echo "Declarations and transitive axioms"
-lake env lean -DwarningAsError=true Audit.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true Audit.lean
 echo "Replaying the paper's modules through Lean's kernel"
 # The root module only re-exports imports and has no declarations of its own.
 lake env bash -eu -c '
   find EuclideanRips -name "*.lean" |
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
+    xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" "${LEANCHECKER:-leanchecker}" -v
 '
 # Library modules of Section 5: the fiber and nerve lemmas, contractibility from compact subsets
 # and Hausmann's theorem, and the Dranishnikov–Repovš theorem for Theorem III. The fiber and nerve
@@ -34,10 +34,10 @@ shared_modules=(
 )
 lake --wfail build "${shared_modules[@]/#/+}"
 echo "Shared declarations and transitive axioms (Hausmann audit)"
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/Hausmann.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/Hausmann.lean
 echo "Shared declarations and transitive axioms (Dranishnikov–Repovš audit)"
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/PresentationR4.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/PresentationR4.lean
 echo "Replaying the shared modules through Lean's kernel"
 printf '%s\n' "${shared_modules[@]}" |
-  lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
+  lake env xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" "${LEANCHECKER:-leanchecker}" -v
 echo "Paper verification passed."

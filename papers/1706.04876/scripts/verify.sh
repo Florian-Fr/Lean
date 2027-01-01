@@ -12,10 +12,10 @@ echo "Toolchain"
 lake env lean --version
 lake --wfail build MetricReconstruction
 echo "Declarations and transitive axioms"
-lake env lean -DautoImplicit=false -DwarningAsError=true Audit.lean
-lake env lean -DautoImplicit=false -DwarningAsError=true AuditKarcherEnergy.lean
-lake env lean -DautoImplicit=false -DwarningAsError=true AuditKarcher.lean
-lake env lean -DautoImplicit=false -DwarningAsError=true AuditKarcherRiemannian.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true Audit.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true AuditKarcherEnergy.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true AuditKarcher.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true AuditKarcherRiemannian.lean
 echo "Replaying the paper's modules through Lean's kernel"
 # Use a separate process for each module to limit peak memory. The root module
 # `MetricReconstruction` only re-exports imports and has no declarations of its own, so it is
@@ -23,7 +23,7 @@ echo "Replaying the paper's modules through Lean's kernel"
 lake env bash -eu -c '
   find MetricReconstruction -name "*.lean" |
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
+    xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" "${LEANCHECKER:-leanchecker}" -v
 '
 # Library modules for metric thickenings of simplicial complexes, `r`-thickenings, the gluing
 # along a correspondence, the barycentric map from weak realizations, moving mass between two
@@ -81,60 +81,60 @@ shared_modules=(
 )
 lake --wfail build "${shared_modules[@]/#/+}"
 echo "Shared declarations and transitive axioms (ThickeningComplex audit)"
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/ThickeningComplex.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/ThickeningComplex.lean
 echo "Shared declarations and transitive axioms (GromovHausdorffGluing audit)"
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/GromovHausdorffGluing.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/GromovHausdorffGluing.lean
 echo "Shared declarations and transitive axioms (ThickeningWeightMoves audit)"
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/ThickeningWeightMoves.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/ThickeningWeightMoves.lean
 echo "Shared declarations and transitive axioms (SphereSmall audit)"
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/SphereSmall.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/SphereSmall.lean
 echo "Shared declarations and transitive axioms (SphereJoin audit)"
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/SphereJoin.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/SphereJoin.lean
 echo "Shared declarations and transitive axioms (KarcherComparison audit)"
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/KarcherComparison.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/KarcherComparison.lean
 echo "Shared declarations and transitive axioms (SimplicialRelativeCap audit)"
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/SimplicialRelativeCap.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/SimplicialRelativeCap.lean
 echo "Shared declarations and transitive axioms (CapDualitySupports audit)"
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/CapDualitySupports.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/CapDualitySupports.lean
 echo "Shared declarations and transitive axioms (ComplementMayerVietorisCochains audit)"
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/ComplementMayerVietorisCochains.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/ComplementMayerVietorisCochains.lean
 echo "Shared declarations and transitive axioms (RelativeChainRestriction audit)"
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/RelativeChainRestriction.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/RelativeChainRestriction.lean
 echo "Shared declarations and transitive axioms (SingularComplementPairComparison audit)"
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/SingularComplementPairComparison.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/SingularComplementPairComparison.lean
 echo "Shared declarations and transitive axioms (DualityOverlapChains audit)"
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/DualityOverlapChains.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/DualityOverlapChains.lean
 echo "Shared declarations and transitive axioms (CapOnChainLift audit)"
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/CapOnChainLift.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/CapOnChainLift.lean
 echo "Shared declarations and transitive axioms (SingularComplementRepresentative audit)"
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/SingularComplementRepresentative.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/SingularComplementRepresentative.lean
 echo "Shared declarations and transitive axioms (CapCoverComparison audit)"
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/CapCoverComparison.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/CapCoverComparison.lean
 echo "Shared declarations and transitive axioms (DeterminantCocycle audit)"
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/DeterminantCocycle.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/DeterminantCocycle.lean
 echo "Shared declarations and transitive axioms (CapDualityMayerVietoris audit)"
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/CapDualityMayerVietoris.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/CapDualityMayerVietoris.lean
 echo "Shared declarations and transitive axioms (CapDualityConvexChart audit)"
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/CapDualityConvexChart.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/CapDualityConvexChart.lean
 echo "Shared declarations and transitive axioms (CapDualityOpenCover audit)"
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/CapDualityOpenCover.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/CapDualityOpenCover.lean
 echo "Shared declarations and transitive axioms (DualityOpenUnion audit)"
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/DualityOpenUnion.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/DualityOpenUnion.lean
 echo "Shared declarations and transitive axioms (PoincareDuality audit)"
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/PoincareDuality.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/PoincareDuality.lean
 echo "Shared declarations and transitive axioms (CentralExtensionCohomology audit)"
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/CentralExtensionCohomology.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/CentralExtensionCohomology.lean
 echo "Shared declarations and transitive axioms (CATZero audit)"
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/CATZero.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/CATZero.lean
 echo "Shared declarations and transitive axioms (DualityCochainSupports audit)"
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/DualityCochainSupports.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/DualityCochainSupports.lean
 echo "Shared declarations and transitive axioms (DualityDirectedUnion audit)"
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/DualityDirectedUnion.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/DualityDirectedUnion.lean
 echo "Shared declarations and transitive axioms (DualityMayerVietorisChains audit)"
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/DualityMayerVietorisChains.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/DualityMayerVietorisChains.lean
 echo "Shared declarations and transitive axioms (DualitySmallChains audit)"
-lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/DualitySmallChains.lean
+lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/DualitySmallChains.lean
 echo "Replaying the shared modules through Lean's kernel"
 printf '%s\n' "${shared_modules[@]}" |
-  lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
+  lake env xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" "${LEANCHECKER:-leanchecker}" -v
 echo "Paper verification passed."

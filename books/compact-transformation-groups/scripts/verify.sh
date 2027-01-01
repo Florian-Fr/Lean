@@ -11,12 +11,12 @@ lake env lean --version
 lake --wfail build CompactTransformationGroups
 echo "Declarations and transitive axioms"
 for audit in Audit*.lean; do
-  lake env lean -DautoImplicit=false -DwarningAsError=true "$audit"
+  lake env "${AUDITCHECKER:-lean}" -DautoImplicit=false -DwarningAsError=true "$audit"
 done
 echo "Replaying the package's modules through Lean's kernel"
 lake env bash -eu -c '
   find CompactTransformationGroups -name "*.lean" |
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
+    xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" "${LEANCHECKER:-leanchecker}" -v
 '
 echo "Package verification passed."

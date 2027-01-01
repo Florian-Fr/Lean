@@ -17,10 +17,14 @@ done
 lake build "${targets[@]}"
 echo "Declarations and transitive axioms"
 # One audit file per area; each imports only the modules it checks (not the root `TopComb`).
-for audit in Audit/*.lean; do
-  echo "$audit"
-  lake env lean -DwarningAsError=true "$audit"
-done
+if [[ -n "${AUDIT_BATCH:-}" ]]; then
+  lake env "$AUDIT_BATCH" -DwarningAsError=true Audit/*.lean
+else
+  for audit in Audit/*.lean; do
+    echo "$audit"
+    lake env lean -DwarningAsError=true "$audit"
+  done
+fi
 echo "Replaying the library modules through Lean's kernel"
 # Use a separate process for each module to limit peak memory. The root module `TopComb` only
 # re-exports imports and has no declarations of its own (leanchecker segfaults on such modules),

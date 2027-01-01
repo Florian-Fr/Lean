@@ -12,14 +12,14 @@ echo "Toolchain"
 lake env lean --version
 lake build TopBounds topbounds-export
 echo "Declarations and transitive axioms"
-lake env lean -DwarningAsError=true Audit.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true Audit.lean
 echo "Replaying the catalogue's modules through Lean's kernel"
 # One process per module, to limit peak memory. The root module `TopBounds` only re-exports
 # imports and has no declarations of its own, so it is skipped.
 lake env bash -eu -c '
   find TopBounds -name "*.lean" |
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
+    xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" "${LEANCHECKER:-leanchecker}" -v
 '
 echo "The data against the Lean export"
 out="$(mktemp -d)"

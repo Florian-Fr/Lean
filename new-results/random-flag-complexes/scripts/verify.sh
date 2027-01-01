@@ -11,7 +11,7 @@ echo "Toolchain"
 lake env lean --version
 lake build RandomFlagComplexes
 echo "Declarations and transitive axioms"
-lake env lean -DwarningAsError=true Audit.lean
+lake env "${AUDITCHECKER:-lean}" -DwarningAsError=true Audit.lean
 echo "Replaying the library modules of this package through Lean's kernel"
 # The modules of this result among those on random graphs.
 export FILES="/((Actual|Deferred|Newman|Collapse)[A-Za-z]*|AdaptiveHitBound|CoreLocalization\
@@ -21,6 +21,6 @@ export FILES="/((Actual|Deferred|Newman|Collapse)[A-Za-z]*|AdaptiveHitBound|Core
 lake env bash -euo pipefail -c '
   (cd ../../lib && find TopComb/Probability/RandomGraph -type f -name "*.lean" | grep -E "$FILES") |
     sed -e "s/\.lean$//" -e "s|/|.|g" | LC_ALL=C sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
+    xargs -n "${REPLAY_BATCH_SIZE:-1}" -P "${REPLAY_OUTER_JOBS:-${REPLAY_JOBS:-1}}" "${LEANCHECKER:-leanchecker}" -v
 '
 echo "Verification passed."

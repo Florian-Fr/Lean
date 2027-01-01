@@ -13,7 +13,7 @@ this library.
 * Lake package `topcomb` (this directory), library `TopComb`, namespace `TopComb`;
 * Lean `v4.36.0`, Mathlib `fc4f59e5`, [TauCeti](https://github.com/TauCetiProject/TauCeti)
   `d91980bd` (the revisions used by `google-deepmind/formal-papers`);
-* 14,025 modules, about 4,057,000 lines, plus 201 vendored PaperLib modules;
+* 14,605 modules, about 4,144,000 lines, plus 201 vendored PaperLib modules;
 * one vendored TopCombDG module (from DifferentialGeometry) for equivariant triangulations;
 * 799 vendored DifferentialGeometry modules: the topological Poincaré theorem in dimension at least
   5, Brown's theorem on bicollared spheres and the smooth h-cobordism theorem, with a form for
@@ -23029,6 +23029,7 @@ After J. Matoušek, *Lectures on Discrete Geometry*; the statements in the form 
   most `⌊N/2⌋`. [Discrete complexes](TopComb/BierIndependence/Sharp.lean) attain the
   bound for every such `N`. The [formula](TopComb/BierIndependence/Formula.lean)
   uses the independence numbers of the two factors and the presence of a matched pair.
+  See also the [general and flag bounds](TopComb/SphereIndependence/Bounds.lean).
   See the [audit](Audit/BierIndependence.lean).
 * [A counterexample to the table conjecture](TopComb/SphereTable/Counterexample.lean)
   (P. Soberón, [hexagon:2610.00484v1](https://hexagonmath.org/pdf/2610.00484v1),
@@ -23041,6 +23042,7 @@ After J. Matoušek, *Lectures on Discrete Geometry*; the statements in the form 
   Theorems 1.2, 2.8 and 3.1). One of the `2d` color classes meets all the quotas
   satisfied by every transversal. The [nerve](TopComb/DiscreteBoxes/Collapse.lean)
   of the boxes restricted to an arbitrary point set is `(2d − 1)`-collapsible.
+  The [fractional and piercing results](TopComb/DiscreteBoxes/Fractional.lean) extend this case.
   See the [audit](Audit/DiscreteBoxes.lean).
 * [Redistricting the square grid](TopComb/Redistricting/LowerBound.lean)
   (C. Donnay and M. Kahle, [arXiv:2311.13550](https://arxiv.org/abs/2311.13550v2),
@@ -23055,6 +23057,7 @@ After J. Matoušek, *Lectures on Discrete Geometry*; the statements in the form 
   argument gives a transversal of size at most `n + 1 − n m^(−1/d)`. The [paired facet
   families](TopComb/FacetTransversals/Families.lean) have explicit periodic transversals
   and [lower bounds](TopComb/FacetTransversals/Bounds.lean) from consecutive gaps.
+  See also the [polytopal and spherical families](TopComb/FacetTransversals/Limits.lean).
   See the [audit](Audit/FacetTransversals.lean).
 * [Ramsey numbers in Kneser graphs](TopComb/KneserRamsey/Basic.lean)
   (E. Heath, G. McCourt, A. Parker, C. Schwieder and S. Zerbib,
@@ -24149,18 +24152,21 @@ unless another name is given.
   Theorem C: image and kernel modules of a linear cohomology operation are stable for the homotopy
   interleaving distance. For open Vietoris–Rips filtrations the interleaving distance is
   at most twice the Gromov–Hausdorff distance.
-  See the [extension to spaces](TopComb/OperationStability/Operation.lean) and
+  The [product formula](TopComb/RipsOperations/Product.lean)
+  has a finite-type condition. See the
+  [extension to spaces](TopComb/OperationStability/Operation.lean) and
   [audit](Audit/OperationStability.lean).
 * [Cup product persistence](TopComb/CupStability/Main.lean)
   (T. K. Dey and A. Rathod, [arXiv:2212.01633](https://arxiv.org/abs/2212.01633v3)).
   Theorem 24 bounds the interleaving distance for partition modules by twice the
   Gromov–Hausdorff distance for closed Vietoris–Rips and by the Hausdorff distance for
-  ambient Čech at radius scale.
+  ambient Čech at radius scale. See also the [algorithms](TopComb/CupAlgorithms/Models.lean).
   See the [audit](Audit/CupStability.lean).
 * [Dual diameter and flag deficiency](TopComb/FlagDiameter/Main.lean)
   (B. Benedetti and G. Menara, [arXiv:2611.08071](https://arxiv.org/abs/2611.08071v1)).
   Main Theorem B bounds the dual diameter by `2^fd* (n - d)`, with the refined
   exponent, the uniform estimate and the constant two for flag vertex links.
+  The [layer bounds](TopComb/LayerBounds/Main.lean) give the other main theorems.
   See the [walk construction](TopComb/FlagDiameter/Routes.lean) and
   [audit](Audit/FlagDiameter.lean).
 * [Generalized rank via the boundary zigzag](TopComb/BoundaryZigzag/Main.lean)
@@ -24240,6 +24246,95 @@ unless another name is given.
   See the audits of the [triangulations](Audit/NSWConstruction.lean),
   [shelling](Audit/NSWSpheres.lean), [encoding](Audit/ShellableCount.lean)
   and [bounds](Audit/SphereCounts.lean).
+* [Reconstruction from a facet-ridge graph](TopComb/SphereReconstruction/Reconstruction.lean)
+  (Y. Yang, [arXiv:2401.04220](https://arxiv.org/abs/2401.04220v2), Theorem 1.2).
+  Every facet-ridge graph isomorphism of shellable simplicial spheres lifts uniquely to
+  their augmented face posets. The [proof by cuts](TopComb/SphereReconstruction/ShellingCuts.lean)
+  works in all dimensions and uses shellability and two facets at each ridge. The
+  [nine-vertex 3-sphere](TopComb/SphereReconstruction/Obstruction.lean) illustrates the
+  limits of the deletion criterion in Claim 5.1.2.
+  The [compatible systems](Audit/CompatibleSystems.lean) satisfy Lemma 5.1.
+  See the proof outline and
+  the audits of [reconstruction](Audit/ReconstructionCompletion.lean) and
+  [the earlier results](Audit/SphereReconstruction.lean).
+* [Optimal volumes in codimension one](TopComb/VolumeTree/Main.lean)
+  (I. Obayashi, [arXiv:1712.05103](https://arxiv.org/abs/1712.05103v1), Theorems 7–9).
+  The reverse merge scan identifies the finite bars and their unique minimum volumes
+  over the two-element field. The volumes form a laminar family whose inclusion
+  covers are the tree edges. See [the audit](Audit/VolumeTree.lean).
+* [Homology theories for hypergraphs](TopComb/HypergraphClosure/Subdivision.lean)
+  (E. Gasparovic et al., [arXiv:2409.18310](https://arxiv.org/abs/2409.18310v2)).
+  The modules cover restricted subdivision, relative and polar homology, path complexes,
+  reconstruction from the weighted nerve and its superlevel persistence.
+  See [the audit](Audit/HypergraphCompletion.lean).
+* [Fractional Helly and piercing for discrete boxes](TopComb/DiscreteBoxes/Fractional.lean)
+  (T. Edwards and P. Soberón, [arXiv:2404.14308](https://arxiv.org/abs/2404.14308v1)).
+  The modules include the matroid and directional versions and two
+  [interval counterexamples](TopComb/DiscreteBoxes/Intervals.lean). Piercing assumes
+  each box meets the allowed set. The fractional bound in Theorem 3.2 uses exponent
+  `1/(2d)`. See [the audit](Audit/DiscreteBoxesCompletion.lean).
+* [Initial scaffolds for lattice intervals](TopComb/ScaffoldBounds/Size.lean)
+  (T. K. Dey and M. Lesnick, [arXiv:2601.00209](https://arxiv.org/abs/2601.00209v3)).
+  Theorems 3.10, 3.13 and 3.16 and Corollary 3.11 cover the sharp worst-case
+  arrow counts and the algorithms for Hasse diagrams and lattice presentations.
+  The cost model charges logarithmic time for indexed prefix minima.
+  See [the audit](Audit/LimitCompletion.lean).
+* [Resistance metrics and weighted spanning trees](TopComb/SimplicialResistance/Metrics.lean)
+  (I. García-Redondo et al., [arXiv:2511.10749](https://arxiv.org/abs/2511.10749v2)).
+  Theorems 8.1 and 8.9 describe the metrics. Theorems 10.23 and 10.26 and
+  Corollary 10.28 relate the weighted spanning-tree sum and inclusion probabilities
+  to the spectrum and effective resistance. See [the audit](Audit/ResistanceCompletion.lean).
+* [Sharp independence bounds for spheres](TopComb/SphereIndependence/Bounds.lean)
+  (J. A. De Loera et al., [arXiv:2608.05568](https://arxiv.org/abs/2608.05568v1)).
+  Theorems 1.2 and 1.3 bound the difference between the vertex count and the largest
+  possible independence number. The lower constructions use joins of cycles and
+  partial stellar subdivisions. See [the audit](Audit/SphereIndependence.lean).
+* [Cup product persistence algorithms](TopComb/CupAlgorithms/Models.lean)
+  (T. K. Dey and A. Rathod, [arXiv:2212.01633](https://arxiv.org/abs/2212.01633v3)).
+  Ordered reduction gives representatives and barcodes of cup and partition modules
+  for absolute and relative cochains. The length table and the cost estimates use
+  the same reductions. See [the audit](Audit/CupAlgorithms.lean).
+* [Diameter bounds close to flag or normal](TopComb/LayerBounds/Main.lean)
+  (B. Benedetti and G. Menara, [arXiv:2611.08071](https://arxiv.org/abs/2611.08071v1)).
+  Theorem 2.1 and Corollary 2.2 bound the number of layers and the diameter.
+  Main Theorems A, C and D cover flag completions, minimal nonface overlaps and
+  normality above a cutoff. Main Theorem E is conditional on Conjecture 7.1.
+  [Corollary 6.2](TopComb/CliqueWeights/Bound.lean) follows from pooling and balancing
+  vertex weights in a flag complex. See the audits of [layers](Audit/LayerBounds.lean)
+  and [clique counts](Audit/CliqueWeights.lean).
+* [Log-path resolutions of bifiltered complexes](TopComb/LogPath/Resolution.lean)
+  (U. Bauer et al., [arXiv:2512.08652](https://arxiv.org/abs/2512.08652v2)).
+  Theorems 7 and 8 give the free resolution, sparse work bound and output bound.
+  Proposition 3 uses a [star construction](TopComb/LogPath/LowerBound.lean) to force
+  dense columns for ordinary path resolutions. See [the audit](Audit/LogPathCompletion.lean).
+* [Minimal two-parameter homology resolutions](TopComb/BigradedAlgorithm/Resolution.lean)
+  (T. K. Dey, M. Lavrenko and S. Mukherjee,
+  [arXiv:2612.05934](https://arxiv.org/abs/2612.05934v1)).
+  Ordered reductions compute graded kernels, minimal presentations, minimal resolutions
+  and Betti tables. The multiplication-time estimate uses a charged arithmetic model.
+  The matching lower bound assumes the stated optimality of multiplication.
+  See the audits of [reduction](Audit/PresentationReduction.lean),
+  [the main algorithm](Audit/BigradedAlgorithm.lean) and [recovery](Audit/MatrixLower.lean).
+* [Wedge decomposition and separation by the first square](TopComb/RipsOperations/Concrete.lean)
+  (A. M. Medina-Mardones and L. Zhou, [arXiv:2503.17130](https://arxiv.org/abs/2503.17130v3)).
+  Theorem A splits [images and kernels](TopComb/RipsOperations/Reduced.lean) for metric wedges.
+  In Theorem D the projective space and the wedge of spheres have mod-two reduced homology
+  distance at most `π/5` in every degree. The first square gives image distance at least
+  `π/3` and [Gromov–Hausdorff distance at least `π/6`](TopComb/RipsDistance/Comparison.lean).
+  See the audits of [operations](Audit/RipsOperations.lean), [contractions](Audit/RipsCone.lean)
+  and [distance estimates](Audit/RipsDistance.lean).
+* [A product obstruction for persistent cohomology operations](TopComb/ProductObstruction/Main.lean)
+  (A. M. Medina-Mardones and L. Zhou, [arXiv:2503.17130](https://arxiv.org/abs/2503.17130)).
+  The image formula of Theorem B fails on two countably infinite metric spaces
+  over every prime field. The [finite-type version](TopComb/RipsOperations/Product.lean)
+  and the kernel formula hold. See [the audit](Audit/ProductObstruction.lean).
+* [Transversals for polytopes and PL spheres](TopComb/FacetTransversals/Limits.lean)
+  (I. Novik and H. Zheng, [arXiv:2407.19693](https://arxiv.org/abs/2407.19693v2)).
+  Theorems 4.12 and 5.5–5.7 follow from lifted moment curves, local facet lists
+  and transversal counts. For `k ≥ 2` the polytopal lower bounds are
+  [`2k/(4k − 1)` in dimension `2k`](TopComb/FacetTransversals/EvenPolytopes.lean)
+  and [`1/2` in dimension `2k + 1`](TopComb/FacetTransversals/OddPolytopes.lean).
+  See [the audit](Audit/FacetTransversalsCompletion.lean).
 * [Maximum persistent Betti numbers of Čech complexes](TopComb/PersistentCech/Bound.lean)
   (H. Edelsbrunner, M. Kahle and S. Kanazawa, [arXiv:2409.05241](https://arxiv.org/abs/2409.05241v2)).
   The rank from radius `s` to radius `t` is at most a constant times the number of sites
@@ -24272,12 +24367,13 @@ unless another name is given.
   [arXiv:2512.08652](https://arxiv.org/abs/2512.08652v2), Theorem 2).
   For every grade-respecting choice of lifts, the path construction gives free chain
   modules and an augmentation inducing a natural isomorphism on homology over `ZMod 2`.
+  See also the [log-path algorithm](TopComb/LogPath/Resolution.lean).
   See the [path lemma](TopComb/PathResolution/Path.lean) and [audit](Audit/PathResolution.lean).
 * [Minimal initial functors to well-founded posets](TopComb/InitialScaffold/Minimal.lean)
   (T. K. Dey and M. Lesnick, [arXiv:2601.00209](https://arxiv.org/abs/2601.00209v3),
   Theorem 3.5). Initial scaffolds exist and their inclusions are minimal initial functors.
   If there is a finite scaffold, every minimal initial functor is, up to isomorphism, the inclusion
-  of an initial scaffold.
+  of an initial scaffold. See also the [lattice algorithms](TopComb/ScaffoldBounds/Algorithms.lean).
   See the [construction](TopComb/InitialScaffold/Basic.lean) and [audit](Audit/InitialScaffold.lean).
 * [Closure homology of hypergraphs](TopComb/HypergraphClosure/Homology.lean)
   (E. Gasparovic et al., [arXiv:2409.18310](https://arxiv.org/abs/2409.18310v2),
@@ -24291,7 +24387,49 @@ unless another name is given.
   Thomson's principle identifies resistance with minimum power for a prescribed boundary.
   Foster's identities compute the eigenvalue sum and the sum in any orthonormal basis as
   the rank of the adjoint boundary. See the [operator](TopComb/SimplicialResistance/Operator.lean),
-  [audit](Audit/SimplicialResistance.lean).
+  [audit](Audit/SimplicialResistance.lean), [metrics](TopComb/SimplicialResistance/Metrics.lean)
+  and [spanning tree formulas](Audit/ResistanceCompletion.lean).
+* [Random chain complexes of real vector spaces](TopComb/RealChains/Results.lean)
+  (A. Ababneh and M. Kahle, [arXiv:2602.10783](https://arxiv.org/abs/2602.10783v1)).
+  [Rank-stratum dimensions](TopComb/RealChains/Dimension.lean) and
+  [concentration](TopComb/RealChainMetric/Main.lean) give the Betti formulas of §§3–4
+  for the normalized surface law, with the sign correction in Theorem 3.2.
+  The [minimum total](TopComb/RealChains/Minimum.lean) is computable in all lengths.
+  [A length-seven example](TopComb/RealChains/Witness.lean) refutes Conjecture 5.1.
+  A [continuous density on the plane](TopComb/ChainDensity/Plane.lean) gives only
+  one of the tied rank pairs positive probability. The [criterion](TopComb/ChainDensity/Criterion.lean)
+  tests positivity at one point of a largest stratum. See the [rank](Audit/ChainOpt.lean),
+  [surface law](Audit/RealChains.lean) and [density](Audit/ChainDensity.lean) audits.
+* [The 15 Puzzle and homological stability](TopComb/PuzzleStability/Main.lean)
+  (J. González, M. Kahle and N. Wawrykow,
+  [arXiv:2602.21300](https://arxiv.org/abs/2602.21300v1)).
+  The inclusion induces an isomorphism in degree zero throughout Theorem 1.3
+  and in every degree when both sides are at least the number of squares.
+  The [equivariant deformation](TopComb/SquareFix/Main.lean) fixes the cubical subspace.
+  [Marked configurations](TopComb/MarkedPuzzle/Stable.lean) admit a stronger bound
+  in terms of the free labels. With two or more vacancies and sides at least two,
+  the [winding classes](TopComb/PairWinding/Main.lean) give a common integral direct
+  summand in degree one, with a generator for each pair of labels.
+  See the [marked](Audit/MarkedPuzzle.lean) and [winding](Audit/PairWinding.lean) audits.
+  See the [stability](Audit/PuzzleStability.lean), [cubical model](Audit/SquareSnap.lean)
+  and [deformation](Audit/SquareFix.lean) audits.
+* [The one-vacancy braid group](TopComb/Vacancy/Continuous.lean)
+  (O. Alvarado-Garduño, J. González and M. Kahle,
+  [arXiv:2504.12201](https://arxiv.org/abs/2504.12201v2), Theorem 1.2).
+  For side lengths w and h at least two, the space has the homotopy type of a
+  [wedge of (w−1)(h−1) circles](TopComb/GridBouquet/Main.lean) and the fundamental
+  group is free of that rank. The [reduction of presentations](TopComb/SquareBraids/Reduced.lean)
+  treats the algebra of §§6–7. See the [presentations](Audit/SquareBraids.lean),
+  [wireframe](Audit/GridWire.lean), [vacancy](Audit/Vacancy.lean) and
+  [wedge](Audit/GridBouquet.lean) audits.
+  With [two vacancies](TopComb/GridVacancy/Main.lean) the group is the two-point
+  braid group of the grid. [Two squares](TopComb/TwoTileBraid/Main.lean) give an
+  infinite cyclic group. The [strip maps](TopComb/StripWidth/Main.lean) compare
+  wide boards with the infinite strip. The [indexed algebra](TopComb/LadderGroup/Indexed.lean)
+  and [ladder specialization](TopComb/LadderGroup/Specialize.lean) give the two
+  right-angled presentations at the level of presented groups.
+  See the [grid](Audit/GridVacancy.lean), [two-tile](Audit/TwoTileBraid.lean),
+  [strip](Audit/StripWidth.lean) and [ladder](Audit/LadderGroup.lean) audits.
 * [Maximal persistence in random clique complexes](TopComb/CliquePersistence/Main.lean)
   (A. Ababneh and M. Kahle, [arXiv:2209.05713](https://arxiv.org/abs/2209.05713v1),
   Theorem 4.1). For each fixed degree `k ≥ 1`, the logarithm of maximal multiplicative

@@ -1,8 +1,8 @@
+import TopComb.KneserRamsey.BlueEdge
 import TopComb.KneserRamsey.Copies
+import TopComb.KneserRamsey.Density
 import TopComb.KneserRamsey.Triangle
-import TopComb.Kneser.UnequalMultiplicities
-import TopComb.KneserRamsey.Bounds
-import TopComb.KneserRamsey.Neighborhood
+import TopComb.KneserRamsey.TriangleLower
 
 /-! # Ramsey numbers in Kneser graphs (arXiv:2510.25734) -/
 
@@ -48,6 +48,12 @@ import TopComb.KneserRamsey.Neighborhood
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.KneserRamsey.exists_monochromatic_triangle_empty_inter
 
+#check TopComb.KneserRamsey.exists_triangle_of_density
+/-- info: 'TopComb.KneserRamsey.exists_triangle_of_density' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.KneserRamsey.exists_triangle_of_density
+
 #check TopComb.KneserRamsey.kneserRamsey_le_neighbors
 /-- info: 'TopComb.KneserRamsey.kneserRamsey_le_neighbors' depends on axioms:
 [propext, Classical.choice, Quot.sound] -/
@@ -60,11 +66,29 @@ import TopComb.KneserRamsey.Neighborhood
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.KneserRamsey.kneserRamsey_diag_le
 
+#check TopComb.KneserRamsey.kneserRamsey_pred_le
+/-- info: 'TopComb.KneserRamsey.kneserRamsey_pred_le' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.KneserRamsey.kneserRamsey_pred_le
+
+#check TopComb.KneserRamsey.kneserRamsey_three_le
+/-- info: 'TopComb.KneserRamsey.kneserRamsey_three_le' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.KneserRamsey.kneserRamsey_three_le
+
 #check TopComb.KneserRamsey.ramsey_add_le_kneserRamsey
 /-- info: 'TopComb.KneserRamsey.ramsey_add_le_kneserRamsey' depends on axioms:
 [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.KneserRamsey.ramsey_add_le_kneserRamsey
+
+#check TopComb.KneserRamsey.triangle_lower
+/-- info: 'TopComb.KneserRamsey.triangle_lower' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.KneserRamsey.triangle_lower
 
 #check TopComb.KneserRamsey.exists_hyperForces
 /-- info: 'TopComb.KneserRamsey.exists_hyperForces' depends on axioms:
@@ -89,6 +113,12 @@ import TopComb.KneserRamsey.Neighborhood
 [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.exists_disjoint_of_color
+
+#check TopComb.KneserRamsey.exists_forces_of_density
+/-- info: 'TopComb.KneserRamsey.exists_forces_of_density' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.KneserRamsey.exists_forces_of_density
 
 #check TopComb.KneserRamsey.image_kneserGraph_two_mul
 /-- info: 'TopComb.KneserRamsey.image_kneserGraph_two_mul' depends on axioms:
