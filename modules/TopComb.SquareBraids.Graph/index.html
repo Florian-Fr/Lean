@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.SquareBraids.Graph · TopComb</title>
+<meta name="description" content="Lean module TopComb.SquareBraids.Graph of TopComb. The simplicial model with one vacancy. The dual cell has one ingredient.">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.SquareBraids.Graph/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.SquareBraids.Graph">
+<meta property="og:description" content="Lean module TopComb.SquareBraids.Graph of TopComb. The simplicial model with one vacancy. The dual cell has one ingredient.">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.SquareBraids.Graph/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.SquareBraids.Graph">
+<meta name="twitter:description" content="Lean module TopComb.SquareBraids.Graph of TopComb. The simplicial model with one vacancy. The dual cell has one ingredient.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Graph</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The simplicial model with one vacancy</h1>
+<div class="chips"><a href="../../topics/configuration-spaces/" class="method">Configuration spaces and test maps</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>The dual cell has one ingredient. Its support identifies the cell with a nonempty face of the graph on the board vertices.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.SquareBraids.Graph</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SquareBraids/Graph.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-1cb53385fe2d8f3c">
+<h3><a href="#d-1cb53385fe2d8f3c">TopComb.SquareBraids.graph</a></h3>
+<p>The graph of a board as a simplicial complex.</p><pre class="source" tabindex="0"><code>def graph (G : Board V) : AbstractSimplicialComplex V where
+  faces := {s | s.card = 1 ∨ G.allowed s ∧ s.card = 2}
+  singleton_mem _ := Or.inl (card_singleton _)
+  isRelLowerSet_faces := by
+    intro s hs
+    have hh : s.card = 1 ∨ G.allowed s ∧ s.card = 2 := hs
+    have hl : 0 &lt; s.card ∧ s.card ≤ 2 := by rcases hh with h|h &lt;;&gt; omega
+    refine ⟨card_pos.mp hl.1,?_⟩
+    intro t ht hne
+    by_cases he : t = s
+    · exact he.symm ▸ hs
+    have hlt := card_lt_card (show t ⊂ s from ⟨ht,fun h =&gt; he (Subset.antisymm ht h)⟩)
+    have := card_pos.mpr hne
+    exact Or.inl (by omega)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SquareBraids/Graph.lean#L28">Source · L28 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d916212d915572d1">
+<h3><a href="#d-d916212d915572d1">TopComb.SquareBraids.mem_graph</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_graph {s : Finset V} :
+    s ∈ graph G ↔ s.card = 1 ∨ G.allowed s ∧ s.card = 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SquareBraids/Graph.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aaa253a979c03bba">
+<h3><a href="#d-aaa253a979c03bba">TopComb.SquareBraids.bound_graph</a></h3>
+<pre class="source" tabindex="0"><code>theorem bound_graph (s : Finset V) (hs : s ∈ graph G) : s.card ≤ 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SquareBraids/Graph.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-555bec8f67c4d92d">
+<h3><a href="#d-555bec8f67c4d92d">TopComb.SquareBraids.Faces</a></h3>
+<p>Bundled faces of the board graph.</p><pre class="source" tabindex="0"><code>abbrev Faces (G : Board V) := {s // s ∈ graph G}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SquareBraids/Graph.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-48a9c8e08078e8e9">
+<h3><a href="#d-48a9c8e08078e8e9">TopComb.SquareBraids.supported</a></h3>
+<pre class="source" tabindex="0"><code>theorem supported (c : Cell (edges G) 1) : c.support ∈ graph G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SquareBraids/Graph.lean#L54">Source · L54 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/SquareBraids.lean#L70">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0ba29276cb19e722">
+<h3><a href="#d-0ba29276cb19e722">TopComb.SquareBraids.support_onto</a></h3>
+<pre class="source" tabindex="0"><code>theorem support_onto (s : Faces G) : ∃ c : Cell (edges G) 1, c.support = s.val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SquareBraids/Graph.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d86d25eedbcd4269">
+<h3><a href="#d-d86d25eedbcd4269">TopComb.SquareBraids.support_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem support_le (c d : Cell (edges G) 1) :
+    c ≤ d ↔ c.support ⊆ d.support</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SquareBraids/Graph.lean#L67">Source · L67 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/SquareBraids.lean#L76">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f14d08b18f684660">
+<h3><a href="#d-f14d08b18f684660">TopComb.SquareBraids.particle</a></h3>
+<p>The single-particle cubical face poset is the face poset of the graph.</p><pre class="source" tabindex="0"><code>def particle (G : Board V) : Cell (edges G) 1 ≃o Faces G where
+  toEquiv := Equiv.ofBijective (fun c =&gt; ⟨c.support,supported c⟩) (by
+    constructor
+    · intro c d h
+      have he : c.support = d.support := congrArg Subtype.val h
+      exact le_antisymm ((support_le c d).mpr he.le) ((support_le d c).mpr he.ge)
+    · intro s
+      obtain ⟨c,hc⟩ := support_onto s
+      exact ⟨c,Subtype.ext hc⟩)
+  map_rel_iff&#39; := (support_le _ _).symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SquareBraids/Graph.lean#L104">Source · L104 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/SquareBraids.lean#L82">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e50cf50fa665b76c">
+<h3><a href="#d-e50cf50fa665b76c">TopComb.SquareBraids.vacancy</a></h3>
+<p>The reduction of UX to the graph in the proof of Theorem 1.2.</p><pre class="source" tabindex="0"><code>def vacancy (hG : NoTriple G) (hr : r + 1 = Fintype.card V) : Cell G r ≃o Faces G :=
+  (holes hG hr (by decide)).trans (particle G)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SquareBraids/Graph.lean#L116">Source · L116 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/SquareBraids.lean#L88">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.SquareBraids.Holes/">TopComb.SquareBraids.Holes</a><span class="ref muted">Mathlib.AlgebraicTopology.SimplicialComplex.Basic</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.SquareBraids.Grid/">TopComb.SquareBraids.Grid</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/cb15590a2c4520059ba906556b71971a0cecf024">cb15590</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

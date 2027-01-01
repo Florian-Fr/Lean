@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.DiscreteCohomology.Basic · TopComb</title>
+<meta name="description" content="Lean module TopComb.DiscreteCohomology.Basic of TopComb. Singular cohomology of discrete spaces. Degree-zero classes are arbitrary functions, naturally under pullback.">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.DiscreteCohomology.Basic/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.DiscreteCohomology.Basic">
+<meta property="og:description" content="Lean module TopComb.DiscreteCohomology.Basic of TopComb. Singular cohomology of discrete spaces. Degree-zero classes are arbitrary functions, naturally under pullback.">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.DiscreteCohomology.Basic/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.DiscreteCohomology.Basic">
+<meta name="twitter:description" content="Lean module TopComb.DiscreteCohomology.Basic of TopComb. Singular cohomology of discrete spaces. Degree-zero classes are arbitrary functions, naturally under pullback.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Basic</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Singular cohomology of discrete spaces</h1>
+<div class="chips"><a href="../../topics/simplicial-homotopy/" class="method">Simplicial complexes and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Degree-zero classes are arbitrary functions, naturally under pullback. Positive-degree classes vanish by additivity over the points.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.DiscreteCohomology.Basic</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/DiscreteCohomology/Basic.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-dcd7a7ef18de93b9">
+<h3><a href="#d-dcd7a7ef18de93b9">TopComb.DiscreteCohomology.joined_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem joined_eq {X : TopCat.{u}} [DiscreteTopology X] {x y : X} (h : Joined x y) : x = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/DiscreteCohomology/Basic.lean#L27">Source · L27 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c05c96fa1355923a">
+<h3><a href="#d-c05c96fa1355923a">TopComb.DiscreteCohomology.zeroEquiv</a></h3>
+<p>Evaluation on points identifies zeroth cohomology with functions.</p><pre class="source" tabindex="0"><code>def zeroEquiv (X : TopCat.{u}) [DiscreteTopology X] : H k 0 X ≃ₗ[k] (X → k) :=
+  LinearEquiv.ofBijective
+    (LinearMap.pi (fun x : X =&gt; singularCohomologyZeroEval (k := k) x)) (by
+      constructor
+      · exact fun _ _ h =&gt; singularCohomologyZero_ext (fun x =&gt; congrFun h x)
+      · intro f
+        obtain ⟨z,hz⟩ := exists_singularCohomologyZeroEval_eq (X := X) f
+          (fun _ _ h =&gt; congrArg f (joined_eq h))
+        exact ⟨z,funext hz⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/DiscreteCohomology/Basic.lean#L33">Source · L33 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/ProductObstruction.lean#L9">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8d79080584a93b0c">
+<h3><a href="#d-8d79080584a93b0c">TopComb.DiscreteCohomology.zeroEquiv_pull</a></h3>
+<p>Pullback in degree zero is precomposition.</p><pre class="source" tabindex="0"><code>theorem zeroEquiv_pull {X Y : TopCat.{u}} [DiscreteTopology X] [DiscreteTopology Y]
+    (f : X ⟶ Y) (z : H k 0 Y) (x : X) :
+    zeroEquiv k X (pull k 0 f z) x = zeroEquiv k Y z (f x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/DiscreteCohomology/Basic.lean#L44">Source · L44 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/ProductObstruction.lean#L15">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a78b88468eae43af">
+<h3><a href="#d-a78b88468eae43af">TopComb.DiscreteCohomology.positive</a></h3>
+<p>Every positive degree of a discrete space vanishes, for arbitrary cardinality.</p><pre class="source" tabindex="0"><code>theorem positive (X : TopCat.{u}) [DiscreteTopology X] {n : ℕ} (hn : 0 &lt; n) :
+    Subsingleton (H k n X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/DiscreteCohomology/Basic.lean#L50">Source · L50 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/ProductObstruction.lean#L21">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.OperationStability.Operation/">TopComb.OperationStability.Operation</a><span class="ref muted">TauCeti.AlgebraicTopology.Cohomology.Additivity.Basic</span><span class="ref muted">TauCeti.AlgebraicTopology.Cohomology.Point</span><span class="ref muted">TauCeti.AlgebraicTopology.Cohomology.DegreeZero</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.ProductObstruction.Initial/">TopComb.ProductObstruction.Initial</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/cb15590a2c4520059ba906556b71971a0cecf024">cb15590</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.ScaffoldBounds.Algorithms · TopComb</title>
+<meta name="description" content="Lean module TopComb.ScaffoldBounds.Algorithms of TopComb. Computing lattice scaffolds from births and boundary records. Theorem 3.16 of arXiv:2601.00209.">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.ScaffoldBounds.Algorithms/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.ScaffoldBounds.Algorithms">
+<meta property="og:description" content="Lean module TopComb.ScaffoldBounds.Algorithms of TopComb. Computing lattice scaffolds from births and boundary records. Theorem 3.16 of arXiv:2601.00209.">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.ScaffoldBounds.Algorithms/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.ScaffoldBounds.Algorithms">
+<meta name="twitter:description" content="Lean module TopComb.ScaffoldBounds.Algorithms of TopComb. Computing lattice scaffolds from births and boundary records. Theorem 3.16 of arXiv:2601.00209.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Algorithms</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Computing lattice scaffolds from births and boundary records</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Theorem 3.16 of arXiv:2601.00209. The algorithms use whole records and comparisons of lattice points at unit cost for fixed dimension. The general algorithm scans the input for each candidate and each pair of axes. The low-dimensional algorithm uses the batched sweeps to generate candidates, clip them and build the coordinate graphs.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.ScaffoldBounds.Algorithms</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Algorithms.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-a131f9be5b4a5caf">
+<h3><a href="#d-a131f9be5b4a5caf">TopComb.InitialScaffold.Grid.direct</a></h3>
+<p>Fill every entry of the table by a scan of the minima.</p><pre class="source" tabindex="0"><code>noncomputable def direct (M : Finset (Point d)) (p : Point d) : Table d := fun i j =&gt;
+  best (M.filter fun m =&gt; m ≤ p ∧ m i &lt; p i ∧ m j &lt; p j) (fun _ =&gt; 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Algorithms.lean#L28">Source · L28 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4c8147157ab4dc12">
+<h3><a href="#d-4c8147157ab4dc12">TopComb.InitialScaffold.Grid.valid_direct</a></h3>
+<pre class="source" tabindex="0"><code>theorem valid_direct (M : Finset (Point d)) (p : Point d) : Valid M p (direct M p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Algorithms.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-209cdab19a5fd7a7">
+<h3><a href="#d-209cdab19a5fd7a7">TopComb.InitialScaffold.Grid.general</a></h3>
+<p>Pair generation, pairwise duplicate removal, clipping by a scan of the input, one scan per table entry and the cost of assembling the rows.</p><pre class="source" tabindex="0"><code>noncomputable def general : Rows (Point d) × ℕ :=
+  let k := #X.births * #X.births
+  let C := joins X.births
+  let D := clip X C
+  let t := collect D (direct X.births)
+  (t.1, k + k * k + #C * X.size + #D * (d * d) * #X.births + t.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Algorithms.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-31443f67fddef4d1">
+<h3><a href="#d-31443f67fddef4d1">TopComb.InitialScaffold.Grid.general_cost</a></h3>
+<pre class="source" tabindex="0"><code>theorem general_cost :
+    (general X).2 ≤ (4 + 2 * d + 2 * (d * d)) * (X.size + 1) ^ 4</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Algorithms.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-285a28e8ea3f19dc">
+<h3><a href="#d-285a28e8ea3f19dc">TopComb.InitialScaffold.Grid.general_spec</a></h3>
+<p>Theorem 3.16(ii) of arXiv:2601.00209 for both presentations. The general algorithm works in every dimension.</p><pre class="source" tabindex="0"><code>theorem general_spec (hQ : Q.OrdConnected) (hX : Presents X Q) :
+    Reports (Subtype.val : Q → Point d) (general X).1 ∧
+    (general X).2 ≤ (4 + 2 * d + 2 * (d * d)) * (X.size + 1) ^ 4</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Algorithms.lean#L76">Source · L76 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/LimitCompletion.lean#L95">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fafb27644fe8694d">
+<h3><a href="#d-fafb27644fe8694d">TopComb.InitialScaffold.Grid.hits</a></h3>
+<p>Batched queries for the upward or downward closure of the given records.</p><pre class="source" tabindex="0"><code>noncomputable def hits (M C : Finset (Point d)) (rev : Bool) :=
+  boxes hd M C rev (fun p i =&gt; signed rev p i + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Algorithms.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ec2de7c18ace7a60">
+<h3><a href="#d-ec2de7c18ace7a60">TopComb.InitialScaffold.Grid.hits_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem hits_iff (M C : Finset (Point d)) (rev : Bool) {p : Point d} (hp : p ∈ C) :
+    ((hits hd M C rev).1 p).isSome ↔
+      ∃ m ∈ M, if rev then p ≤ m else m ≤ p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Algorithms.lean#L90">Source · L90 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-efd4f97de318376a">
+<h3><a href="#d-efd4f97de318376a">TopComb.InitialScaffold.Grid.fastClip</a></h3>
+<p>Restrict the candidates by two sweeps.</p><pre class="source" tabindex="0"><code>noncomputable def fastClip (C : Finset (Point d)) : Finset (Point d) × ℕ :=
+  let a := hits hd X.births C false
+  let b := hits hd X.boundary C X.upper
+  (C.filter (fun p =&gt; (a.1 p).isSome ∧ (b.1 p).isSome = X.upper), a.2 + b.2 + #C)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Algorithms.lean#L106">Source · L106 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-41be3c583f49cd52">
+<h3><a href="#d-41be3c583f49cd52">TopComb.InitialScaffold.Grid.fastClip_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem fastClip_eq (C : Finset (Point d)) : (fastClip X hd C).1 = clip X C</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Algorithms.lean#L111">Source · L111 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fd790394e724e2c9">
+<h3><a href="#d-fd790394e724e2c9">TopComb.InitialScaffold.Grid.threshold</a></h3>
+<p>Three upper thresholds, strict on the designated axes.</p><pre class="source" tabindex="0"><code>def threshold (z : Point d × Fin d × Fin d) (k : Fin d) : ℤ :=
+  (z.1 k : ℤ) + if k = z.2.1 ∨ k = z.2.2 then 0 else 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Algorithms.lean#L122">Source · L122 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8e722a6e379009c2">
+<h3><a href="#d-8e722a6e379009c2">TopComb.InitialScaffold.Grid.threshold_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem threshold_iff (p a : Point d) (i j : Fin d) :
+    (∀ k, signed false a k &lt; threshold (p, i, j) k) ↔ a ≤ p ∧ a i &lt; p i ∧ a j &lt; p j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Algorithms.lean#L125">Source · L125 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-95e81ed3db75cd9c">
+<h3><a href="#d-95e81ed3db75cd9c">TopComb.InitialScaffold.Grid.requests</a></h3>
+<p>One request for each candidate and ordered pair of axes.</p><pre class="source" tabindex="0"><code>def requests (C : Finset (Point d)) := C ×ˢ (univ : Finset (Fin d × Fin d))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Algorithms.lean#L142">Source · L142 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f17e272c59e6da7f">
+<h3><a href="#d-f17e272c59e6da7f">TopComb.InitialScaffold.Grid.card_requests</a></h3>
+<pre class="source" tabindex="0"><code>theorem card_requests (C : Finset (Point d)) : #(requests C) = #C * (d * d)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Algorithms.lean#L144">Source · L144 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7272599f8d8391a7">
+<h3><a href="#d-7272599f8d8391a7">TopComb.InitialScaffold.Grid.fastTables</a></h3>
+<p>Compute all witness tables by one sweep.</p><pre class="source" tabindex="0"><code>noncomputable def fastTables (M C : Finset (Point d)) : (Point d → Table d) × ℕ :=
+  let t := boxes hd M (requests C) false threshold
+  (fun p i j =&gt; t.1 (p, i, j), t.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Algorithms.lean#L148">Source · L148 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6505e470e7cc4842">
+<h3><a href="#d-6505e470e7cc4842">TopComb.InitialScaffold.Grid.valid_fastTables</a></h3>
+<pre class="source" tabindex="0"><code>theorem valid_fastTables (M C : Finset (Point d)) (p : Point d) (hp : p ∈ C) :
+    Valid M p ((fastTables hd M C).1 p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Algorithms.lean#L152">Source · L152 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-798b8deb14a7beef">
+<h3><a href="#d-798b8deb14a7beef">TopComb.InitialScaffold.Grid.fast</a></h3>
+<p>Algorithm for dimensions two and three.</p><pre class="source" tabindex="0"><code>noncomputable def fast : Rows (Point d) × ℕ :=
+  let c := fastCandidates hd X.births
+  let r := fastClip X hd c.1
+  let t := fastTables hd X.births r.1
+  let u := collect r.1 t.1
+  (u.1, c.2 + r.2 + t.2 + u.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Algorithms.lean#L164">Source · L164 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7ee4fb1bacb10eeb">
+<h3><a href="#d-7ee4fb1bacb10eeb">TopComb.InitialScaffold.Grid.boxes_cost_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem boxes_cost_le {M : Finset (Point d)} {β : Type*} {D : Finset β}
+    (rev : Bool) (b : β → Fin d → ℤ) {n t : ℕ}
+    (hm : #M ≤ n) (hq : #D ≤ t * n) (ht : t ≤ 36) :
+    (boxes hd M D rev b).2 ≤ (2 * (1 + t) + t) * (n * fee (37 * n))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Algorithms.lean#L171">Source · L171 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-35bcd747b382f58a">
+<h3><a href="#d-35bcd747b382f58a">TopComb.InitialScaffold.Grid.fast_cost</a></h3>
+<pre class="source" tabindex="0"><code>theorem fast_cost :
+    (fast X hd).2 ≤ 256 * (X.size * fee (37 * X.size))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Algorithms.lean#L186">Source · L186 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-266c30ac8c479e77">
+<h3><a href="#d-266c30ac8c479e77">TopComb.InitialScaffold.Grid.fast_spec</a></h3>
+<p>Theorem 3.16(i) of arXiv:2601.00209 for either presentation. The logarithmic factor is <code>1 + ⌈log₂(37n)⌉</code>, where <code>n</code> counts both sets of records.</p><pre class="source" tabindex="0"><code>theorem fast_spec (hQ : Q.OrdConnected) (hX : Presents X Q) :
+    Reports (Subtype.val : Q → Point d) (fast X hd).1 ∧
+    (fast X hd).2 ≤ 256 * (X.size * fee (37 * X.size))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Algorithms.lean#L236">Source · L236 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/LimitCompletion.lean#L101">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.ScaffoldBounds.Planar/">TopComb.ScaffoldBounds.Planar</a><a class="ref" href="../../modules/TopComb.ScaffoldBounds.Presentation/">TopComb.ScaffoldBounds.Presentation</a><span class="ref muted">Mathlib.Tactic.Ring</span><span class="ref muted">Mathlib.Tactic.GCongr</span></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/cb15590a2c4520059ba906556b71971a0cecf024">cb15590</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

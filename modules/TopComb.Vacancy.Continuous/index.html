@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Vacancy.Continuous · TopComb</title>
+<meta name="description" content="Lean module TopComb.Vacancy.Continuous of TopComb. The continuous one-vacancy fundamental group. Theorem 1.2 of Alvarado-Garduño, González and Kahle, arXiv:2504.12201v2.">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.Vacancy.Continuous/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Vacancy.Continuous">
+<meta property="og:description" content="Lean module TopComb.Vacancy.Continuous of TopComb. The continuous one-vacancy fundamental group. Theorem 1.2 of Alvarado-Garduño, González and Kahle, arXiv:2504.12201v2.">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.Vacancy.Continuous/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Vacancy.Continuous">
+<meta name="twitter:description" content="Lean module TopComb.Vacancy.Continuous of TopComb. The continuous one-vacancy fundamental group. Theorem 1.2 of Alvarado-Garduño, González and Kahle, arXiv:2504.12201v2.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Continuous</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The continuous one-vacancy fundamental group</h1>
+<div class="chips"><a href="../../topics/configuration-spaces/" class="method">Configuration spaces and test maps</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Theorem 1.2 of Alvarado-Garduño, González and Kahle, arXiv:2504.12201v2. All basepoints are allowed. The parameters p and q are the board side lengths minus one.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Vacancy.Continuous</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/Vacancy/Continuous.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-6ef274488a674a37">
+<h3><a href="#d-6ef274488a674a37">TopComb.Vacancy.induced</a></h3>
+<p>Homotopy equivalences induce isomorphisms on the vertex groups.</p><pre class="source" tabindex="0"><code>def induced {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    (e : X ≃ₕ Y) (x : X) : FundamentalGroup X x ≃* FundamentalGroup Y (e x) := by
+  let F := (FundamentalGroupoidFunctor.equivOfHomotopyEquiv e).functor
+  let v := FundamentalGroupoid.mk x
+  apply MulEquiv.ofBijective (F.mapEnd v)
+  constructor
+  · intro a b h
+    exact CategoryTheory.End.ext (F.map_injective (congrArg CategoryTheory.End.asHom h))
+  intro a
+  obtain ⟨b,hb⟩ := F.map_surjective a.asHom
+  exact ⟨⟨b⟩,CategoryTheory.End.ext hb⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/Vacancy/Continuous.lean#L31">Source · L31 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/Vacancy.lean#L213">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-18780f0bf51df157">
+<h3><a href="#d-18780f0bf51df157">TopComb.Vacancy.equivalence</a></h3>
+<p>The continuous space of unordered square configurations with one vacancy has the homotopy type of the grid.</p><pre class="source" tabindex="0"><code>def equivalence (h : n+1 = (p+1)*(q+1)) : UC n p q ≃ₕ ↥(Wire p q) :=
+  (unordered n p q).symm.trans (vacancyHomeo h).toHomotopyEquiv</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/Vacancy/Continuous.lean#L45">Source · L45 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/Vacancy.lean#L219">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7203581b6e6ae5b2">
+<h3><a href="#d-7203581b6e6ae5b2">TopComb.Vacancy.fundamental</a></h3>
+<p>The one-vacancy braid group is free, with one generator per unit face.</p><pre class="source" tabindex="0"><code>def fundamental (h : n+1 = (p+1)*(q+1)) (x : UC n p q) :
+    FundamentalGroup (UC n p q) x ≃* FreeGroup (Fin (p*q)) :=
+  (induced (equivalence h) x).trans (GridWire.fundamental _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/Vacancy/Continuous.lean#L49">Source · L49 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/Vacancy.lean#L225">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-36e4343600006fe9">
+<h3><a href="#d-36e4343600006fe9">TopComb.Vacancy.theorem12</a></h3>
+<p>Theorem 1.2 in terms of the side lengths of the original rectangle.</p><pre class="source" tabindex="0"><code>def theorem12 (w h : ℕ) (hw : 2 ≤ w) (hh : 2 ≤ h)
+    (x : UC (w*h-1) (w-1) (h-1)) :
+    FundamentalGroup (UC (w*h-1) (w-1) (h-1)) x ≃*
+      FreeGroup (Fin ((w-1)*(h-1))) := by
+  apply fundamental _ x
+  have : 1 ≤ w*h := Nat.mul_pos (by omega) (by omega)
+  rw [Nat.sub_add_cancel this,Nat.sub_add_cancel (by omega : 1 ≤ w),
+    Nat.sub_add_cancel (by omega : 1 ≤ h)]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/Vacancy/Continuous.lean#L54">Source · L54 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/Vacancy.lean#L231">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps</span><a class="ref" href="../../modules/TopComb.Vacancy.Compact/">TopComb.Vacancy.Compact</a><a class="ref" href="../../modules/TopComb.GridWire.Main/">TopComb.GridWire.Main</a><a class="ref" href="../../modules/TopComb.SquareSnap.Quotient/">TopComb.SquareSnap.Quotient</a></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.GridBouquet.Main/">TopComb.GridBouquet.Main</a><a class="ref" href="../../modules/TopComb.GridVacancy.Main/">TopComb.GridVacancy.Main</a><a class="ref" href="../../modules/TopComb.StripWidth.Main/">TopComb.StripWidth.Main</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/cb15590a2c4520059ba906556b71971a0cecf024">cb15590</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TverbergGraphs.RootedInduction · TopComb</title>
+<meta name="description" content="Lean module TopComb.TverbergGraphs.RootedInduction of TopComb. The induction for complexes of partial proper list colorings of rooted graphs. Let F be a graph with a root in every component, and let φ(w) = 2 deg(w) + χ(w), where χ(w) is 0 or 1, and …">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.TverbergGraphs.RootedInduction/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TverbergGraphs.RootedInduction">
+<meta property="og:description" content="Lean module TopComb.TverbergGraphs.RootedInduction of TopComb. The induction for complexes of partial proper list colorings of rooted graphs. Let F be a graph with a root in every component, and let φ(w) = 2 deg(w) + χ(w), where χ(w) is 0 or 1, and …">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.TverbergGraphs.RootedInduction/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TverbergGraphs.RootedInduction">
+<meta name="twitter:description" content="Lean module TopComb.TverbergGraphs.RootedInduction of TopComb. The induction for complexes of partial proper list colorings of rooted graphs. Let F be a graph with a root in every component, and let φ(w) = 2 deg(w) + χ(w), where χ(w) is 0 or 1, and …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">RootedInduction</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The induction for complexes of partial proper list colorings of rooted graphs</h1>
+<div class="chips"><a href="../../topics/intersection-theorems/" class="method">Tverberg, Kneser and embedding theorems</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>F</code> be a graph with a root in every component, and let <code>φ(w) = 2 deg(w) + χ(w)</code>, where <code>χ(w)</code> is <code>0</code> or <code>1</code>, and <code>χ(w) = 1</code> for the roots. This file contains the induction that proves the connectivity bound <code>v - 2 - κ</code>, <code>κ = ∑ max{0, φ(w) - |L_w|}</code>, of Theorem 3.3 of arXiv:2611.41670. The induction uses only two properties of the graph: the condition for <code>χ(w) = 1</code> is inherited from induced subgraphs, and every induced subgraph without isolated vertices contains a vertex as in Step 3 of the…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TverbergGraphs.RootedInduction</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/TverbergGraphs/RootedInduction.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-d83680bbd75ea485">
+<h3><a href="#d-d83680bbd75ea485">TopComb.TverbergGraphs.HasReduction</a></h3>
+<p>The conclusion of Step 3 in the proof of Theorem 3.3 of arXiv:2611.41670 for the subgraph of <code>F</code> induced on <code>s</code> with the root set <code>ρ</code>: there is a simplicial vertex that is not a root, or a vertex <code>u</code> that is not a root, satisfies the condition <code>T</code>, and whose neighbors are two vertices <code>y₁</code>, <code>y₂</code> of degree two that satisfy the condition <code>T</code>, and that after the deletion of <code>u</code> remain linked and do not satisfy <code>T</code>.</p><pre class="source" tabindex="0"><code>def HasReduction (F : SimpleGraph Y) (T : Finset Y → Y → Prop) (s ρ : Finset Y) : Prop :=
+  (∃ w ∈ s, w ∉ ρ ∧ ∀ y ∈ s, ∀ z ∈ s, F.Adj w y → F.Adj w z → y ≠ z → F.Adj y z) ∨
+  ∃ u ∈ s, u ∉ ρ ∧ ∃ y₁ ∈ s, ∃ y₂ ∈ s, y₁ ≠ y₂ ∧ (∀ y ∈ s, F.Adj u y ↔ y = y₁ ∨ y = y₂) ∧
+    T s u ∧ T s y₁ ∧ T s y₂ ∧ degreeIn F s y₁ = 2 ∧ degreeIn F s y₂ = 2 ∧
+    ¬T (s.erase u) y₁ ∧ ¬T (s.erase u) y₂ ∧ Linked F (s.erase u) y₁ y₂</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/TverbergGraphs/RootedInduction.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b1945a8fe4db6bd7">
+<h3><a href="#d-b1945a8fe4db6bd7">TopComb.TverbergGraphs.deficit</a></h3>
+<p>The sum <code>κ = ∑ max{0, φ(w) - |L_w|}</code> over the vertices of the subgraph induced on <code>s</code>.</p><pre class="source" tabindex="0"><code>def deficit (F : SimpleGraph Y) (T : Finset Y → Y → Prop) (s ρ : Finset Y) (L : Y → Finset κ) : ℕ :=
+  ∑ w ∈ s, (colorBound F T s ρ w - #(L w))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/TverbergGraphs/RootedInduction.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-07d0e0740dd38b99">
+<h3><a href="#d-07d0e0740dd38b99">TopComb.TverbergGraphs.BoundHolds</a></h3>
+<p>The statement of the theorem for the subgraph induced on <code>s</code>, all root sets and all lists.</p><pre class="source" tabindex="0"><code>def BoundHolds (F : SimpleGraph Y) (T : Finset Y → Y → Prop) (R κ : Type*) [CommRing R]
+    (s : Finset Y) : Prop :=
+  ∀ (ρ : Finset Y) (L : Y → Finset κ) (m : ℕ), IsRootSet F s ρ → (∀ w ∉ s, L w = ∅) →
+    m + deficit F T s ρ L ≤ #s → IsAcyclicBelow R (listColoringComplex F L) m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/TverbergGraphs/RootedInduction.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5332db787a0e256a">
+<h3><a href="#d-5332db787a0e256a">TopComb.TverbergGraphs.deficit_eq_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem deficit_eq_zero (h : ∀ w ∈ s, colorBound F T s ρ w ≤ #(L w)) : deficit F T s ρ L = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/TverbergGraphs/RootedInduction.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fee31a779acef204">
+<h3><a href="#d-fee31a779acef204">TopComb.TverbergGraphs.isAcyclicBelow_of_simplicial</a></h3>
+<p>Steps 2 and 4 of the proof of Theorem 3.3 of arXiv:2611.41670: a simplicial vertex <code>w</code> whose deletion does not require additional roots.</p><pre class="source" tabindex="0"><code>theorem isAcyclicBelow_of_simplicial (hT : ∀ s t w, s ⊆ t → T s w → T t w)
+    (ih : ∀ x ∈ s, BoundHolds F T R κ (s.erase x)) (hρ : IsRootSet F s ρ)
+    (hL : ∀ w ∉ s, L w = ∅) (h0 : ∀ w ∈ s, colorBound F T s ρ w ≤ #(L w)) {w : Y} (hw : w ∈ s)
+    (hLw : (L w).Nonempty) (hsimp : ∀ y ∈ s, ∀ z ∈ s, F.Adj w y → F.Adj w z → y ≠ z → F.Adj y z)
+    {ρ&#39; : Finset Y} (hρ&#39; : IsRootSet F (s.erase w) ρ&#39;) (hsub : ρ&#39; ⊆ ρ) :
+    IsAcyclicBelow R (listColoringComplex F L) #s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/TverbergGraphs/RootedInduction.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-260435151168cbe0">
+<h3><a href="#d-260435151168cbe0">TopComb.TverbergGraphs.isAcyclicBelow_of_cycle_vertex</a></h3>
+<p>Step 5 of the proof of Theorem 3.3 of arXiv:2611.41670: a vertex <code>u</code> on a cycle whose neighbors have degree two.</p><pre class="source" tabindex="0"><code>theorem isAcyclicBelow_of_cycle_vertex (hT : ∀ s t w, s ⊆ t → T s w → T t w)
+    (hρ : IsRootSet F s ρ) (hL : ∀ w ∉ s, L w = ∅)
+    (h0 : ∀ w ∈ s, colorBound F T s ρ w ≤ #(L w)) {u y₁ y₂ : Y} (hu : u ∈ s)
+    (ih : BoundHolds F T R κ (s.erase u)) (huρ : u ∉ ρ) (hy₁ : y₁ ∈ s) (hy₂ : y₂ ∈ s)
+    (h12 : y₁ ≠ y₂) (hN : ∀ y ∈ s, F.Adj u y ↔ y = y₁ ∨ y = y₂) (hTu : T s u) (hT₁ : T s y₁)
+    (hT₂ : T s y₂) (hd₁ : degreeIn F s y₁ = 2) (hd₂ : degreeIn F s y₂ = 2)
+    (hT₁&#39; : ¬T (s.erase u) y₁) (hT₂&#39; : ¬T (s.erase u) y₂) (hlink : Linked F (s.erase u) y₁ y₂) :
+    IsAcyclicBelow R (listColoringComplex F L) #s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/TverbergGraphs/RootedInduction.lean#L134">Source · L134 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-76ac43635479d5eb">
+<h3><a href="#d-76ac43635479d5eb">TopComb.TverbergGraphs.isAcyclicBelow_listColoringComplex_of_hasReduction</a></h3>
+<p>The induction in the proof of Theorem 3.3 of arXiv:2611.41670. Let <code>F</code> be a graph and let <code>T s w</code> be a condition for a vertex <code>w</code> of the subgraph induced on <code>s</code> that is inherited by larger sets <code>s</code>. Assume that every nonempty induced subgraph without isolated vertices has a reduction in the sense of <code>HasReduction</code> for every root set. Then for every finite set <code>s</code> of vertices, every root set <code>ρ</code> of <code>F[s]</code>, and lists <code>L</code> with an infinite set of possible colors, the complex of partial proper list colorings of <code>F[s]</code> is homologically <code>(v - 2 - κ)</code>-connected, <code>v = |s|</code>.</p><pre class="source" tabindex="0"><code>theorem isAcyclicBelow_listColoringComplex_of_hasReduction [Infinite κ]
+    (hT : ∀ s t w, s ⊆ t → T s w → T t w)
+    (hred : ∀ s ρ : Finset Y, s.Nonempty → (∀ v ∈ s, ∃ w ∈ s, F.Adj v w) → IsRootSet F s ρ →
+      HasReduction F T s ρ) (s : Finset Y) : BoundHolds F T R κ s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/TverbergGraphs/RootedInduction.lean#L244">Source · L244 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TverbergGraphs.ConnectivityLemmas/">TopComb.TverbergGraphs.ConnectivityLemmas</a><a class="ref" href="../../modules/TopComb.TverbergGraphs.RootSets/">TopComb.TverbergGraphs.RootSets</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.TverbergGraphs.RootedColorings/">TopComb.TverbergGraphs.RootedColorings</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/cb15590a2c4520059ba906556b71971a0cecf024">cb15590</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

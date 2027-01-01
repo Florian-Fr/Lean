@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.ScaffoldBounds.Search · TopComb</title>
+<meta name="description" content="Lean module TopComb.ScaffoldBounds.Search of TopComb. Stack searches for initial scaffolds. A traversal removes a vertex from the unvisited set before pushing its neighbors.">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.ScaffoldBounds.Search/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.ScaffoldBounds.Search">
+<meta property="og:description" content="Lean module TopComb.ScaffoldBounds.Search of TopComb. Stack searches for initial scaffolds. A traversal removes a vertex from the unvisited set before pushing its neighbors.">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.ScaffoldBounds.Search/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.ScaffoldBounds.Search">
+<meta name="twitter:description" content="Lean module TopComb.ScaffoldBounds.Search of TopComb. Stack searches for initial scaffolds. A traversal removes a vertex from the unvisited set before pushing its neighbors.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Search</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Stack searches for initial scaffolds</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>A traversal removes a vertex from the unvisited set before pushing its neighbors. The potential is the sum of the remaining adjacency list lengths. Each stack entry costs one pop, including entries for vertices outside the search domain. Choosing one seed per component uses a single unvisited set across all searches.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.ScaffoldBounds.Search</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Search.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-208e3c4be55c5a67">
+<h3><a href="#d-208e3c4be55c5a67">TopComb.InitialScaffold.Search.weight</a></h3>
+<p>Potential of the unvisited set.</p><pre class="source" tabindex="0"><code>def weight (S : Finset α) : ℕ := ∑ x ∈ S, (A x).length</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Search.lean#L24">Source · L24 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-348c2aa3c795606b">
+<h3><a href="#d-348c2aa3c795606b">TopComb.InitialScaffold.Search.weight_erase</a></h3>
+<pre class="source" tabindex="0"><code>theorem weight_erase {S : Finset α} {x : α} (hx : x ∈ S) :
+    weight A (S.erase x) + (A x).length = weight A S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Search.lean#L26">Source · L26 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-88605838f319bea2">
+<h3><a href="#d-88605838f319bea2">TopComb.InitialScaffold.Search.visit</a></h3>
+<p>Visit the stack from the head, returning unvisited vertices and pop count. Termination uses the initial stack length plus the potential.</p><pre class="source" tabindex="0"><code>def visit (S : Finset α) (L : List α) : Finset α × ℕ :=
+  match L with
+  | [] =&gt; (S, 0)
+  | x :: L =&gt;
+    let r := if x ∈ S then visit (S.erase x) (A x ++ L) else visit S L
+    (r.1, r.2 + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Search.lean#L32">Source · L32 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1ead918d06a1baa5">
+<h3><a href="#d-1ead918d06a1baa5">TopComb.InitialScaffold.Search.Visited</a></h3>
+<p>Specification of the remaining vertices. Each visited vertex has all its neighbors processed. No vertex is visited outside the closure of the stack.</p><pre class="source" tabindex="0"><code>structure Visited (S : Finset α) (L : List α) (r : Finset α × ℕ) : Prop where
+  subset : r.1 ⊆ S
+  seeds : ∀ x ∈ L, x ∉ r.1
+  closed : ∀ x ∈ S, x ∉ r.1 → ∀ y ∈ A x, y ∉ r.1
+  least : ∀ p : α → Prop, (∀ x ∈ L, x ∈ S → p x) →
+    (∀ x ∈ S, p x → ∀ y ∈ A x, y ∈ S → p y) → ∀ x ∈ S, x ∉ r.1 → p x
+  cost : r.2 + weight A r.1 ≤ L.length + weight A S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Search.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a955b89615f2ff35">
+<h3><a href="#d-a955b89615f2ff35">TopComb.InitialScaffold.Search.visit_spec</a></h3>
+<pre class="source" tabindex="0"><code>theorem visit_spec (n : ℕ) (S : Finset α) (L : List α)
+    (hn : L.length + weight A S ≤ n) : Visited A S L (visit A S L)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Search.lean#L56">Source · L56 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/LimitCompletion.lean#L53">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d07bef75c78eadae">
+<h3><a href="#d-d07bef75c78eadae">TopComb.InitialScaffold.Search.flood</a></h3>
+<p>Reach the unvisited vertices accessible from one seed.</p><pre class="source" tabindex="0"><code>def flood (S : Finset α) (x : α) := visit A S [x]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Search.lean#L114">Source · L114 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c4dc0a13e3e50ae8">
+<h3><a href="#d-c4dc0a13e3e50ae8">TopComb.InitialScaffold.Search.flood_spec</a></h3>
+<pre class="source" tabindex="0"><code>theorem flood_spec (S : Finset α) (x : α) : Visited A S [x] (flood A S x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Search.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a46adf56b8ac4ba5">
+<h3><a href="#d-a46adf56b8ac4ba5">TopComb.InitialScaffold.Search.scan</a></h3>
+<p>Mark the vertices reached from each fresh seed. Return the selected seeds and charge one test per seed in addition to the stack pops.</p><pre class="source" tabindex="0"><code>def scan : Finset α → List α → Finset α × ℕ
+  | _, [] =&gt; (∅, 0)
+  | S, x :: L =&gt;
+    if x ∈ S then
+      let r := flood A S x
+      let t := scan r.1 L
+      (insert x t.1, 1 + r.2 + t.2)
+    else
+      let t := scan S L
+      (t.1, t.2 + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Search.lean#L121">Source · L121 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b46343aa83988154">
+<h3><a href="#d-b46343aa83988154">TopComb.InitialScaffold.Search.scan_cost</a></h3>
+<pre class="source" tabindex="0"><code>theorem scan_cost (S : Finset α) (L : List α) :
+    (scan A S L).2 ≤ 2 * L.length + weight A S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Search.lean#L132">Source · L132 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/LimitCompletion.lean#L59">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-29a38d6ce6b6a862">
+<h3><a href="#d-29a38d6ce6b6a862">TopComb.InitialScaffold.Search.Labels</a></h3>
+<p>Labels distinguish the components of <code>V</code>. The second condition characterizes reachability by the closed subsets of the directed graph.</p><pre class="source" tabindex="0"><code>structure Labels (V : Finset α) (f : α → β) : Prop where
+  step : ∀ x ∈ V, ∀ y ∈ A x, y ∈ V → f x = f y
+  propagate : ∀ p : α → Prop, (∀ x ∈ V, p x → ∀ y ∈ A x, y ∈ V → p y) →
+    ∀ x ∈ V, ∀ y ∈ V, f x = f y → p x → p y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Search.lean#L149">Source · L149 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-80bbc9a4f10c2430">
+<h3><a href="#d-80bbc9a4f10c2430">TopComb.InitialScaffold.Search.Selected</a></h3>
+<p>One seed is selected for each label occurring in the unvisited part of the list.</p><pre class="source" tabindex="0"><code>structure Selected (f : α → β) (S : Finset α) (L : List α) (R : Finset α) : Prop where
+  mem : ∀ x ∈ R, x ∈ S ∧ x ∈ L
+  cover : ∀ x ∈ L, x ∈ S → ∃ y ∈ R, f y = f x
+  unique : Set.InjOn f R</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Search.lean#L155">Source · L155 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e630d493052c18d6">
+<h3><a href="#d-e630d493052c18d6">TopComb.InitialScaffold.Search.Labels.scan_aux</a></h3>
+<pre class="source" tabindex="0"><code>theorem Labels.scan_aux (h : Labels A V f) (S : Finset α) (L : List α) (hS : S ⊆ V)
+    (hs : ∀ x ∈ S, ∀ y ∈ V, f x = f y → y ∈ S) : Selected f S L (scan A S L).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Search.lean#L162">Source · L162 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f9313c827178148c">
+<h3><a href="#d-f9313c827178148c">TopComb.InitialScaffold.Search.Labels.selected</a></h3>
+<pre class="source" tabindex="0"><code>theorem Labels.selected (h : Labels A V f) (L : List α) :
+    Selected f V L (scan A V L).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Search.lean#L219">Source · L219 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Algebra.Order.BigOperators.Group.Finset</span><span class="ref muted">Mathlib.Data.Finset.Card</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.ScaffoldBounds.Rows/">TopComb.ScaffoldBounds.Rows</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/cb15590a2c4520059ba906556b71971a0cecf024">cb15590</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

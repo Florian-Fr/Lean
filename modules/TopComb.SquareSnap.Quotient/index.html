@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.SquareSnap.Quotient · TopComb</title>
+<meta name="description" content="Lean module TopComb.SquareSnap.Quotient of TopComb. Unordered square configurations. Proposition 4.1 of arXiv:2504.12201.">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.SquareSnap.Quotient/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.SquareSnap.Quotient">
+<meta property="og:description" content="Lean module TopComb.SquareSnap.Quotient of TopComb. Unordered square configurations. Proposition 4.1 of arXiv:2504.12201.">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.SquareSnap.Quotient/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.SquareSnap.Quotient">
+<meta name="twitter:description" content="Lean module TopComb.SquareSnap.Quotient of TopComb. Unordered square configurations. Proposition 4.1 of arXiv:2504.12201.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Quotient</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Unordered square configurations</h1>
+<div class="chips"><a href="../../topics/configuration-spaces/" class="method">Configuration spaces and test maps</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Proposition 4.1 of arXiv:2504.12201. The homotopies descend along quotients because the labels are treated symmetrically.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.SquareSnap.Quotient</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SquareSnap/Quotient.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-abe88f3385dc8eb5">
+<h3><a href="#d-abe88f3385dc8eb5">TopComb.SquareSnap.descend</a></h3>
+<p>Continuous descent of a map of spaces with equivalence relations.</p><pre class="source" tabindex="0"><code>def descend (hf : ∀ x y, s.r x y → r.r (f x) (f y)) : C(Quotient s, Quotient r) :=
+  ⟨Quotient.map&#39; f hf,f.continuous.quotient_map&#39; hf⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SquareSnap/Quotient.lean#L30">Source · L30 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/SquareSnap.lean#L141">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5be612dc2c6568b4">
+<h3><a href="#d-5be612dc2c6568b4">TopComb.SquareSnap.descendMotion</a></h3>
+<p>Descend a homotopy witnessing that a composite is homotopic to the identity.</p><pre class="source" tabindex="0"><code>def descendMotion (f : C(A,B)) (g : C(B,A)) (hf : ∀ x y, s.r x y → r.r (f x) (f y))
+    (hg : ∀ x y, r.r x y → s.r (g x) (g y))
+    (H : (g.comp f).Homotopy (ContinuousMap.id _))
+    (he : ∀ t x y, s.r x y → s.r (H (t,x)) (H (t,y))) :
+    ((descend g hg).comp (descend f hf)).Homotopy (ContinuousMap.id _) where
+  toFun x := Quotient.map&#39; (fun a =&gt; H (x.1,a)) (he x.1) x.2
+  continuous_toFun := by
+    apply (isQuotientMap_quotient_mk&#39; (s := s)).continuous_lift_prod_right
+    exact continuous_quotient_mk&#39;.comp H.continuous
+  map_zero_left := by
+    rintro ⟨x⟩
+    exact congrArg (Quotient.mk s) (H.map_zero_left x)
+  map_one_left := by
+    rintro ⟨x⟩
+    exact congrArg (Quotient.mk s) (H.map_one_left x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SquareSnap/Quotient.lean#L34">Source · L34 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/SquareSnap.lean#L147">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e3a472bfad24b8b9">
+<h3><a href="#d-e3a472bfad24b8b9">TopComb.SquareSnap.unorderedInclusion</a></h3>
+<p>Inclusion after forgetting labels.</p><pre class="source" tabindex="0"><code>def unorderedInclusion (n w h : ℕ) : C(UX n w h, UC n w h) :=
+  descend (inclusion n w h) fun _ _ h =&gt; h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SquareSnap/Quotient.lean#L53">Source · L53 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/SquareSnap.lean#L153">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e362a20ec1aa2a70">
+<h3><a href="#d-e362a20ec1aa2a70">TopComb.SquareSnap.unorderedCompress</a></h3>
+<p>Compression after forgetting labels.</p><pre class="source" tabindex="0"><code>def unorderedCompress (n w h : ℕ) : C(UC n w h, UX n w h) :=
+  descend (compress n w h) (by
+    rintro x y ⟨e,he⟩
+    exact ⟨e,fun i =&gt; congrArg (press w h) (he i)⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SquareSnap/Quotient.lean#L57">Source · L57 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/SquareSnap.lean#L159">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b74319e0f4f9d63c">
+<h3><a href="#d-b74319e0f4f9d63c">TopComb.SquareSnap.unordered</a></h3>
+<p>Proposition 4.1, the inclusion of unordered cubical configurations into unordered continuous configurations is a homotopy equivalence.</p><pre class="source" tabindex="0"><code>def unordered (n w h : ℕ) : UX n w h ≃ₕ UC n w h where
+  toFun := unorderedInclusion n w h
+  invFun := unorderedCompress n w h
+  left_inv := by
+    unfold unorderedInclusion unorderedCompress
+    refine ⟨descendMotion _ _ _ _ (discreteMotion _ _ _) ?_⟩
+    rintro t x y ⟨e,he⟩
+    exact ⟨e,fun i =&gt; congrArg (path w h t) (he i)⟩
+  right_inv := by
+    unfold unorderedInclusion unorderedCompress
+    refine ⟨descendMotion _ _ _ _ (motion _ _ _) ?_⟩
+    rintro t x y ⟨e,he⟩
+    exact ⟨e,fun i =&gt; congrArg (path w h t) (he i)⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SquareSnap/Quotient.lean#L64">Source · L64 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/SquareSnap.lean#L165">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.SquareSnap.Equivalence/">TopComb.SquareSnap.Equivalence</a><a class="ref" href="../../modules/TopComb.SquareSnap.Orbit/">TopComb.SquareSnap.Orbit</a><span class="ref muted">Mathlib.Topology.CompactOpen</span></details>
+<details><summary>Directly imported by (6)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.GridVacancy.Board/">TopComb.GridVacancy.Board</a><a class="ref" href="../../modules/TopComb.GridVacancy.Deleted/">TopComb.GridVacancy.Deleted</a><a class="ref" href="../../modules/TopComb.SquareSnap.Symmetry/">TopComb.SquareSnap.Symmetry</a><a class="ref" href="../../modules/TopComb.StripWidth.Motion/">TopComb.StripWidth.Motion</a><a class="ref" href="../../modules/TopComb.TwoTileBraid.Direction/">TopComb.TwoTileBraid.Direction</a><a class="ref" href="../../modules/TopComb.Vacancy.Continuous/">TopComb.Vacancy.Continuous</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/cb15590a2c4520059ba906556b71971a0cecf024">cb15590</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

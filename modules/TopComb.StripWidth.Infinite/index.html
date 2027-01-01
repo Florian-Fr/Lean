@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.StripWidth.Infinite · TopComb</title>
+<meta name="description" content="Lean module TopComb.StripWidth.Infinite of TopComb. Stable height of a disk strip. For a strip of height at least the number of disks, the inclusion into the configuration space of points in the plane is a homotopy equivalence.">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.StripWidth.Infinite/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.StripWidth.Infinite">
+<meta property="og:description" content="Lean module TopComb.StripWidth.Infinite of TopComb. Stable height of a disk strip. For a strip of height at least the number of disks, the inclusion into the configuration space of points in the plane is a homotopy equivalence.">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.StripWidth.Infinite/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.StripWidth.Infinite">
+<meta name="twitter:description" content="Lean module TopComb.StripWidth.Infinite of TopComb. Stable height of a disk strip. For a strip of height at least the number of disks, the inclusion into the configuration space of points in the plane is a homotopy equivalence.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Infinite</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Stable height of a disk strip</h1>
+<div class="chips"><a href="../../topics/configuration-spaces/" class="method">Configuration spaces and test maps</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>For a strip of height at least the number of disks, the inclusion into the configuration space of points in the plane is a homotopy equivalence. Compare both spaces with the square board of the same height and width.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.StripWidth.Infinite</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/StripWidth/Infinite.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-c1c428c1287acb6f">
+<h3><a href="#d-c1c428c1287acb6f">TopComb.StripWidth.cancel</a></h3>
+<p>Cancel a homotopy equivalence from a commuting triangle.</p><pre class="source" tabindex="0"><code>def cancel {X Y Z : Type} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
+    (e : X ≃ₕ Y) (d : X ≃ₕ Z) (f : C(Y,Z)) (hf : f.comp e.toFun = d.toFun) :
+    Y ≃ₕ Z := by
+  let c := e.symm.trans d
+  have he : c.toFun.Homotopic f := by
+    change (d.toFun.comp e.invFun).Homotopic f
+    rw [← hf]
+    exact Homotopic.comp (.refl f) e.right_inv
+  exact {
+    toFun := f
+    invFun := c.invFun
+    left_inv := (Homotopic.comp (.refl _) he.symm).trans c.left_inv
+    right_inv := (Homotopic.comp he.symm (.refl _)).trans c.right_inv }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/StripWidth/Infinite.lean#L24">Source · L24 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-df0e5c70899d6dbd">
+<h3><a href="#d-df0e5c70899d6dbd">TopComb.StripWidth.centers</a></h3>
+<p>Forget the unit diameter, keeping all centers unchanged.</p><pre class="source" tabindex="0"><code>def centers (n h : ℕ) : C(DiskStrip n h, Points n) where
+  toFun p := ⟨p.val,by
+    intro i j he
+    by_contra hij
+    have hs := p.property.2 i j hij
+    simp [Round,he] at hs
+    exact one_pos.not_ge hs⟩
+  continuous_toFun := continuous_subtype_val.subtype_mk _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/StripWidth/Infinite.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-452bb192ebb75701">
+<h3><a href="#d-452bb192ebb75701">TopComb.StripWidth.orderedInfinite</a></h3>
+<p>The second equivalence of (2) in arXiv:2504.12201 with labels.</p><pre class="source" tabindex="0"><code>def orderedInfinite (hh : n ≤ h+1) : DiskStrip n h ≃ₕ Points n :=
+  cancel (orderedDisks h hh) (boardPlane hh hh) (centers n h) (by
+    apply ContinuousMap.ext
+    exact fun p =&gt; Subtype.ext (boardPlane_val hh hh p).symm)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/StripWidth/Infinite.lean#L49">Source · L49 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/StripWidth.lean#L201">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-69f7f7fa87830463">
+<h3><a href="#d-69f7f7fa87830463">TopComb.StripWidth.infinite</a></h3>
+<p>The second equivalence of (2) in arXiv:2504.12201 without labels.</p><pre class="source" tabindex="0"><code>def infinite (hh : n ≤ h+1) : UDiskStrip n h ≃ₕ UPoints n :=
+  cancel (disks h hh) (plane hh hh) (descend (centers n h) (fun _ _ he =&gt; he)) (by
+    apply ContinuousMap.ext
+    rintro ⟨p⟩
+    exact congrArg (Quotient.mk _) (show centers n h (orderedDisks h hh p) =
+      boardPlane hh hh p from Subtype.ext (boardPlane_val hh hh p).symm))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/StripWidth/Infinite.lean#L55">Source · L55 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/StripWidth.lean#L207">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-85821ce2c74674cf">
+<h3><a href="#d-85821ce2c74674cf">TopComb.StripWidth.orderedInfinite_val</a></h3>
+<pre class="source" tabindex="0"><code>theorem orderedInfinite_val (hh : n ≤ h+1) (p : DiskStrip n h) :
+    (orderedInfinite hh p).val = p.val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/StripWidth/Infinite.lean#L62">Source · L62 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/StripWidth.lean#L213">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-378526b601d3a884">
+<h3><a href="#d-378526b601d3a884">TopComb.StripWidth.infinite_val</a></h3>
+<pre class="source" tabindex="0"><code>theorem infinite_val (hh : n ≤ h+1) (p : DiskStrip n h) :
+    infinite hh (Quotient.mk _ p) = Quotient.mk _ (orderedInfinite hh p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/StripWidth/Infinite.lean#L65">Source · L65 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/StripWidth.lean#L219">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-55e878450f9efeb8">
+<h3><a href="#d-55e878450f9efeb8">TopComb.StripWidth.pureInfinite</a></h3>
+<p>The classical pure braid group from a strip of sufficient height.</p><pre class="source" tabindex="0"><code>def pureInfinite (hh : n ≤ h+1) (x : DiskStrip n h) :
+    FundamentalGroup (DiskStrip n h) x ≃* FundamentalGroup (Points n) (orderedInfinite hh x) :=
+  Vacancy.induced (orderedInfinite hh) x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/StripWidth/Infinite.lean#L69">Source · L69 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/StripWidth.lean#L225">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2a7f7f090ea86317">
+<h3><a href="#d-2a7f7f090ea86317">TopComb.StripWidth.braidInfinite</a></h3>
+<p>The classical braid group from a strip of sufficient height.</p><pre class="source" tabindex="0"><code>def braidInfinite (hh : n ≤ h+1) (x : UDiskStrip n h) :
+    FundamentalGroup (UDiskStrip n h) x ≃* FundamentalGroup (UPoints n) (infinite hh x) :=
+  Vacancy.induced (infinite hh) x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/StripWidth/Infinite.lean#L74">Source · L74 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/StripWidth.lean#L231">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1851cb6a07b1003b">
+<h3><a href="#d-1851cb6a07b1003b">TopComb.StripWidth.braidPlane</a></h3>
+<p>The rectangle braid group agrees with the classical braid group whenever both sides are at least the number of squares.</p><pre class="source" tabindex="0"><code>def braidPlane {w : ℕ} (hw : n ≤ w+1) (hh : n ≤ h+1) (x : UC n w h) :
+    FundamentalGroup (UC n w h) x ≃* FundamentalGroup (UPoints n) (plane hw hh x) :=
+  Vacancy.induced (plane hw hh) x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/StripWidth/Infinite.lean#L80">Source · L80 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/StripWidth.lean#L237">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.StripWidth.Plane/">TopComb.StripWidth.Plane</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/cb15590a2c4520059ba906556b71971a0cecf024">cb15590</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.BoxCriterion.Criterion · TopComb</title>
+<meta name="description" content="Lean module TopComb.BoxCriterion.Criterion of TopComb. Equivariant maps to the sphere of a representation with fixed vectors. Let G be a finite elementary abelian p-group and V an orthogonal representation of G of dimension N ≥ 2.">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.BoxCriterion.Criterion/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.BoxCriterion.Criterion">
+<meta property="og:description" content="Lean module TopComb.BoxCriterion.Criterion of TopComb. Equivariant maps to the sphere of a representation with fixed vectors. Let G be a finite elementary abelian p-group and V an orthogonal representation of G of dimension N ≥ 2.">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.BoxCriterion.Criterion/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.BoxCriterion.Criterion">
+<meta name="twitter:description" content="Lean module TopComb.BoxCriterion.Criterion of TopComb. Equivariant maps to the sphere of a representation with fixed vectors. Let G be a finite elementary abelian p-group and V an orthogonal representation of G of dimension N ≥ 2.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Criterion</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Equivariant maps to the sphere of a representation with fixed vectors</h1>
+<div class="chips"><a href="../../topics/discrete-geometry/" class="method">Discrete and computational geometry</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>G</code> be a finite elementary abelian <code>p</code>-group and <code>V</code> an orthogonal representation of <code>G</code> of dimension <code>N ≥ 2</code>. Let <code>T</code> be a compact <code>G</code>-space with the Čech cohomology (coefficients in <code>𝔽_p</code>) of a point in the degrees below <code>N</code>. If the space of fixed vectors is zero, there is no equivariant map <code>T → S(V)</code>; this is a theorem of Volovikov. In general there is no equivariant map whose fibres over the fixed points of <code>S(V)</code> have the cohomology of a point in the degrees below <code>N - 1</code>. This is the…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.BoxCriterion.Criterion</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/BoxCriterion/Criterion.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-59fb186380124351">
+<h3><a href="#d-59fb186380124351">TopComb.BoxCriterion.overFixed</a></h3>
+<p>The part of a <code>G</code>-space over the fixed points of the sphere.</p><pre class="source" tabindex="0"><code>def overFixed (φ : C(T, RepSphere θ)) (hφ : ∀ (g : G) (x : T), φ (g • x) = g • φ x) :
+    SubMulAction G T where
+  carrier := {x | ∀ g : G, g • φ x = φ x}
+  smul_mem&#39; g x hx h := by
+    change ∀ g : G, g • φ x = φ x at hx
+    rw [hφ, hx g, hx h]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/BoxCriterion/Criterion.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8d97a269d6f039f8">
+<h3><a href="#d-8d97a269d6f039f8">TopComb.BoxCriterion.toFixedSphere</a></h3>
+<p>The map of the part over the fixed points to the sphere of the fixed vectors.</p><pre class="source" tabindex="0"><code>def toFixedSphere (φ : C(T, RepSphere θ)) (hφ : ∀ (g : G) (x : T), φ (g • x) = g • φ x) :
+    C(overFixed φ hφ, FixedSphere θ) where
+  toFun x := RepSphere.mk (⟨RepSphere.val θ (φ x), fun g _ =&gt;
+    congrArg (RepSphere.val θ) (x.2 g)⟩ : fixedVec θ ⊤) (RepSphere.norm_val (φ x))
+  continuous_toFun := ((RepSphere.continuous_val.comp
+    (φ.continuous.comp continuous_subtype_val)).subtype_mk _).subtype_mk _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/BoxCriterion/Criterion.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0f9adcfa3584df01">
+<h3><a href="#d-0f9adcfa3584df01">TopComb.BoxCriterion.fixedIncl_toFixedSphere</a></h3>
+<pre class="source" tabindex="0"><code>theorem fixedIncl_toFixedSphere (φ : C(T, RepSphere θ))
+    (hφ : ∀ (g : G) (x : T), φ (g • x) = g • φ x) (x : overFixed φ hφ) :
+    fixedIncl θ (toFixedSphere φ hφ x) = φ x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/BoxCriterion/Criterion.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-82ca281cfdfeb6e8">
+<h3><a href="#d-82ca281cfdfeb6e8">TopComb.BoxCriterion.toFixedSphere_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem toFixedSphere_smul (φ : C(T, RepSphere θ))
+    (hφ : ∀ (g : G) (x : T), φ (g • x) = g • φ x) (g : G) (x : overFixed φ hφ) :
+    toFixedSphere φ hφ (g • x) = g • toFixedSphere φ hφ x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/BoxCriterion/Criterion.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bbca88141ad04d2a">
+<h3><a href="#d-bbca88141ad04d2a">TopComb.BoxCriterion.isClosed_overFixed</a></h3>
+<pre class="source" tabindex="0"><code>theorem isClosed_overFixed (φ : C(T, RepSphere θ))
+    (hφ : ∀ (g : G) (x : T), φ (g • x) = g • φ x) : IsClosed (overFixed φ hφ : Set T)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/BoxCriterion/Criterion.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-151d26af3adfcbb4">
+<h3><a href="#d-151d26af3adfcbb4">TopComb.BoxCriterion.compactSpace_overFixed</a></h3>
+<pre class="source" tabindex="0"><code>theorem compactSpace_overFixed (φ : C(T, RepSphere θ))
+    (hφ : ∀ (g : G) (x : T), φ (g • x) = g • φ x) : CompactSpace (overFixed φ hφ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/BoxCriterion/Criterion.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1efeddc90c49c1f6">
+<h3><a href="#d-1efeddc90c49c1f6">TopComb.BoxCriterion.continuousConstSMul_overFixed</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuousConstSMul_overFixed (φ : C(T, RepSphere θ))
+    (hφ : ∀ (g : G) (x : T), φ (g • x) = g • φ x) : ContinuousConstSMul G (overFixed φ hφ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/BoxCriterion/Criterion.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-359fc0d27c753360">
+<h3><a href="#d-359fc0d27c753360">TopComb.BoxCriterion.false_of_injective_borelPullback</a></h3>
+<p>The class on the sphere bundle and equivariant maps. Let <code>G</code> be a finite elementary abelian <code>p</code>-group, <code>V</code> an orthogonal representation of <code>G</code> of dimension <code>N ≥ 2</code>, and <code>T</code> a compact Hausdorff <code>G</code>-space with the Čech cohomology of a point in the degrees below <code>N</code>. If <code>V</code> has nonzero fixed vectors, there is no equivariant map <code>φ : T → S(V)</code> such that, for the part <code>T₀</code> of <code>T</code> over the sphere of the fixed vectors <code>V₀</code>, the map <code>Ȟ^{N-1}(E ×_G S(V₀)) → Ȟ^{N-1}(E ×_G T₀)</code> is injective, where <code>E</code> is the join of <code>N</code> copies of <code>G</code> and one further copy. If zero is the only fixed vector, there is no equivariant map.</p><pre class="source" tabindex="0"><code>theorem false_of_injective_borelPullback (hcomm : ∀ g h : G, g * h = h * g)
+    (hexp : ∀ g : G, g ^ p = 1) (hN : 2 ≤ finrank ℝ V) (hT : ∀ n &lt; finrank ℝ V,
+      IsIso (pointCohomologyMap T (Smith.fieldCoeff.{0, 0} (ZMod p)) n))
+    (φ : C(T, RepSphere θ)) (hφ : ∀ (g : G) (x : T), φ (g • x) = g • φ x)
+    (hinj : 0 &lt; finrank ℝ (fixedVec θ ⊤) → Function.Injective (borelPullback
+      (E := FreeJoin G (finrank ℝ V)) (Smith.fieldCoeff.{0, 0} (ZMod p)) (toFixedSphere φ hφ)
+        (toFixedSphere_smul φ hφ) (finrank ℝ V - 1))) : False</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/BoxCriterion/Criterion.lean#L93">Source · L93 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/RefinedBoxCriterion.lean#L48">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-436f49105317fc53">
+<h3><a href="#d-436f49105317fc53">TopComb.BoxCriterion.fibreOverFixedHomeomorph</a></h3>
+<p>The fibres over the sphere of the fixed vectors.</p><pre class="source" tabindex="0"><code>def fibreOverFixedHomeomorph (φ : C(T, RepSphere θ))
+    (hφ : ∀ (g : G) (x : T), φ (g • x) = g • φ x) (z : FixedSphere θ) :
+    ↥(φ ⁻¹&#39; {fixedIncl θ z}) ≃ₜ ↥(toFixedSphere φ hφ ⁻¹&#39; {z}) where
+  toFun := fun x =&gt; ⟨⟨x, fun g =&gt; by
+      rw [show φ x = fixedIncl θ z from x.2, ← fixedIncl_smul]
+      exact congrArg _ (RepSphere.val_injective rfl)⟩,
+    RepSphere.val_injective (Subtype.ext (congrArg (RepSphere.val θ) x.2))⟩
+  invFun := fun x =&gt; ⟨x.1, (fixedIncl_toFixedSphere φ hφ x.1).symm.trans
+    (congrArg (fixedIncl θ) x.2)⟩
+  left_inv := fun _ =&gt; rfl
+  right_inv := fun _ =&gt; rfl
+  continuous_toFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
+  continuous_invFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/BoxCriterion/Criterion.lean#L139">Source · L139 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-612da77a95bc7021">
+<h3><a href="#d-612da77a95bc7021">TopComb.BoxCriterion.false_of_acyclic_fibres</a></h3>
+<p>Equivariant maps to the sphere of a representation. Let <code>G</code> be a finite elementary abelian <code>p</code>-group, <code>V</code> an orthogonal representation of <code>G</code> of dimension <code>N ≥ 2</code>, and <code>T</code> a compact Hausdorff <code>G</code>-space with the Čech cohomology of a point in the degrees below <code>N</code>. There is no equivariant map <code>φ : T → S(V)</code> such that for every fixed point <code>z</code> of <code>S(V)</code> the fibre <code>φ⁻¹(z)</code> has the Čech cohomology of a point in the degrees below <code>N - 1</code>. (Coefficients in <code>𝔽_p</code>; the topological part of the proof of Theorem 3.6 of arXiv:2610.32086.)</p><pre class="source" tabindex="0"><code>theorem false_of_acyclic_fibres (hcomm : ∀ g h : G, g * h = h * g) (hexp : ∀ g : G, g ^ p = 1)
+    (hN : 2 ≤ finrank ℝ V) (hT : ∀ n &lt; finrank ℝ V,
+      IsIso (pointCohomologyMap T (Smith.fieldCoeff.{0, 0} (ZMod p)) n))
+    (φ : C(T, RepSphere θ)) (hφ : ∀ (g : G) (x : T), φ (g • x) = g • φ x)
+    (hfib : ∀ z : RepSphere θ, (∀ g : G, g • z = z) → ∀ n &lt; finrank ℝ V - 1,
+      IsIso (pointCohomologyMap ↥(φ ⁻¹&#39; {z}) (Smith.fieldCoeff.{0, 0} (ZMod p)) n)) : False</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/BoxCriterion/Criterion.lean#L159">Source · L159 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/BoxCriterion.lean#L116">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.BoxCriterion.SphereClasses/">TopComb.BoxCriterion.SphereClasses</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.BoxCriterion.ClosedStrata/">TopComb.BoxCriterion.ClosedStrata</a><a class="ref" href="../../modules/TopComb.TverbergCounts.BoxCriterion/">TopComb.TverbergCounts.BoxCriterion</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/cb15590a2c4520059ba906556b71971a0cecf024">cb15590</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

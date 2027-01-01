@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.ScaffoldBounds.Hasse · TopComb</title>
+<meta name="description" content="Lean module TopComb.ScaffoldBounds.Hasse of TopComb. Computing an initial scaffold from a Hasse diagram. For each target, a downward stack traversal from its immediate predecessors finds the open downset.">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.ScaffoldBounds.Hasse/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.ScaffoldBounds.Hasse">
+<meta property="og:description" content="Lean module TopComb.ScaffoldBounds.Hasse of TopComb. Computing an initial scaffold from a Hasse diagram. For each target, a downward stack traversal from its immediate predecessors finds the open downset.">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.ScaffoldBounds.Hasse/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.ScaffoldBounds.Hasse">
+<meta name="twitter:description" content="Lean module TopComb.ScaffoldBounds.Hasse of TopComb. Computing an initial scaffold from a Hasse diagram. For each target, a downward stack traversal from its immediate predecessors finds the open downset.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Hasse</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Computing an initial scaffold from a Hasse diagram</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>For each target, a downward stack traversal from its immediate predecessors finds the open downset. A second traversal uses edges in both directions and starts at the minima. It selects one minimum per component. The search domain omits isolated vertices, so one target takes linear time in the number of edges plus one.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.ScaffoldBounds.Hasse</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Hasse.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-87a173d6844ab7b8">
+<h3><a href="#d-87a173d6844ab7b8">TopComb.InitialScaffold.Hasse.Diagram</a></h3>
+<p>Hasse diagram with both adjacency lists. The order of neighbors is arbitrary.</p><pre class="source" tabindex="0"><code>structure Diagram (Q : Type*) where
+   
+  edges : Finset (Q × Q)
+   
+  pred : Q → List Q
+   
+  succ : Q → List Q
+  mem_pred : ∀ x y, y ∈ pred x ↔ (y, x) ∈ edges
+  mem_succ : ∀ x y, y ∈ succ x ↔ (x, y) ∈ edges
+  nodup_pred : ∀ x, (pred x).Nodup
+  nodup_succ : ∀ x, (succ x).Nodup</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Hasse.lean#L24">Source · L24 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c8614b8cc7d4277e">
+<h3><a href="#d-c8614b8cc7d4277e">TopComb.InitialScaffold.Hasse.active</a></h3>
+<p>The unvisited set needs only vertices that have an edge above them.</p><pre class="source" tabindex="0"><code>def active : Finset Q := G.edges.image Prod.fst</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Hasse.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6067a4e4ecdd2690">
+<h3><a href="#d-6067a4e4ecdd2690">TopComb.InitialScaffold.Hasse.neighbors</a></h3>
+<p>Neighbors after forgetting the orientation.</p><pre class="source" tabindex="0"><code>def neighbors (x : Q) := G.pred x ++ G.succ x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Hasse.lean#L42">Source · L42 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-45e7da64317f4045">
+<h3><a href="#d-45e7da64317f4045">TopComb.InitialScaffold.Hasse.descend</a></h3>
+<p>Downward traversal from the strict predecessors.</p><pre class="source" tabindex="0"><code>def descend (q : Q) : Finset Q × ℕ :=
+  Search.visit G.pred (active G) (G.pred q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Hasse.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9e5a945257f13434">
+<h3><a href="#d-9e5a945257f13434">TopComb.InitialScaffold.Hasse.down</a></h3>
+<p>Vertices reached in the downward traversal.</p><pre class="source" tabindex="0"><code>def down (q : Q) := active G \ (descend G q).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Hasse.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-976bf6322efeb2d9">
+<h3><a href="#d-976bf6322efeb2d9">TopComb.InitialScaffold.Hasse.seeds</a></h3>
+<p>Seeds for the undirected search.</p><pre class="source" tabindex="0"><code>noncomputable def seeds (q : Q) :=
+  ((down G q).filter fun x =&gt; G.pred x = []).toList</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Hasse.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e8a02d40d43fe104">
+<h3><a href="#d-e8a02d40d43fe104">TopComb.InitialScaffold.Hasse.row</a></h3>
+<p>The representatives and the number of search operations in a row.</p><pre class="source" tabindex="0"><code>noncomputable def row (q : Q) : Finset Q × ℕ :=
+  Search.scan (neighbors G) (down G q) (seeds G q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Hasse.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-47a7aea7bd80eef9">
+<h3><a href="#d-47a7aea7bd80eef9">TopComb.InitialScaffold.Hasse.Presents</a></h3>
+<p>The diagram presents the given partial order.</p><pre class="source" tabindex="0"><code>def Presents : Prop := ∀ x y, (x, y) ∈ G.edges ↔ x ⋖ y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Hasse.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-edbdcfd27b7b7c0b">
+<h3><a href="#d-edbdcfd27b7b7c0b">TopComb.InitialScaffold.Hasse.Presents.pred_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem Presents.pred_iff (h : Presents G) (x y : Q) : y ∈ G.pred x ↔ y ⋖ x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Hasse.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6e5e6eade584afb1">
+<h3><a href="#d-6e5e6eade584afb1">TopComb.InitialScaffold.Hasse.Presents.seed_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem Presents.seed_iff (h : Presents G) (x : Q) : G.pred x = [] ↔ IsMin x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Hasse.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eb94e6f6f96d4127">
+<h3><a href="#d-eb94e6f6f96d4127">TopComb.InitialScaffold.Hasse.Presents.down_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem Presents.down_iff (h : Presents G) (x q : Q) : x ∈ down G q ↔ x &lt; q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Hasse.lean#L81">Source · L81 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6b63c9ea98192fcc">
+<h3><a href="#d-6b63c9ea98192fcc">TopComb.InitialScaffold.Hasse.Presents.labels</a></h3>
+<pre class="source" tabindex="0"><code>theorem Presents.labels (h : Presents G) (q : Q) :
+    Search.Labels (neighbors G) (down G q) (fun x =&gt;
+      if hx : x &lt; q then some (component ⟨x, hx⟩) else none)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Hasse.lean#L105">Source · L105 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f16a0728fe6fc638">
+<h3><a href="#d-f16a0728fe6fc638">TopComb.InitialScaffold.Hasse.Presents.sources</a></h3>
+<pre class="source" tabindex="0"><code>theorem Presents.sources (h : Presents G) (q : Q) :
+    Sources id q (row G q).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Hasse.lean#L138">Source · L138 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b22e5904c1383bd1">
+<h3><a href="#d-b22e5904c1383bd1">TopComb.InitialScaffold.Hasse.weight_pred</a></h3>
+<pre class="source" tabindex="0"><code>theorem weight_pred (S : Finset Q) : Search.weight G.pred S ≤ #G.edges</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Hasse.lean#L158">Source · L158 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1f143117e3ab991f">
+<h3><a href="#d-1f143117e3ab991f">TopComb.InitialScaffold.Hasse.weight_succ</a></h3>
+<pre class="source" tabindex="0"><code>theorem weight_succ (S : Finset Q) : Search.weight G.succ S ≤ #G.edges</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Hasse.lean#L168">Source · L168 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7426e13900d6ae20">
+<h3><a href="#d-7426e13900d6ae20">TopComb.InitialScaffold.Hasse.rowCost</a></h3>
+<p>One unit per target, edge scanned to form the active set, mask entry processed, seed tested and stack pop. Each pop accounts for a constant number of array operations.</p><pre class="source" tabindex="0"><code>noncomputable def rowCost (q : Q) : ℕ :=
+  1 + #G.edges + 2 * #(active G) + #(down G q) + (descend G q).2 + (row G q).2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Hasse.lean#L179">Source · L179 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6aaeee53eb1a9558">
+<h3><a href="#d-6aaeee53eb1a9558">TopComb.InitialScaffold.Hasse.rowCost_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem rowCost_le (q : Q) : rowCost G q ≤ 1 + 10 * #G.edges</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Hasse.lean#L183">Source · L183 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ea9dfe0e999ad790">
+<h3><a href="#d-ea9dfe0e999ad790">TopComb.InitialScaffold.Hasse.compute</a></h3>
+<p>Compute all rows from the diagram and record their total cost.</p><pre class="source" tabindex="0"><code>noncomputable def compute : Rows Q × ℕ :=
+  (assemble univ (fun q =&gt; (row G q).1), ∑ q, rowCost G q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Hasse.lean#L206">Source · L206 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7fe31c6f79c856da">
+<h3><a href="#d-7fe31c6f79c856da">TopComb.InitialScaffold.Hasse.compute_spec</a></h3>
+<p>Theorem 3.13 of arXiv:2601.00209. The additive term covers the isolated vertices, including the case of a diagram with no edges.</p><pre class="source" tabindex="0"><code>theorem compute_spec (h : Presents G) : Reports id (compute G).1 ∧
+    (compute G).2 ≤ Fintype.card Q * (1 + 10 * #G.edges)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Hasse.lean#L211">Source · L211 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/LimitCompletion.lean#L65">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.ScaffoldBounds.Rows/">TopComb.ScaffoldBounds.Rows</a><span class="ref muted">Mathlib.Order.Atoms.Finite</span></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/cb15590a2c4520059ba906556b71971a0cecf024">cb15590</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.SphereIndependence.Basic · TopComb</title>
+<meta name="description" content="Lean module TopComb.SphereIndependence.Basic of TopComb. Independent sets in triangulated spheres. Problem 1.1 of arXiv:2608.05568 asks for the largest independent set in a triangulation of the sphere, with or without a flag condition.">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.SphereIndependence.Basic/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.SphereIndependence.Basic">
+<meta property="og:description" content="Lean module TopComb.SphereIndependence.Basic of TopComb. Independent sets in triangulated spheres. Problem 1.1 of arXiv:2608.05568 asks for the largest independent set in a triangulation of the sphere, with or without a flag condition.">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.SphereIndependence.Basic/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.SphereIndependence.Basic">
+<meta name="twitter:description" content="Lean module TopComb.SphereIndependence.Basic of TopComb. Independent sets in triangulated spheres. Problem 1.1 of arXiv:2608.05568 asks for the largest independent set in a triangulation of the sphere, with or without a flag condition.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Basic</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Independent sets in triangulated spheres</h1>
+<div class="chips"><a href="../../topics/discrete-geometry/" class="method">Discrete and computational geometry</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Problem 1.1 of arXiv:2608.05568 asks for the largest independent set in a triangulation of the sphere, with or without a flag condition. Only singleton faces count as vertices.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.SphereIndependence.Basic</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SphereIndependence/Basic.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-e7320d59e6cf98c0">
+<h3><a href="#d-e7320d59e6cf98c0">TopComb.SphereIndependence.Triangulates</a></h3>
+<p>A triangulation of the unit sphere in dimension <code>d</code>, hence of the <code>(d-1)</code>-sphere.</p><pre class="source" tabindex="0"><code>def Triangulates (K : PreAbstractSimplicialComplex ι) (d : ℕ) : Prop :=
+  K.faces.Finite ∧ Nonempty (Nerve.Poly K ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin d)) 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SphereIndependence/Basic.lean#L23">Source · L23 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9001da511e3860b1">
+<h3><a href="#d-9001da511e3860b1">TopComb.SphereIndependence.Independent</a></h3>
+<p>A set of actual vertices with no two distinct members forming an edge.</p><pre class="source" tabindex="0"><code>structure Independent (K : PreAbstractSimplicialComplex ι) (I : Finset ι) : Prop where
+  mem : ∀ v ∈ I, {v} ∈ K
+  nonedge : ∀ v ∈ I, ∀ w ∈ I, v ≠ w → ({v, w} : Finset ι) ∉ K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SphereIndependence/Basic.lean#L27">Source · L27 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-deb0def6c1d46cf8">
+<h3><a href="#d-deb0def6c1d46cf8">TopComb.SphereIndependence.sizes</a></h3>
+<p>Attained sizes of independent sets on <code>n</code> vertices. The Boolean parameter requests a flag triangulation when set to <code>true</code>. The labels are natural numbers.</p><pre class="source" tabindex="0"><code>def sizes (flag : Bool) (d n : ℕ) : Set ℕ :=
+  {r | ∃ K : PreAbstractSimplicialComplex ℕ, Triangulates K d ∧ (flag = true → K.IsFlag) ∧
+    K.faceCount 0 = n ∧ ∃ I, Independent K I ∧ #I = r}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SphereIndependence/Basic.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-057b923a48c53bfc">
+<h3><a href="#d-057b923a48c53bfc">TopComb.SphereIndependence.maximum</a></h3>
+<p>The maximum <code>β(d,n)</code> for <code>false</code>, or <code>α(d,n)</code> for <code>true</code>, in Problem 1.1 of arXiv:2608.05568. The maximum is zero if there is no such triangulation.</p><pre class="source" tabindex="0"><code>noncomputable def maximum (flag : Bool) (d n : ℕ) : ℕ := sSup (sizes flag d n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SphereIndependence/Basic.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0235b2c1116ae4db">
+<h3><a href="#d-0235b2c1116ae4db">TopComb.SphereIndependence.Independent.card_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem Independent.card_le (hi : Independent K I) (hK : K.faces.Finite) :
+    #I ≤ K.faceCount 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SphereIndependence/Basic.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1742b2977ccceec7">
+<h3><a href="#d-1742b2977ccceec7">TopComb.SphereIndependence.sizes_bounded</a></h3>
+<pre class="source" tabindex="0"><code>theorem sizes_bounded (flag : Bool) (d n : ℕ) : BddAbove (sizes flag d n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SphereIndependence/Basic.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b8b814a1eb821159">
+<h3><a href="#d-b8b814a1eb821159">TopComb.SphereIndependence.le_maximum</a></h3>
+<pre class="source" tabindex="0"><code>theorem le_maximum {r : ℕ} (h : r ∈ sizes flag d n) : r ≤ maximum flag d n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SphereIndependence/Basic.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9629289b2a405e4d">
+<h3><a href="#d-9629289b2a405e4d">TopComb.SphereIndependence.maximum_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem maximum_mem (h : (sizes flag d n).Nonempty) : maximum flag d n ∈ sizes flag d n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SphereIndependence/Basic.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f30cb35d969795a6">
+<h3><a href="#d-f30cb35d969795a6">TopComb.SphereIndependence.outside</a></h3>
+<p>The induced complex on the complement of a set of vertices.</p><pre class="source" tabindex="0"><code>def outside (K : PreAbstractSimplicialComplex ι) (I : Finset ι) :
+    PreAbstractSimplicialComplex ι where
+  faces := {s | s ∈ K ∧ Disjoint s I}
+  isRelLowerSet_faces := fun _ hs =&gt;
+    ⟨(K.isRelLowerSet_faces hs.1).1, fun _ ht hne =&gt;
+      ⟨(K.isRelLowerSet_faces hs.1).2 ht hne, hs.2.mono_left ht⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SphereIndependence/Basic.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-98cdf4102c7b5dad">
+<h3><a href="#d-98cdf4102c7b5dad">TopComb.SphereIndependence.mem_outside</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_outside {s : Finset ι} : s ∈ outside K I ↔ s ∈ K ∧ Disjoint s I</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SphereIndependence/Basic.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-35139b1699fb0e7d">
+<h3><a href="#d-35139b1699fb0e7d">TopComb.SphereIndependence.outside_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem outside_le (K : PreAbstractSimplicialComplex ι) (I : Finset ι) :
+    outside K I ≤ K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SphereIndependence/Basic.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a6fae687a14ee461">
+<h3><a href="#d-a6fae687a14ee461">TopComb.SphereIndependence.finite_outside</a></h3>
+<pre class="source" tabindex="0"><code>theorem finite_outside (hK : K.faces.Finite) (I : Finset ι) :
+    (outside K I).faces.Finite</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SphereIndependence/Basic.lean#L73">Source · L73 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a9870c2167888475">
+<h3><a href="#d-a9870c2167888475">TopComb.SphereIndependence.flag_outside</a></h3>
+<pre class="source" tabindex="0"><code>theorem flag_outside (hf : K.IsFlag) (I : Finset ι) : (outside K I).IsFlag</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SphereIndependence/Basic.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4f4c8fb4ee77b8cc">
+<h3><a href="#d-4f4c8fb4ee77b8cc">TopComb.SphereIndependence.Independent.vertex_count</a></h3>
+<pre class="source" tabindex="0"><code>theorem Independent.vertex_count (hi : Independent K I) (hK : K.faces.Finite) :
+    (outside K I).faceCount 0 + #I = K.faceCount 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SphereIndependence/Basic.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Rigidity.Pseudomanifold/">TopComb.Rigidity.Pseudomanifold</a><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.ToricTopology.StanleyReisner/">PaperLib.AlgebraicTopology.ToricTopology.StanleyReisner</a></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.SphereIndependence.Links/">TopComb.SphereIndependence.Links</a><a class="ref" href="../../modules/TopComb.SphereIndependence.Subdivision/">TopComb.SphereIndependence.Subdivision</a><a class="ref" href="../../modules/TopComb.SphereIndependence.Upper/">TopComb.SphereIndependence.Upper</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/cb15590a2c4520059ba906556b71971a0cecf024">cb15590</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

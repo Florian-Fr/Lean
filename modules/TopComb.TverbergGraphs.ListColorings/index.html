@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TverbergGraphs.ListColorings · TopComb</title>
+<meta name="description" content="Lean module TopComb.TverbergGraphs.ListColorings of TopComb. Complexes of partial proper list colorings. Let F be a graph on Y and let L_w, w ∈ Y, be finite lists of colors.">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.TverbergGraphs.ListColorings/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TverbergGraphs.ListColorings">
+<meta property="og:description" content="Lean module TopComb.TverbergGraphs.ListColorings of TopComb. Complexes of partial proper list colorings. Let F be a graph on Y and let L_w, w ∈ Y, be finite lists of colors.">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.TverbergGraphs.ListColorings/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TverbergGraphs.ListColorings">
+<meta name="twitter:description" content="Lean module TopComb.TverbergGraphs.ListColorings of TopComb. Complexes of partial proper list colorings. Let F be a graph on Y and let L_w, w ∈ Y, be finite lists of colors.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ListColorings</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Complexes of partial proper list colorings</h1>
+<div class="chips"><a href="../../topics/intersection-theorems/" class="method">Tverberg, Kneser and embedding theorems</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>F</code> be a graph on <code>Y</code> and let <code>L_w</code>, <code>w ∈ Y</code>, be finite lists of colors. The faces of the complex of partial proper list colorings are the nonempty finite sets <code>σ</code> of pairs <code>⟨w, c⟩</code> with <code>c ∈ L_w</code> such that every <code>w</code> has at most one color and adjacent vertices have different colors (Section 3 of arXiv:2611.41670). A vertex with an empty list does not occur in the complex, so the deletion of a vertex of <code>F</code> is described by an empty list.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TverbergGraphs.ListColorings</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/TverbergGraphs/ListColorings.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-f62ac43e982fa1a9">
+<h3><a href="#d-f62ac43e982fa1a9">TopComb.TverbergGraphs.listColoringComplex</a></h3>
+<p>The complex of partial proper list colorings of the graph <code>F</code> with the lists <code>L_w</code>, <code>w ∈ Y</code>: the nonempty finite sets of pairs <code>⟨w, c⟩</code> with <code>c ∈ L_w</code> that contain at most one pair for every <code>w</code> and no pairs <code>⟨x, c⟩</code>, <code>⟨y, c⟩</code> with the same color for an edge <code>xy</code> of <code>F</code>.</p><pre class="source" tabindex="0"><code>def listColoringComplex (F : SimpleGraph Y) (L : Y → Finset κ) :
+    PreAbstractSimplicialComplex (Σ _ : Y, κ) where
+  faces := {σ | σ.Nonempty ∧ (∀ v ∈ σ, v.2 ∈ L v.1) ∧ (∀ v ∈ σ, ∀ w ∈ σ, v.1 = w.1 → v = w) ∧
+    ∀ v ∈ σ, ∀ w ∈ σ, F.Adj v.1 w.1 → v.2 ≠ w.2}
+  isRelLowerSet_faces := by
+    rintro σ ⟨hne, h1, h2, h3⟩
+    exact ⟨hne, fun τ hτ hne&#39; =&gt; ⟨hne&#39;, fun v hv =&gt; h1 v (hτ hv),
+      fun v hv w hw =&gt; h2 v (hτ hv) w (hτ hw), fun v hv w hw =&gt; h3 v (hτ hv) w (hτ hw)⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/TverbergGraphs/ListColorings.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9aedf52a4795247c">
+<h3><a href="#d-9aedf52a4795247c">TopComb.TverbergGraphs.mem_listColoringComplex</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_listColoringComplex {σ : Finset (Σ _ : Y, κ)} : σ ∈ listColoringComplex F L ↔
+    σ.Nonempty ∧ (∀ v ∈ σ, v.2 ∈ L v.1) ∧ (∀ v ∈ σ, ∀ w ∈ σ, v.1 = w.1 → v = w) ∧
+      ∀ v ∈ σ, ∀ w ∈ σ, F.Adj v.1 w.1 → v.2 ≠ w.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/TverbergGraphs/ListColorings.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1af83d8c2d2b9e27">
+<h3><a href="#d-1af83d8c2d2b9e27">TopComb.TverbergGraphs.mem_augFaces_listColoringComplex</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_augFaces_listColoringComplex {σ : Finset (Σ _ : Y, κ)} :
+    σ ∈ augFaces (listColoringComplex F L) ↔ (∀ v ∈ σ, v.2 ∈ L v.1) ∧
+      (∀ v ∈ σ, ∀ w ∈ σ, v.1 = w.1 → v = w) ∧ ∀ v ∈ σ, ∀ w ∈ σ, F.Adj v.1 w.1 → v.2 ≠ w.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/TverbergGraphs/ListColorings.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f51d7f3b5fcb0be2">
+<h3><a href="#d-f51d7f3b5fcb0be2">TopComb.TverbergGraphs.singleton_mem_listColoringComplex</a></h3>
+<pre class="source" tabindex="0"><code>theorem singleton_mem_listColoringComplex {w : Y} {c : κ} :
+    {⟨w, c⟩} ∈ listColoringComplex F L ↔ c ∈ L w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/TverbergGraphs/ListColorings.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b5e93d445e3d7b93">
+<h3><a href="#d-b5e93d445e3d7b93">TopComb.TverbergGraphs.listColoringComplex_mono</a></h3>
+<pre class="source" tabindex="0"><code>theorem listColoringComplex_mono (h : ∀ w, L w ⊆ L&#39; w) :
+    listColoringComplex F L ≤ listColoringComplex F L&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/TverbergGraphs/ListColorings.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4690e35ad49f16f7">
+<h3><a href="#d-4690e35ad49f16f7">TopComb.TverbergGraphs.listColoringComplex_congr</a></h3>
+<p>The complex only depends on the adjacency of the vertices with nonempty lists.</p><pre class="source" tabindex="0"><code>theorem listColoringComplex_congr {F&#39; : SimpleGraph Y}
+    (h : ∀ x y, (L x).Nonempty → (L y).Nonempty → (F.Adj x y ↔ F&#39;.Adj x y)) :
+    listColoringComplex F L = listColoringComplex F&#39; L</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/TverbergGraphs/ListColorings.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ce0e9a084b99104b">
+<h3><a href="#d-ce0e9a084b99104b">TopComb.TverbergGraphs.fullSub_listColoringComplex</a></h3>
+<p>Induced subcomplexes. The subcomplex induced on a set <code>U</code> of vertices is the complex for the lists <code>L_w ∩ U_w</code>.</p><pre class="source" tabindex="0"><code>theorem fullSub_listColoringComplex (U : Set (Σ _ : Y, κ)) [DecidablePred (· ∈ U)] :
+    fullSub (listColoringComplex F L) U =
+      listColoringComplex F fun w =&gt; {c ∈ L w | (⟨w, c⟩ : Σ _ : Y, κ) ∈ U}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/TverbergGraphs/ListColorings.lean#L95">Source · L95 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-58c08cae5e0c0e54">
+<h3><a href="#d-58c08cae5e0c0e54">TopComb.TverbergGraphs.coloringComplex</a></h3>
+<p>The coloring complex of the graph <code>H</code>: all lists are equal to the set of all colors. For a graph on <code>Fin (n + 1)</code> and <code>r</code> colors this is the complex <code>L_H</code> of Section 3 of arXiv:2611.41670.</p><pre class="source" tabindex="0"><code>def coloringComplex (κ : Type*) [Fintype κ] (H : SimpleGraph Y) :
+    PreAbstractSimplicialComplex (Σ _ : Y, κ) :=
+  listColoringComplex H fun _ =&gt; univ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/TverbergGraphs/ListColorings.lean#L108">Source · L108 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-60440e69184d8dea">
+<h3><a href="#d-60440e69184d8dea">TopComb.TverbergGraphs.boxLists</a></h3>
+<p>The lists <code>U ∩ Q_w</code> given by a set <code>U</code> of pairs of a vertex and a color.</p><pre class="source" tabindex="0"><code>def boxLists [Fintype κ] (U : Set (Σ _ : Y, κ)) (w : Y) : Finset κ :=
+  open scoped Classical in {c | (⟨w, c⟩ : Σ _ : Y, κ) ∈ U}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/TverbergGraphs/ListColorings.lean#L113">Source · L113 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0fe8a3b5a46a4a11">
+<h3><a href="#d-0fe8a3b5a46a4a11">TopComb.TverbergGraphs.mem_boxLists</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem mem_boxLists [Fintype κ] {U : Set (Σ _ : Y, κ)} {w : Y} {c : κ} :
+    c ∈ boxLists U w ↔ ⟨w, c⟩ ∈ U</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/TverbergGraphs/ListColorings.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2bc91eff1de0d09d">
+<h3><a href="#d-2bc91eff1de0d09d">TopComb.TverbergGraphs.fullSub_coloringComplex</a></h3>
+<p>The subcomplex <code>L_H[U]</code> of the coloring complex is the complex of partial proper list colorings of <code>H</code> with the lists <code>U ∩ Q_w</code>.</p><pre class="source" tabindex="0"><code>theorem fullSub_coloringComplex [Fintype κ] (H : SimpleGraph Y) (U : Set (Σ _ : Y, κ)) :
+    fullSub (coloringComplex κ H) U = listColoringComplex H (boxLists U)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/TverbergGraphs/ListColorings.lean#L121">Source · L121 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/TverbergGraphs.lean#L21">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e7e92ae8d97e9e6d">
+<h3><a href="#d-e7e92ae8d97e9e6d">TopComb.TverbergGraphs.mem_listColoringComplex_erase</a></h3>
+<p>Deletions. The faces that do not contain <code>⟨w, c⟩</code> form the complex in which <code>c</code> is removed from the list of <code>w</code>.</p><pre class="source" tabindex="0"><code>theorem mem_listColoringComplex_erase {w : Y} {c : κ} {σ : Finset (Σ _ : Y, κ)} :
+    σ ∈ listColoringComplex F (Function.update L w ((L w).erase c)) ↔
+      σ ∈ listColoringComplex F L ∧ ⟨w, c⟩ ∉ σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/TverbergGraphs/ListColorings.lean#L133">Source · L133 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e84827b87f1a3bd9">
+<h3><a href="#d-e84827b87f1a3bd9">TopComb.TverbergGraphs.linkLists</a></h3>
+<p>The lists after the vertex <code>w</code> has received the color <code>c</code>: the vertex <code>w</code> has the empty list, and the neighbors of <code>w</code> lose the color <code>c</code>.</p><pre class="source" tabindex="0"><code>def linkLists (F : SimpleGraph Y) (L : Y → Finset κ) (w : Y) (c : κ) (y : Y) : Finset κ :=
+  open scoped Classical in if y = w then ∅ else if F.Adj w y then (L y).erase c else L y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/TverbergGraphs/ListColorings.lean#L155">Source · L155 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f7003a365d6c2c95">
+<h3><a href="#d-f7003a365d6c2c95">TopComb.TverbergGraphs.linkLists_self</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem linkLists_self (F : SimpleGraph Y) (L : Y → Finset κ) (w : Y) (c : κ) :
+    linkLists F L w c w = ∅</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/TverbergGraphs/ListColorings.lean#L158">Source · L158 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cd46701419b0e122">
+<h3><a href="#d-cd46701419b0e122">TopComb.TverbergGraphs.linkLists_of_adj</a></h3>
+<pre class="source" tabindex="0"><code>theorem linkLists_of_adj {w y : Y} (c : κ) (h : F.Adj w y) :
+    linkLists F L w c y = (L y).erase c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/TverbergGraphs/ListColorings.lean#L161">Source · L161 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aa408f39c57c9ff7">
+<h3><a href="#d-aa408f39c57c9ff7">TopComb.TverbergGraphs.linkLists_of_not_adj</a></h3>
+<pre class="source" tabindex="0"><code>theorem linkLists_of_not_adj {w y : Y} (c : κ) (hy : y ≠ w) (h : ¬F.Adj w y) :
+    linkLists F L w c y = L y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/TverbergGraphs/ListColorings.lean#L165">Source · L165 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d4d829fdf71ffb69">
+<h3><a href="#d-d4d829fdf71ffb69">TopComb.TverbergGraphs.mem_linkLists</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_linkLists {w y : Y} {b c : κ} :
+    b ∈ linkLists F L w c y ↔ b ∈ L y ∧ y ≠ w ∧ (F.Adj w y → b ≠ c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/TverbergGraphs/ListColorings.lean#L169">Source · L169 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b13a85b1131486a7">
+<h3><a href="#d-b13a85b1131486a7">TopComb.TverbergGraphs.link_listColoringComplex</a></h3>
+<p>Links. The link of the vertex <code>⟨w, c⟩</code> is the complex in which <code>w</code> has the empty list and the neighbors of <code>w</code> lose the color <code>c</code>.</p><pre class="source" tabindex="0"><code>theorem link_listColoringComplex {w : Y} {c : κ} (hc : c ∈ L w) :
+    link (listColoringComplex F L) {⟨w, c⟩} = listColoringComplex F (linkLists F L w c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/TverbergGraphs/ListColorings.lean#L181">Source · L181 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/TverbergGraphs.lean#L13">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b05ef2341e7d3020">
+<h3><a href="#d-b05ef2341e7d3020">TopComb.TverbergGraphs.isAcyclicBelow_of_erase_of_link</a></h3>
+<p>Adding a color to a list, statement (D1) of Section 3 of arXiv:2611.41670: if the complex in which <code>w</code> loses the color <code>c</code> is homologically <code>τ</code>-connected and the link of <code>⟨w, c⟩</code> is homologically <code>(τ - 1)</code>-connected, then the complex is homologically <code>τ</code>-connected (<code>m = τ + 2</code>).</p><pre class="source" tabindex="0"><code>theorem isAcyclicBelow_of_erase_of_link {w : Y} {c : κ} (hc : c ∈ L w)
+    (h : IsAcyclicBelow R (listColoringComplex F (Function.update L w ((L w).erase c))) m)
+    (hlk : IsAcyclicBelow R (listColoringComplex F (linkLists F L w c)) (m - 1)) :
+    IsAcyclicBelow R (listColoringComplex F L) m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/TverbergGraphs/ListColorings.lean#L223">Source · L223 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/TverbergGraphs.lean#L29">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-263274ab6c728158">
+<h3><a href="#d-263274ab6c728158">TopComb.TverbergGraphs.isAcyclicBelow_erase</a></h3>
+<p>Removing a color from a list, statement (D2) of Section 3 of arXiv:2611.41670: if the complex and the link of <code>⟨w, c⟩</code> are homologically <code>τ</code>-connected, then the complex in which <code>w</code> loses the color <code>c</code> is homologically <code>τ</code>-connected (<code>m = τ + 2</code>).</p><pre class="source" tabindex="0"><code>theorem isAcyclicBelow_erase {w : Y} {c : κ} (hc : c ∈ L w)
+    (h : IsAcyclicBelow R (listColoringComplex F L) m)
+    (hlk : IsAcyclicBelow R (listColoringComplex F (linkLists F L w c)) m) :
+    IsAcyclicBelow R (listColoringComplex F (Function.update L w ((L w).erase c))) m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/TverbergGraphs/ListColorings.lean#L233">Source · L233 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/TverbergGraphs.lean#L37">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-27ced6ff692246aa">
+<h3><a href="#d-27ced6ff692246aa">TopComb.TverbergGraphs.isAcyclicBelow_listColoringComplex_iff_of_embedding</a></h3>
+<p>Changes of the vertices and of the colors. Let <code>i</code> be an embedding of the vertices of <code>F'</code> as an induced subgraph of <code>F</code>, let <code>f</code> be an embedding of the colors, and let the lists for <code>F</code> be the images of the lists for <code>F'</code>, and empty outside the image of <code>i</code>. The two complexes have the same connectivity.</p><pre class="source" tabindex="0"><code>theorem isAcyclicBelow_listColoringComplex_iff_of_embedding {Y&#39; κ&#39; : Type*}
+    {F&#39; : SimpleGraph Y&#39;} (i : F&#39; ↪g F) (f : κ&#39; ↪ κ) {L₀ : Y&#39; → Finset κ&#39;}
+    (h1 : ∀ y, L (i y) = (L₀ y).map f) (h2 : ∀ w, w ∉ Set.range i → L w = ∅) :
+    IsAcyclicBelow R (listColoringComplex F L) m ↔
+      IsAcyclicBelow R (listColoringComplex F&#39; L₀) m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/TverbergGraphs/ListColorings.lean#L249">Source · L249 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9fa1306bf64a9fae">
+<h3><a href="#d-9fa1306bf64a9fae">TopComb.TverbergGraphs.isAcyclicBelow_listColoringComplex_induce_iff</a></h3>
+<p>Induced subgraphs. If the lists of all vertices outside <code>s</code> are empty, the complex has the same connectivity as the complex of the subgraph induced on <code>s</code>.</p><pre class="source" tabindex="0"><code>theorem isAcyclicBelow_listColoringComplex_induce_iff {s : Set Y} (h : ∀ w ∉ s, L w = ∅) :
+    IsAcyclicBelow R (listColoringComplex (F.induce s) fun w =&gt; L w) m ↔
+      IsAcyclicBelow R (listColoringComplex F L) m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/TverbergGraphs/ListColorings.lean#L301">Source · L301 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d9e7a84a87215b47">
+<h3><a href="#d-d9e7a84a87215b47">TopComb.TverbergGraphs.isAcyclicBelow_listColoringComplex_of_disjoint</a></h3>
+<p>Joins. Let <code>P</code> be a set of vertices such that adjacent vertices <code>x ∈ P</code>, <code>y ∉ P</code> have disjoint lists. The complex of partial proper list colorings is the join of the complexes for <code>P</code> and for the complement of <code>P</code>.</p><pre class="source" tabindex="0"><code>theorem isAcyclicBelow_listColoringComplex_of_disjoint {P : Set Y} [DecidablePred (· ∈ P)] {n : ℕ}
+    (hP : ∀ x ∈ P, ∀ y ∉ P, F.Adj x y → Disjoint (L x) (L y))
+    (h1 : IsAcyclicBelow R (listColoringComplex F fun w =&gt; if w ∈ P then L w else ∅) m)
+    (h2 : IsAcyclicBelow R (listColoringComplex F fun w =&gt; if w ∈ P then ∅ else L w) n) :
+    IsAcyclicBelow R (listColoringComplex F L) (m + n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/TverbergGraphs/ListColorings.lean#L313">Source · L313 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/TverbergGraphs.lean#L45">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3a4bf79626dd31a7">
+<h3><a href="#d-3a4bf79626dd31a7">TopComb.TverbergGraphs.isAcyclicBelow_listColoringComplex_of_split</a></h3>
+<p>Disjoint unions. Let <code>P</code> be a set of vertices of <code>F</code> such that no edge of <code>F</code> joins <code>P</code> to its complement. The complex of partial proper list colorings is the join of the complexes for <code>P</code> and for its complement.</p><pre class="source" tabindex="0"><code>theorem isAcyclicBelow_listColoringComplex_of_split {P : Set Y} [DecidablePred (· ∈ P)] {n : ℕ}
+    (hP : ∀ x ∈ P, ∀ y ∉ P, ¬F.Adj x y)
+    (h1 : IsAcyclicBelow R (listColoringComplex F fun w =&gt; if w ∈ P then L w else ∅) m)
+    (h2 : IsAcyclicBelow R (listColoringComplex F fun w =&gt; if w ∈ P then ∅ else L w) n) :
+    IsAcyclicBelow R (listColoringComplex F L) (m + n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/TverbergGraphs/ListColorings.lean#L350">Source · L350 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Combinatorics.SimpleGraph.Maps</span><a class="ref" href="../../modules/TopComb.HomologicalConnectivity.Basic/">TopComb.HomologicalConnectivity.Basic</a><a class="ref" href="../../modules/TopComb.TverbergCounts.DifferenceComplexes/">TopComb.TverbergCounts.DifferenceComplexes</a></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.TverbergGraphs.ConnectivityLemmas/">TopComb.TverbergGraphs.ConnectivityLemmas</a><a class="ref" href="../../modules/TopComb.TverbergGraphs.Squids/">TopComb.TverbergGraphs.Squids</a><a class="ref" href="../../modules/TopComb.TverbergGraphs.TverbergGraph/">TopComb.TverbergGraphs.TverbergGraph</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/cb15590a2c4520059ba906556b71971a0cecf024">cb15590</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

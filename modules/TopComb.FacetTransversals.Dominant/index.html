@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.FacetTransversals.Dominant · TopComb</title>
+<meta name="description" content="Lean module TopComb.FacetTransversals.Dominant of TopComb. Divided differences for blocks at different scales. With m blocks, space their origins by t^m and multiply the heights in block j by t^j.">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.FacetTransversals.Dominant/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.FacetTransversals.Dominant">
+<meta property="og:description" content="Lean module TopComb.FacetTransversals.Dominant of TopComb. Divided differences for blocks at different scales. With m blocks, space their origins by t^m and multiply the heights in block j by t^j.">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.FacetTransversals.Dominant/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.FacetTransversals.Dominant">
+<meta name="twitter:description" content="Lean module TopComb.FacetTransversals.Dominant of TopComb. Divided differences for blocks at different scales. With m blocks, space their origins by t^m and multiply the heights in block j by t^j.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Dominant</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Divided differences for blocks at different scales</h1>
+<div class="chips"><a href="../../topics/simplicial-homotopy/" class="method">Simplicial complexes and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>With <code>m</code> blocks, space their origins by <code>t^m</code> and multiply the heights in block <code>j</code> by <code>t^j</code>. In a divided difference, the block with most nodes dominates as <code>t</code> tends to infinity. If two blocks have equally many nodes the later block dominates. The construction is used for the odd-dimensional lower bound in Theorem 4.12 of arXiv:2407.19693.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.FacetTransversals.Dominant</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/FacetTransversals/Dominant.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-2c9b2e3d432623bc">
+<h3><a href="#d-2c9b2e3d432623bc">TopComb.FacetTransversals.height</a></h3>
+<p>The height pattern in the different blocks.</p><pre class="source" tabindex="0"><code>def height (c : Fin b → ℝ) (t : ℕ) (x : Fin m × Fin b) : ℝ :=
+  (t : ℝ) ^ x.1.val * c x.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/FacetTransversals/Dominant.lean#L26">Source · L26 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-053d33ef452d3ee4">
+<h3><a href="#d-053d33ef452d3ee4">TopComb.FacetTransversals.otherCount</a></h3>
+<p>The number of nodes outside block <code>j</code>.</p><pre class="source" tabindex="0"><code>def otherCount (U : Finset (Fin m × Fin b)) (j : Fin m) : ℕ :=
+  #{y ∈ U | y.1 ≠ j}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/FacetTransversals/Dominant.lean#L95">Source · L95 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8725d88aabae4110">
+<h3><a href="#d-8725d88aabae4110">TopComb.FacetTransversals.Dominant</a></h3>
+<p>A largest block, chosen last in case of ties.</p><pre class="source" tabindex="0"><code>def Dominant (U : Finset (Fin m × Fin b)) (j : Fin m) : Prop :=
+  ∀ x ∈ U, x.1 ≠ j → otherCount U j &lt; otherCount U x.1 ∨
+    (otherCount U j = otherCount U x.1 ∧ x.1 &lt; j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/FacetTransversals/Dominant.lean#L99">Source · L99 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9c0a42f0f01687b4">
+<h3><a href="#d-9c0a42f0f01687b4">TopComb.FacetTransversals.row</a></h3>
+<p>The embedding of a single block.</p><pre class="source" tabindex="0"><code>def row (j : Fin m) : Fin b ↪ Fin m × Fin b :=
+  ⟨fun u =&gt; (j, u), fun _ _ h =&gt; congrArg Prod.snd h⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/FacetTransversals/Dominant.lean#L136">Source · L136 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b650512338383d83">
+<h3><a href="#d-b650512338383d83">TopComb.FacetTransversals.row_apply</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem row_apply (j : Fin m) (u : Fin b) : row j u = (j, u)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/FacetTransversals/Dominant.lean#L139">Source · L139 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7ec0bc1e94b89e01">
+<h3><a href="#d-7ec0bc1e94b89e01">TopComb.FacetTransversals.difference_limit</a></h3>
+<p>The normalized divided difference converges to that of the dominant block, divided by the factors coming from the other block origins.</p><pre class="source" tabindex="0"><code>theorem difference_limit {j : Fin m} {B : Finset (Fin b)}
+    (ha : ∀ i ∈ U, i.1 ≠ j) (hd : Dominant (U ∪ B.map (row j)) j) (c : Fin b → ℝ) :
+    Tendsto (fun t : ℕ =&gt; (t : ℝ) ^ (m * otherCount (U ∪ B.map (row j)) j) / t ^ j.val *
+      difference (node (t ^ m)) (height c t) (U ∪ B.map (row j))) atTop
+      (𝓝 (difference (fun i : Fin b =&gt; (i.val : ℝ)) c B /
+        ∏ i ∈ U, ((j.val : ℝ) - i.1.val)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/FacetTransversals/Dominant.lean#L166">Source · L166 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/FacetTransversalsCompletion.lean#L157">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-31d47229c5e928d9">
+<h3><a href="#d-31d47229c5e928d9">TopComb.FacetTransversals.dominant_of_count</a></h3>
+<pre class="source" tabindex="0"><code>theorem dominant_of_count {j : Fin m} {B : Finset (Fin b)}
+    (ha : ∀ i ∈ U, i.1 ≠ j) (h : ∀ i : Fin m, i ≠ j →
+      #{x ∈ U | x.1 = i} ≤ #B ∧ (#{x ∈ U | x.1 = i} = #B → i &lt; j)) :
+    Dominant (U ∪ B.map (row j)) j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/FacetTransversals/Dominant.lean#L176">Source · L176 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f392ce830960fef3">
+<h3><a href="#d-f392ce830960fef3">TopComb.FacetTransversals.before_row</a></h3>
+<pre class="source" tabindex="0"><code>theorem before_row {A : Finset (Fin m)} {j : Fin m} (hj : ∀ i ∈ A, i &lt; j)
+    {u v : Fin m → Fin b} {x : Fin m × Fin b} (hx : x ∈ pairBlocks A u v) : x.1 &lt; j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/FacetTransversals/Dominant.lean#L216">Source · L216 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2f11db62587aecd9">
+<h3><a href="#d-2f11db62587aecd9">TopComb.FacetTransversals.dominant_pairs</a></h3>
+<pre class="source" tabindex="0"><code>theorem dominant_pairs {A : Finset (Fin m)} {j : Fin m} {B : Finset (Fin b)}
+    (hj : ∀ i ∈ A, i &lt; j) (u v : Fin m → Fin b) (hb : 3 ≤ #B) :
+    Dominant (pairBlocks A u v ∪ B.map (row j)) j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/FacetTransversals/Dominant.lean#L220">Source · L220 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ed8ea502a3e0f5ae">
+<h3><a href="#d-ed8ea502a3e0f5ae">TopComb.FacetTransversals.dominant_insert_pairs</a></h3>
+<pre class="source" tabindex="0"><code>theorem dominant_insert_pairs {A : Finset (Fin m)} {j : Fin m} {B : Finset (Fin b)}
+    (hj : ∀ i ∈ A, i &lt; j) (u v : Fin m → Fin b) (hb : 3 ≤ #B) (hne : x.1 ≠ j) :
+    Dominant (insert x (pairBlocks A u v) ∪ B.map (row j)) j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/FacetTransversals/Dominant.lean#L227">Source · L227 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.FacetTransversals.Blocks/">TopComb.FacetTransversals.Blocks</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.FacetTransversals.Triangle/">TopComb.FacetTransversals.Triangle</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/cb15590a2c4520059ba906556b71971a0cecf024">cb15590</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

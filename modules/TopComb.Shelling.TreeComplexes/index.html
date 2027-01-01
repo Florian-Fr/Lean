@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Shelling.TreeComplexes · TopComb</title>
+<meta name="description" content="Lean module TopComb.Shelling.TreeComplexes of TopComb. Trees as complexes. A graph is identified with the complex whose faces are its vertices and edges.">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.Shelling.TreeComplexes/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Shelling.TreeComplexes">
+<meta property="og:description" content="Lean module TopComb.Shelling.TreeComplexes of TopComb. Trees as complexes. A graph is identified with the complex whose faces are its vertices and edges.">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.Shelling.TreeComplexes/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Shelling.TreeComplexes">
+<meta name="twitter:description" content="Lean module TopComb.Shelling.TreeComplexes of TopComb. Trees as complexes. A graph is identified with the complex whose faces are its vertices and edges.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">TreeComplexes</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Trees as complexes</h1>
+<div class="chips"><a href="../../topics/simplicial-homotopy/" class="method">Simplicial complexes and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>A graph is identified with the complex whose faces are its vertices and edges.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Shelling.TreeComplexes</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/Shelling/TreeComplexes.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-159974149b4972f5">
+<h3><a href="#d-159974149b4972f5">TopComb.shellingEdgeGraph</a></h3>
+<p>The graph of the vertices and edges of the complex <code>Δ</code>.</p><pre class="source" tabindex="0"><code>def shellingEdgeGraph (Δ : PreAbstractSimplicialComplex M) : SimpleGraph {v : M // {v} ∈ Δ} where
+  Adj x y := x ≠ y ∧ {x.1, y.1} ∈ Δ
+  symm := ⟨fun x y h =&gt; ⟨h.1.symm, pair_comm x.1 y.1 ▸ h.2⟩⟩
+  loopless := ⟨fun _ h =&gt; h.1 rfl⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/Shelling/TreeComplexes.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-df78f013c0103263">
+<h3><a href="#d-df78f013c0103263">TopComb.IsTreeComplex</a></h3>
+<p>The complex <code>Δ</code> is a tree: its faces have at most two elements, and its vertices and edges are the vertices and edges of a tree.</p><pre class="source" tabindex="0"><code>def IsTreeComplex (Δ : PreAbstractSimplicialComplex M) : Prop :=
+  (∀ T ∈ Δ, #T ≤ 2) ∧ (shellingEdgeGraph Δ).IsTree</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/Shelling/TreeComplexes.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e29333aa04f924aa">
+<h3><a href="#d-e29333aa04f924aa">TopComb.IsLeafTree</a></h3>
+<p>The complexes that are obtained from an edge by adding leaves one at a time.</p><pre class="source" tabindex="0"><code>inductive IsLeafTree : PreAbstractSimplicialComplex M → Prop
+   
+  | edge {u w : M} (h : u ≠ w) : IsLeafTree (simplex {u, w})
+   
+  | leaf {Δ : PreAbstractSimplicialComplex M} {l w : M} (hne : l ≠ w) (hw : {l, w} ∈ Δ)
+      (hl : ∀ T ∈ Δ, l ∈ T → T ⊆ {l, w}) (h : IsLeafTree (deletion Δ {l})) : IsLeafTree Δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/Shelling/TreeComplexes.lean#L44">Source · L44 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6d6295522c52180c">
+<h3><a href="#d-6d6295522c52180c">TopComb.IsLeafTree.exists_edge</a></h3>
+<p>Every face is contained in an edge.</p><pre class="source" tabindex="0"><code>theorem IsLeafTree.exists_edge (h : IsLeafTree Δ) : ∀ T ∈ augFaces Δ, ∃ x y, x ≠ y ∧ {x, y} ∈ Δ ∧
+    T ⊆ {x, y}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/Shelling/TreeComplexes.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aeaaa1c3ed6d3d78">
+<h3><a href="#d-aeaaa1c3ed6d3d78">TopComb.IsLeafTree.card_le</a></h3>
+<p>The faces have at most two elements.</p><pre class="source" tabindex="0"><code>theorem IsLeafTree.card_le (h : IsLeafTree Δ) : ∀ T ∈ Δ, #T ≤ 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/Shelling/TreeComplexes.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5d5abb6b7c4a591b">
+<h3><a href="#d-5d5abb6b7c4a591b">TopComb.IsLeafTree.isPure</a></h3>
+<p>The complex is pure of dimension one.</p><pre class="source" tabindex="0"><code>theorem IsLeafTree.isPure (h : IsLeafTree Δ) : Δ.IsPure 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/Shelling/TreeComplexes.lean#L76">Source · L76 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-78a389267d822885">
+<h3><a href="#d-78a389267d822885">TopComb.IsLeafTree.exists_neighbor</a></h3>
+<p>Every vertex has a neighbour.</p><pre class="source" tabindex="0"><code>theorem IsLeafTree.exists_neighbor (h : IsLeafTree Δ) {w : M} (hw : {w} ∈ Δ) :
+    ∃ v, v ≠ w ∧ {v, w} ∈ Δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/Shelling/TreeComplexes.lean#L81">Source · L81 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1cc684fc521a82ef">
+<h3><a href="#d-1cc684fc521a82ef">TopComb.IsLeafTree.exists_neighbor_deletion</a></h3>
+<p>In a tree with the leaf <code>l</code>, the neighbour of <code>l</code> has another neighbour if the deletion of <code>l</code> is a tree with an edge.</p><pre class="source" tabindex="0"><code>theorem IsLeafTree.exists_neighbor_deletion {l w : M} (hne : l ≠ w) (hw : {l, w} ∈ Δ)
+    (h : IsLeafTree (deletion Δ {l})) : ∃ v, v ≠ w ∧ v ≠ l ∧ {v, w} ∈ Δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/Shelling/TreeComplexes.lean#L91">Source · L91 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-94e4e1e426ec8a58">
+<h3><a href="#d-94e4e1e426ec8a58">TopComb.IsLeafTree.isDecomposable_zero</a></h3>
+<p>Trees with an edge are vertex decomposable.</p><pre class="source" tabindex="0"><code>theorem IsLeafTree.isDecomposable_zero (h : IsLeafTree Δ) : IsDecomposable 0 Δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/Shelling/TreeComplexes.lean#L100">Source · L100 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b0603fa5276432dd">
+<h3><a href="#d-b0603fa5276432dd">TopComb.IsTreeComplex.isLeafTree</a></h3>
+<p>Finite trees with at least two vertices are obtained from an edge by adding leaves.</p><pre class="source" tabindex="0"><code>theorem IsTreeComplex.isLeafTree (h : IsTreeComplex Δ) (hfin : Finite {v : M // {v} ∈ Δ})
+    (hnt : Nontrivial {v : M // {v} ∈ Δ}) : IsLeafTree Δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/Shelling/TreeComplexes.lean#L134">Source · L134 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a02cc674c68057cb">
+<h3><a href="#d-a02cc674c68057cb">TopComb.IsTreeComplex.isLeafTree_of_isPure</a></h3>
+<p>A tree that is pure of dimension one is obtained from an edge by adding leaves.</p><pre class="source" tabindex="0"><code>theorem IsTreeComplex.isLeafTree_of_isPure (h : IsTreeComplex Δ) (hΔ : Δ.IsPure 1)
+    (hfin : Finite {v : M // {v} ∈ Δ}) : IsLeafTree Δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/Shelling/TreeComplexes.lean#L202">Source · L202 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-454b896659cb75ed">
+<h3><a href="#d-454b896659cb75ed">TopComb.isTreeComplex_of_path</a></h3>
+<p>Paths are trees. If the vertices of <code>Δ</code> are the different elements <code>f 0, …, f n</code>, and the edges are the pairs of consecutive elements, then <code>Δ</code> is a tree.</p><pre class="source" tabindex="0"><code>theorem isTreeComplex_of_path {n : ℕ} (hΔ : ∀ T ∈ Δ, #T ≤ 2) (f : Fin (n + 1) → M)
+    (hf : Function.Injective f) (hv : ∀ v, {v} ∈ Δ ↔ ∃ i, f i = v)
+    (he : ∀ i j, i ≠ j → ({f i, f j} ∈ Δ ↔ i.1 + 1 = j.1 ∨ j.1 + 1 = i.1)) : IsTreeComplex Δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/Shelling/TreeComplexes.lean#L214">Source · L214 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Combinatorics.SimpleGraph.Acyclic</span><a class="ref" href="../../modules/TopComb.Shelling.DecomposabilityCriteria/">TopComb.Shelling.DecomposabilityCriteria</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Shelling.InflationBundles/">TopComb.Shelling.InflationBundles</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/cb15590a2c4520059ba906556b71971a0cecf024">cb15590</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

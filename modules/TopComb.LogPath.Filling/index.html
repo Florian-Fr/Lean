@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.LogPath.Filling · TopComb</title>
+<meta name="description" content="Lean module TopComb.LogPath.Filling of TopComb. Filling a cycle with a work list. Lemma 5 of arXiv:2512.08652v2.">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.LogPath.Filling/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.LogPath.Filling">
+<meta property="og:description" content="Lean module TopComb.LogPath.Filling of TopComb. Filling a cycle with a work list. Lemma 5 of arXiv:2512.08652v2.">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.LogPath.Filling/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.LogPath.Filling">
+<meta name="twitter:description" content="Lean module TopComb.LogPath.Filling of TopComb. Filling a cycle with a work list. Lemma 5 of arXiv:2512.08652v2.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Filling</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Filling a cycle with a work list</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Lemma 5 of arXiv:2512.08652v2. An edge names at most one triangle in which it is a short side. The list starts with all edges of the cycle. Each step consumes a name and schedules at most one further name, the parent replacing two siblings. The number of remaining steps is bounded by the sum of the list length and the current support size.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.LogPath.Filling</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Filling.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-bcb5de216d7df26b">
+<h3><a href="#d-bcb5de216d7df26b">TopComb.LogPath.candidate</a></h3>
+<p>Find the parent by halving the block index.</p><pre class="source" tabindex="0"><code>def candidate (e : Edge A) : Option (Tri A) :=
+  if h : (e.j/2+1)*2^(e.q+1) ≤ A.last e.cell then
+    some ⟨e.cell,e.q,e.j/2,h⟩
+  else none</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Filling.lean#L27">Source · L27 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4a151cbba140e8dd">
+<h3><a href="#d-4a151cbba140e8dd">TopComb.LogPath.candidate_first</a></h3>
+<pre class="source" tabindex="0"><code>theorem candidate_first (t : Tri A) : candidate t.first = some t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Filling.lean#L32">Source · L32 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f17e61e09223cec6">
+<h3><a href="#d-f17e61e09223cec6">TopComb.LogPath.candidate_second</a></h3>
+<pre class="source" tabindex="0"><code>theorem candidate_second (t : Tri A) : candidate t.second = some t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Filling.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3b0a4ae8f47564ae">
+<h3><a href="#d-3b0a4ae8f47564ae">TopComb.LogPath.ready</a></h3>
+<p>Both children are present in the current support.</p><pre class="source" tabindex="0"><code>def ready (x : Vec (Edge A)) (t : Tri A) : Prop :=
+  t.first ∈ x.support ∧ t.second ∈ x.support</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Filling.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8ced6bd7be5acb8e">
+<h3><a href="#d-8ced6bd7be5acb8e">TopComb.LogPath.pending</a></h3>
+<p>Each available pair is named at least once on the list.</p><pre class="source" tabindex="0"><code>def pending (x : Vec (Edge A)) (q : List (Edge A)) : Prop :=
+  ∀ t, ready x t → ∃ e ∈ q, candidate e = some t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Filling.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8927c78833099a71">
+<h3><a href="#d-8927c78833099a71">TopComb.LogPath.pending_empty</a></h3>
+<pre class="source" tabindex="0"><code>theorem pending_empty {x : Vec (Edge A)} (hp : pending x []) (hx : p₁ A x = 0) : x = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Filling.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-00c09a24d926c9ca">
+<h3><a href="#d-00c09a24d926c9ca">TopComb.LogPath.check</a></h3>
+<p>Inspect one adjacent pair in the support.</p><pre class="source" tabindex="0"><code>def check (x : Vec (Edge A)) (e : Edge A) :=
+  (candidate e).filter fun t =&gt; decide (ready x t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Filling.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2b59565012419c61">
+<h3><a href="#d-2b59565012419c61">TopComb.LogPath.check_some</a></h3>
+<pre class="source" tabindex="0"><code>theorem check_some (x : Vec (Edge A)) (e : Edge A) (t : Tri A) :
+    check x e = some t ↔ candidate e = some t ∧ ready x t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Filling.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8fe70a6ce96b0dfd">
+<h3><a href="#d-8fe70a6ce96b0dfd">TopComb.LogPath.pending_step</a></h3>
+<pre class="source" tabindex="0"><code>theorem pending_step {x : Vec (Edge A)} {e : Edge A} {q : List (Edge A)}
+    (hp : pending x (e :: q)) {t : Tri A} (h : check x e = some t) :
+    pending (merge x t) (t.parent :: q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Filling.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-88cbdd3de911b228">
+<h3><a href="#d-88cbdd3de911b228">TopComb.LogPath.pending_skip</a></h3>
+<pre class="source" tabindex="0"><code>theorem pending_skip {x : Vec (Edge A)} {e : Edge A} {q : List (Edge A)}
+    (hp : pending x (e :: q)) (h : check x e = none) : pending x q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Filling.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c91123f6f10035a3">
+<h3><a href="#d-c91123f6f10035a3">TopComb.LogPath.reduce</a></h3>
+<p>Sparse cycle filling. One step checks the two children, toggles at most three edges and outputs at most one triangle.</p><pre class="source" tabindex="0"><code>def reduce : ℕ → Vec (Edge A) → List (Edge A) → Vec (Tri A)
+  | 0, _, _ =&gt; 0
+  | _+1, _, [] =&gt; 0
+  | n+1, x, e :: q =&gt;
+    match check x e with
+    | none =&gt; reduce n x q
+    | some t =&gt; unit t + reduce n (merge x t) (t.parent :: q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Filling.lean#L94">Source · L94 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a68da1374f078d00">
+<h3><a href="#d-a68da1374f078d00">TopComb.LogPath.size_boundary</a></h3>
+<pre class="source" tabindex="0"><code>theorem size_boundary (t : Tri A) : size (p₂ A (unit t)) = 3</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Filling.lean#L102">Source · L102 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ab3b6b17e48da299">
+<h3><a href="#d-ab3b6b17e48da299">TopComb.LogPath.reduce_spec</a></h3>
+<pre class="source" tabindex="0"><code>theorem reduce_spec (n : ℕ) {x : Vec (Edge A)} {q : List (Edge A)}
+    {i : ℤ} {s : Grade} (hm : x ∈ edges A i s) (hx : p₁ A x = 0) (hp : pending x q)
+    (hc : size x + q.length ≤ n) :
+    p₂ A (reduce n x q) = x ∧ reduce n x q ∈ triangles A i s ∧
+      size (reduce n x q) ≤ size x - 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Filling.lean#L110">Source · L110 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/LogPathCompletion.lean#L33">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6da74780c4934063">
+<h3><a href="#d-6da74780c4934063">TopComb.LogPath.fill</a></h3>
+<p>At most two steps per input edge.</p><pre class="source" tabindex="0"><code>def fill (x : Vec (Edge A)) := reduce (size x + size x) x x.support.toList</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Filling.lean#L157">Source · L157 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-51928de6179e2447">
+<h3><a href="#d-51928de6179e2447">TopComb.LogPath.fill_spec</a></h3>
+<p>Lemma 5. The unique filling uses at most <code>ℓ - 2</code> triangles. Natural subtraction includes the empty cycle.</p><pre class="source" tabindex="0"><code>theorem fill_spec {x : Vec (Edge A)} {i : ℤ} {s : Grade}
+    (hm : x ∈ edges A i s) (hx : p₁ A x = 0) :
+    p₂ A (fill x) = x ∧ fill x ∈ triangles A i s ∧ size (fill x) ≤ size x - 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Filling.lean#L161">Source · L161 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/LogPathCompletion.lean#L39">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-077d97623bdef354">
+<h3><a href="#d-077d97623bdef354">TopComb.LogPath.fill_unique</a></h3>
+<pre class="source" tabindex="0"><code>theorem fill_unique {x : Vec (Edge A)} {z : Vec (Tri A)} {i : ℤ} {s : Grade}
+    (hm : x ∈ edges A i s) (hz : p₂ A z = x) : z = fill x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Filling.lean#L167">Source · L167 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/LogPathCompletion.lean#L45">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.LogPath.Cycles/">TopComb.LogPath.Cycles</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.LogPath.Lifts/">TopComb.LogPath.Lifts</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/cb15590a2c4520059ba906556b71971a0cecf024">cb15590</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.BigradedAlgorithm.Kernel · TopComb</title>
+<meta name="description" content="Lean module TopComb.BigradedAlgorithm.Kernel of TopComb. Free graded kernel and coordinate maps">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.BigradedAlgorithm.Kernel/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.BigradedAlgorithm.Kernel">
+<meta property="og:description" content="Lean module TopComb.BigradedAlgorithm.Kernel of TopComb. Free graded kernel and coordinate maps">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.BigradedAlgorithm.Kernel/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.BigradedAlgorithm.Kernel">
+<meta name="twitter:description" content="Lean module TopComb.BigradedAlgorithm.Kernel of TopComb. Free graded kernel and coordinate maps">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Kernel</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Free graded kernel and coordinate maps</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.BigradedAlgorithm.Kernel</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/BigradedAlgorithm/Kernel.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-a70d99bb5765893a">
+<h3><a href="#d-a70d99bb5765893a">TopComb.BigradedAlgorithm.Kernel</a></h3>
+<p>A basis of the kernel, with ambient coordinates and both ordered pivots.</p><pre class="source" tabindex="0"><code>structure Kernel (A : Matrix I J K) (b : J → Grade) (L : Type) [Fintype L] where
+   
+  mat : Matrix J L K
+   
+  coords : Matrix L J K
+   
+  tips : Tips mat b
+  left : ∀ x, coords *ᵥ mat *ᵥ x = x
+  right : ∀ x, A *ᵥ x = 0 → mat *ᵥ coords *ᵥ x = x
+  null : ∀ x, A *ᵥ mat *ᵥ x = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/BigradedAlgorithm/Kernel.lean#L23">Source · L23 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a2b99e33ea8b3f19">
+<h3><a href="#d-a2b99e33ea8b3f19">TopComb.BigradedAlgorithm.kernel</a></h3>
+<p>Algorithm 2. The output labels are the zero-column indices of the first pass.</p><pre class="source" tabindex="0"><code>def kernel (reduce : Reducer K) (A : Matrix I J K) (b : J → Grade) :
+    Σ P : J → Prop, Kernel A b (Subtype P) := by
+  letI := (byGrade (fun _ : I =&gt; (0, 0))).ord
+  letI := (byGrade b).ord
+  let o := byGrade (Prod.swap ∘ b)
+  let r := reduce A
+  let s : First.Second r o :=
+    @reduce J (Subtype (First.zero r)) _ _ o.ord _ (First.Z r)
+  exact ⟨First.zero r, First.basis r s, First.coeff r s,
+    ⟨Subtype.val, fun j =&gt; (First.colex_exists r s j).choose,
+      First.lex_pivot r s, fun j =&gt; (First.colex_exists r s j).choose_spec,
+      First.lex_reduced r s, First.colex_reduced r s⟩,
+    First.basis_left r s, First.basis_right r s, First.basis_null r s⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/BigradedAlgorithm/Kernel.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-035b81afd2d18a8e">
+<h3><a href="#d-035b81afd2d18a8e">TopComb.BigradedAlgorithm.Kernel.injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem injective : Function.Injective H.mat.mulVec</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/BigradedAlgorithm/Kernel.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fc5e2044f2571768">
+<h3><a href="#d-fc5e2044f2571768">TopComb.BigradedAlgorithm.Kernel.coordinates</a></h3>
+<pre class="source" tabindex="0"><code>theorem coordinates {x : J → K} {g : Grade} (hx : x ∈ piece K b g) (hz : A *ᵥ x = 0) :
+    H.coords *ᵥ x ∈ piece K H.tips.deg g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/BigradedAlgorithm/Kernel.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fa4ade1d8a726a5f">
+<h3><a href="#d-fa4ade1d8a726a5f">TopComb.BigradedAlgorithm.Kernel.graded_basis</a></h3>
+<p>Theorem 9. At every grade the available basis columns give unique coordinates.</p><pre class="source" tabindex="0"><code>theorem graded_basis (g : Grade) (x : J → K) :
+    (x ∈ piece K b g ∧ A *ᵥ x = 0) ↔
+      ∃! y, y ∈ piece K H.tips.deg g ∧ H.mat *ᵥ y = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/BigradedAlgorithm/Kernel.lean#L64">Source · L64 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/BigradedAlgorithm.lean#L27">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.BigradedAlgorithm.Sorting/">TopComb.BigradedAlgorithm.Sorting</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.BigradedAlgorithm.Homology/">TopComb.BigradedAlgorithm.Homology</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/cb15590a2c4520059ba906556b71971a0cecf024">cb15590</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

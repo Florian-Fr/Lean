@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.LogPath.Total · TopComb</title>
+<meta name="description" content="Lean module TopComb.LogPath.Total of TopComb. The total differential and free chain groups. Diagram (13) and Proposition 17 of arXiv:2512.08652v2.">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.LogPath.Total/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.LogPath.Total">
+<meta property="og:description" content="Lean module TopComb.LogPath.Total of TopComb. The total differential and free chain groups. Diagram (13) and Proposition 17 of arXiv:2512.08652v2.">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.LogPath.Total/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.LogPath.Total">
+<meta name="twitter:description" content="Lean module TopComb.LogPath.Total of TopComb. The total differential and free chain groups. Diagram (13) and Proposition 17 of arXiv:2512.08652v2.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Total</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The total differential and free chain groups</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Diagram (13) and Proposition 17 of arXiv:2512.08652v2. The two upper coordinates of the square vanish by the lift identities. Applying the injective triangle incidence to the third reduces it to the first two.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.LogPath.Total</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Total.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-eea76c4f30a55633">
+<h3><a href="#d-eea76c4f30a55633">TopComb.LogPath.Frame</a></h3>
+<p>A single family of ambient vectors giving the active basis at every grade.</p><pre class="source" tabindex="0"><code>structure Frame (S : Grade → Submodule K X) where
+   
+  Label : Type
+   
+  birth : Label → Grade
+   
+  vector : Label → X
+   
+  basis (s : Grade) : Basis {j // birth j ≤ s} K (S s)
+  value (s : Grade) (j : {j // birth j ≤ s}) : (basis s j).val = vector j.val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Total.lean#L26">Source · L26 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d87a3c4755c18d6c">
+<h3><a href="#d-d87a3c4755c18d6c">TopComb.LogPath.pieceFrame</a></h3>
+<p>The coordinate frame of the free module at a given degree.</p><pre class="source" tabindex="0"><code>def pieceFrame (d : I → ℤ) (b : I → Grade) (i : ℤ) : Frame (piece d b i) where
+  Label := {a // d a = i}
+  birth a := b a.val
+  vector a := unit a.val
+  basis s := (units (available d b i s)).reindex
+    { toFun := fun a =&gt; ⟨⟨a.val,a.property.1⟩,a.property.2⟩
+      invFun := fun a =&gt; ⟨a.val.val,a.val.property,a.property⟩
+      left_inv := fun _ =&gt; rfl
+      right_inv := fun _ =&gt; rfl }
+  value _ _ := by unfold PathResolution.piece; erw [Basis.reindex_apply,units_val]; rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Total.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b68e0812c61d170b">
+<h3><a href="#d-b68e0812c61d170b">TopComb.LogPath.labelsEquiv</a></h3>
+<p>Split the available indices according to the two summands.</p><pre class="source" tabindex="0"><code>def labelsEquiv (b : I → Grade) (c : J → Grade) (s : Grade) :
+    ({a // b a ≤ s} ⊕ {a // c a ≤ s}) ≃ {a // Sum.elim b c a ≤ s} where
+  toFun
+    | .inl a =&gt; ⟨.inl a.val,a.property⟩
+    | .inr a =&gt; ⟨.inr a.val,a.property⟩
+  invFun
+    | ⟨.inl a,h⟩ =&gt; .inl ⟨a,h⟩
+    | ⟨.inr a,h⟩ =&gt; .inr ⟨a,h⟩
+  left_inv := by rintro (a | a) &lt;;&gt; rfl
+  right_inv := by rintro ⟨a | a,_⟩ &lt;;&gt; rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Total.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-61f6c8c299b5ce2f">
+<h3><a href="#d-61f6c8c299b5ce2f">TopComb.LogPath.Frame.prod</a></h3>
+<p>Combining two free coordinate systems.</p><pre class="source" tabindex="0"><code>def Frame.prod {S : Grade → Submodule K X} {T : Grade → Submodule K Y}
+    (u : Frame S) (v : Frame T) : Frame (fun s =&gt; (S s).prod (T s))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Total.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-01da605de91f5a6f">
+<h3><a href="#d-01da605de91f5a6f">TopComb.LogPath.Frame.decomposition</a></h3>
+<p>Free decomposition associated to the graded frame.</p><pre class="source" tabindex="0"><code>def Frame.decomposition {F : Chains X} {i : ℤ} (u : Frame (F.space i)) :
+    PersistenceModules.IntervalDecomposition (F.group i) fun a =&gt; Set.Ici (u.birth a) where
+  basis s := u.basis s
+  map_basis_of_mem {s t} _ a hs ht :=
+    Subtype.ext ((u.value s ⟨a,hs⟩).trans (u.value t ⟨a,ht⟩).symm)
+  map_basis_of_notMem h _ hs ht := (ht (le_trans hs h)).elim</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Total.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-469bc97689cde729">
+<h3><a href="#d-469bc97689cde729">TopComb.LogPath.Space</a></h3>
+<p>Ambient coordinates for the three summands.</p><pre class="source" tabindex="0"><code>abbrev Space (A : Staircase I) := Vec A.Gen × Vec (Edge A) × Vec (Tri A)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Total.lean#L99">Source · L99 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fb8cfd8b600360e2">
+<h3><a href="#d-fb8cfd8b600360e2">TopComb.LogPath.delta</a></h3>
+<p>Differential of diagram (13).</p><pre class="source" tabindex="0"><code>def delta : Space B.shape →ₗ[K] Space B.shape :=
+  (P.zeroth.coprod ((p₁ B.shape).coprod 0)).prod
+    ((correct P |&gt;.coprod ((first P).coprod (p₂ B.shape))).prod
+      ((lift (onGen P)).coprod ((lift (onEdge P)).coprod (lift (onTri P)))))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Total.lean#L102">Source · L102 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f0ea8ad8a7cf2795">
+<h3><a href="#d-f0ea8ad8a7cf2795">TopComb.LogPath.delta_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem delta_apply (x : Vec B.shape.Gen) (y : Vec (Edge B.shape)) (z : Vec (Tri B.shape)) :
+    delta P (x,y,z) =
+      (P.zeroth x + p₁ B.shape y, correct P x + first P y + p₂ B.shape z, lower P x y z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Total.lean#L107">Source · L107 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-563b9c390b1722b5">
+<h3><a href="#d-563b9c390b1722b5">TopComb.LogPath.delta_square</a></h3>
+<pre class="source" tabindex="0"><code>theorem delta_square (v : Space B.shape) : delta P (delta P v) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Total.lean#L112">Source · L112 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/LogPathCompletion.lean#L81">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-612db32398a080ec">
+<h3><a href="#d-612db32398a080ec">TopComb.LogPath.total</a></h3>
+<p>The three summands <code>Gᵢ ⊕ Rᵢ₋₁ ⊕ Sᵢ₋₂</code>.</p><pre class="source" tabindex="0"><code>def total : Chains (Space B.shape)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Total.lean#L126">Source · L126 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e82b301c013c7e5c">
+<h3><a href="#d-e82b301c013c7e5c">TopComb.LogPath.frame</a></h3>
+<p>The combined generator, edge and triangle frames.</p><pre class="source" tabindex="0"><code>def frame (i : ℤ) : Frame ((total P).space i) :=
+  (pieceFrame _ _ i).prod ((pieceFrame _ _ (i-1)).prod (pieceFrame _ _ (i-1-1)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Total.lean#L146">Source · L146 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f99b4b27d93c87bf">
+<h3><a href="#d-f99b4b27d93c87bf">TopComb.LogPath.augmentation</a></h3>
+<p>The augmentation of diagram (25).</p><pre class="source" tabindex="0"><code>def augmentation : ChainMap (total P) B.chains where
+  map := B.shape.aug.comp (LinearMap.fst _ _ _)
+  respects hx := B.shape.aug_mem hx.1
+  commutes := by
+    rintro ⟨x,y,z⟩
+    change B.shape.aug (delta P (x,y,z)).1 = B.chains.d (B.shape.aug x)
+    rw [delta_apply, map_add,aug_p₁,add_zero,P.aug_zeroth]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Total.lean#L150">Source · L150 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.LogPath.Correction/">TopComb.LogPath.Correction</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.LogPath.Resolution/">TopComb.LogPath.Resolution</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/cb15590a2c4520059ba906556b71971a0cecf024">cb15590</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

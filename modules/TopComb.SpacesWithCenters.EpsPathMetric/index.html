@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.SpacesWithCenters.EpsPathMetric · TopComb</title>
+<meta name="description" content="Lean module TopComb.SpacesWithCenters.EpsPathMetric of TopComb. The ε-path metric. An ε-path in a metric space S is a finite sequence of points whose consecutive distances are less than ε.">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.SpacesWithCenters.EpsPathMetric/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.SpacesWithCenters.EpsPathMetric">
+<meta property="og:description" content="Lean module TopComb.SpacesWithCenters.EpsPathMetric of TopComb. The ε-path metric. An ε-path in a metric space S is a finite sequence of points whose consecutive distances are less than ε.">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.SpacesWithCenters.EpsPathMetric/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.SpacesWithCenters.EpsPathMetric">
+<meta name="twitter:description" content="Lean module TopComb.SpacesWithCenters.EpsPathMetric of TopComb. The ε-path metric. An ε-path in a metric space S is a finite sequence of points whose consecutive distances are less than ε.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">EpsPathMetric</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The <code>ε</code>-path metric</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>An <code>ε</code>-path in a metric space <code>S</code> is a finite sequence of points whose consecutive distances are less than <code>ε</code>. The <code>ε</code>-path distance of two points is the infimum of the lengths of the <code>ε</code>-paths between them. Statement numbers refer to R. Komendarczyk, *Homotopy stability and Vietoris–Rips reconstruction for spaces with centers*, arXiv:2612.46767.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.SpacesWithCenters.EpsPathMetric</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SpacesWithCenters/EpsPathMetric.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-afb28a65c57d748d">
+<h3><a href="#d-afb28a65c57d748d">TopComb.SpacesWithCenters.IsEpsPath</a></h3>
+<p>The sequence <code>s 0, …, s k</code> is an <code>ε</code>-path from <code>a</code> to <code>b</code>: <code>k ≥ 1</code>, <code>s 0 = a</code>, <code>s k = b</code> and consecutive points have distance less than <code>ε</code> (Definition 3.3 of arXiv:2612.46767). The values of <code>s</code> after <code>k</code> have no meaning.</p><pre class="source" tabindex="0"><code>structure IsEpsPath (ε : ℝ) (k : ℕ) (s : ℕ → S) (a b : S) : Prop where
+   
+  one_le : 1 ≤ k
+   
+  zero : s 0 = a
+   
+  last : s k = b
+   
+  dist_lt : ∀ i &lt; k, dist (s i) (s (i + 1)) &lt; ε</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SpacesWithCenters/EpsPathMetric.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-95229fb7d091f229">
+<h3><a href="#d-95229fb7d091f229">TopComb.SpacesWithCenters.epsPathLength</a></h3>
+<p>The length <code>∑ d(s_i, s_{i+1})</code> of the sequence <code>s 0, …, s k</code>.</p><pre class="source" tabindex="0"><code>def epsPathLength (k : ℕ) (s : ℕ → S) : ℝ≥0∞ :=
+  ∑ i ∈ range k, edist (s i) (s (i + 1))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SpacesWithCenters/EpsPathMetric.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dc397a543f544fca">
+<h3><a href="#d-dc397a543f544fca">TopComb.SpacesWithCenters.epsPathEDist</a></h3>
+<p>The <code>ε</code>-path distance <code>d_S^ε(a, b)</code>: the infimum of the lengths of the <code>ε</code>-paths from <code>a</code> to <code>b</code>, and <code>∞</code> if there is none (Definition 3.3 of arXiv:2612.46767).</p><pre class="source" tabindex="0"><code>def epsPathEDist (ε : ℝ) (a b : S) : ℝ≥0∞ :=
+  ⨅ (k : ℕ) (s : ℕ → S) (_ : IsEpsPath ε k s a b), epsPathLength k s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SpacesWithCenters/EpsPathMetric.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-64a99fc25986414a">
+<h3><a href="#d-64a99fc25986414a">TopComb.SpacesWithCenters.IsEpsPath.epsPathEDist_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsEpsPath.epsPathEDist_le {k : ℕ} {s : ℕ → S} (h : IsEpsPath ε k s a b) :
+    epsPathEDist ε a b ≤ epsPathLength k s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SpacesWithCenters/EpsPathMetric.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-65007183a811f163">
+<h3><a href="#d-65007183a811f163">TopComb.SpacesWithCenters.epsPathEDist_lt_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem epsPathEDist_lt_iff {r : ℝ≥0∞} :
+    epsPathEDist ε a b &lt; r ↔ ∃ k s, IsEpsPath ε k s a b ∧ epsPathLength k s &lt; r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SpacesWithCenters/EpsPathMetric.lean#L60">Source · L60 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-61036efbc478821b">
+<h3><a href="#d-61036efbc478821b">TopComb.SpacesWithCenters.isEpsPath_pair</a></h3>
+<pre class="source" tabindex="0"><code>theorem isEpsPath_pair (h : dist a b &lt; ε) :
+    IsEpsPath ε 1 (fun i =&gt; if i = 0 then a else b) a b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SpacesWithCenters/EpsPathMetric.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-83149d66523610b2">
+<h3><a href="#d-83149d66523610b2">TopComb.SpacesWithCenters.edist_le_epsPathEDist</a></h3>
+<p>Lemma 3.4 of arXiv:2612.46767: <code>d ≤ d_S^ε</code>.</p><pre class="source" tabindex="0"><code>theorem edist_le_epsPathEDist (a b : S) : edist a b ≤ epsPathEDist ε a b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SpacesWithCenters/EpsPathMetric.lean#L74">Source · L74 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/SpacesWithCenters.lean#L223">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-303abbade353d8d7">
+<h3><a href="#d-303abbade353d8d7">TopComb.SpacesWithCenters.epsPathEDist_eq_of_dist_lt</a></h3>
+<p>Lemma 3.4 of arXiv:2612.46767: <code>d_S^ε(a, b) = d(a, b)</code> if <code>d(a, b) &lt; ε</code>.</p><pre class="source" tabindex="0"><code>theorem epsPathEDist_eq_of_dist_lt (h : dist a b &lt; ε) : epsPathEDist ε a b = edist a b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SpacesWithCenters/EpsPathMetric.lean#L80">Source · L80 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/SpacesWithCenters.lean#L231">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cd4bc4add07e1fba">
+<h3><a href="#d-cd4bc4add07e1fba">TopComb.SpacesWithCenters.IsEpsPath.symm</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsEpsPath.symm {k : ℕ} {s : ℕ → S} (h : IsEpsPath ε k s a b) :
+    IsEpsPath ε k (fun i =&gt; s (k - i)) b a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SpacesWithCenters/EpsPathMetric.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c1ce47902f2b52b7">
+<h3><a href="#d-c1ce47902f2b52b7">TopComb.SpacesWithCenters.epsPathEDist_comm</a></h3>
+<pre class="source" tabindex="0"><code>theorem epsPathEDist_comm (a b : S) : epsPathEDist ε a b = epsPathEDist ε b a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SpacesWithCenters/EpsPathMetric.lean#L93">Source · L93 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-18d0735c5cdce81e">
+<h3><a href="#d-18d0735c5cdce81e">TopComb.SpacesWithCenters.IsEpsPath.trans</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsEpsPath.trans {k l : ℕ} {s t : ℕ → S} (h : IsEpsPath ε k s a b)
+    (h&#39; : IsEpsPath ε l t b c) :
+    IsEpsPath ε (k + l) (fun i =&gt; if i ≤ k then s i else t (i - k)) a c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SpacesWithCenters/EpsPathMetric.lean#L103">Source · L103 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a90b93fb5022a7e4">
+<h3><a href="#d-a90b93fb5022a7e4">TopComb.SpacesWithCenters.epsPathEDist_triangle</a></h3>
+<p>Joining <code>ε</code>-paths gives the triangle inequality for <code>d_S^ε</code>.</p><pre class="source" tabindex="0"><code>theorem epsPathEDist_triangle (a b c : S) :
+    epsPathEDist ε a c ≤ epsPathEDist ε a b + epsPathEDist ε b c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SpacesWithCenters/EpsPathMetric.lean#L121">Source · L121 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-52df24c1c475fe87">
+<h3><a href="#d-52df24c1c475fe87">TopComb.SpacesWithCenters.EpsPathSpace</a></h3>
+<p>The set <code>S</code> with the <code>ε</code>-path metric <code>d_S^ε</code>, for a proof that <code>d_S^ε</code> is finite.</p><pre class="source" tabindex="0"><code>def EpsPathSpace (ε : ℝ) (S : Type*) [MetricSpace S]
+    (_h : ∀ a b : S, epsPathEDist ε a b ≠ ∞) : Type _ := S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SpacesWithCenters/EpsPathMetric.lean#L150">Source · L150 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-38e2965ba9a1cd07">
+<h3><a href="#d-38e2965ba9a1cd07">TopComb.SpacesWithCenters.EpsPathSpace.of</a></h3>
+<p>The identity from <code>S</code> to <code>S</code> with the <code>ε</code>-path metric.</p><pre class="source" tabindex="0"><code>def of : S ≃ EpsPathSpace ε S h := Equiv.refl S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SpacesWithCenters/EpsPathMetric.lean#L158">Source · L158 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f9c2986f59fa0cc7">
+<h3><a href="#d-f9c2986f59fa0cc7">TopComb.SpacesWithCenters.EpsPathSpace.pos_of_ne_top</a></h3>
+<pre class="source" tabindex="0"><code>theorem pos_of_ne_top {a b : S} (h : epsPathEDist ε a b ≠ ∞) : 0 &lt; ε</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SpacesWithCenters/EpsPathMetric.lean#L160">Source · L160 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f301529f2edbe9e2">
+<h3><a href="#d-f301529f2edbe9e2">TopComb.SpacesWithCenters.EpsPathSpace.edist_of</a></h3>
+<pre class="source" tabindex="0"><code>theorem edist_of (a b : S) : edist (of a : EpsPathSpace ε S h) (of b) = epsPathEDist ε a b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SpacesWithCenters/EpsPathMetric.lean#L178">Source · L178 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3ec4346e43d0b392">
+<h3><a href="#d-3ec4346e43d0b392">TopComb.SpacesWithCenters.EpsPathSpace.dist_of</a></h3>
+<pre class="source" tabindex="0"><code>theorem dist_of (a b : S) :
+    dist (of a : EpsPathSpace ε S h) (of b) = (epsPathEDist ε a b).toReal</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SpacesWithCenters/EpsPathMetric.lean#L180">Source · L180 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a7dabd9a3c4864ed">
+<h3><a href="#d-a7dabd9a3c4864ed">TopComb.SpacesWithCenters.EpsPathSpace.dist_le_dist_of</a></h3>
+<p>Lemma 3.4 of arXiv:2612.46767: <code>d ≤ d_S^ε</code>.</p><pre class="source" tabindex="0"><code>theorem dist_le_dist_of (a b : S) : dist a b ≤ dist (of a : EpsPathSpace ε S h) (of b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SpacesWithCenters/EpsPathMetric.lean#L185">Source · L185 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d2796d0575239e4f">
+<h3><a href="#d-d2796d0575239e4f">TopComb.SpacesWithCenters.EpsPathSpace.dist_of_eq</a></h3>
+<p>Lemma 3.4 of arXiv:2612.46767: <code>d_S^ε(a, b) = d(a, b)</code> if <code>d(a, b) &lt; ε</code>.</p><pre class="source" tabindex="0"><code>theorem dist_of_eq (hab : dist a b &lt; ε) : dist (of a : EpsPathSpace ε S h) (of b) = dist a b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SpacesWithCenters/EpsPathMetric.lean#L190">Source · L190 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b1e0727a121ec48a">
+<h3><a href="#d-b1e0727a121ec48a">TopComb.SpacesWithCenters.EpsPathSpace.homeomorph</a></h3>
+<p>Lemma 3.4 of arXiv:2612.46767: the metrics <code>d</code> and <code>d_S^ε</code> define the same topology.</p><pre class="source" tabindex="0"><code>def homeomorph (h : ∀ a b : S, epsPathEDist ε a b ≠ ∞) : S ≃ₜ EpsPathSpace ε S h where
+  toEquiv := of
+  continuous_toFun := by
+    refine Metric.continuous_iff.2 fun b δ hδ =&gt; ?_
+    have hε : 0 &lt; ε := pos_of_ne_top (h b b)
+    refine ⟨min ε δ, lt_min hε hδ, fun a hab =&gt; ?_⟩
+    change dist (of a : EpsPathSpace ε S h) (of b) &lt; δ
+    rw [dist_of_eq (hab.trans_le (min_le_left _ _))]
+    exact hab.trans_le (min_le_right _ _)
+  continuous_invFun :=
+    (LipschitzWith.of_dist_le_mul (K := 1) fun a b =&gt; by
+      rw [NNReal.coe_one, one_mul]
+      exact dist_le_dist_of (h := h) (of.symm a) (of.symm b)).continuous</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SpacesWithCenters/EpsPathMetric.lean#L194">Source · L194 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/SpacesWithCenters.lean#L239">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Topology.MetricSpace.Isometry</span><span class="ref muted">Mathlib.Topology.MetricSpace.Lipschitz</span><span class="ref muted">Mathlib.Algebra.BigOperators.Intervals</span><span class="ref muted">Mathlib.Tactic.Linarith</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.SpacesWithCenters.PathComparison/">TopComb.SpacesWithCenters.PathComparison</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/cb15590a2c4520059ba906556b71971a0cecf024">cb15590</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

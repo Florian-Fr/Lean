@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.LogPath.Lifts · TopComb</title>
+<meta name="description" content="Lean module TopComb.LogPath.Lifts of TopComb. Binary search, routing and the first two lifts. Steps 2 and 3 of the log-path algorithm in §5 of arXiv:2512.08652v2.">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.LogPath.Lifts/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.LogPath.Lifts">
+<meta property="og:description" content="Lean module TopComb.LogPath.Lifts of TopComb. Binary search, routing and the first two lifts. Steps 2 and 3 of the log-path algorithm in §5 of arXiv:2512.08652v2.">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.LogPath.Lifts/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.LogPath.Lifts">
+<meta name="twitter:description" content="Lean module TopComb.LogPath.Lifts of TopComb. Binary search, routing and the first two lifts. Steps 2 and 3 of the log-path algorithm in §5 of arXiv:2512.08652v2.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Lifts</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Binary search, routing and the first two lifts</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Steps 2 and 3 of the log-path algorithm in §5 of arXiv:2512.08652v2. Each available generator is routed to the last copy of its own cell whose first coordinate fits the requested grade. On the augmentation kernel these target copies cancel.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.LogPath.Lifts</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Lifts.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-36cd0b0e3dd993c9">
+<h3><a href="#d-36cd0b0e3dd993c9">TopComb.LogPath.search</a></h3>
+<p>Greedy binary search for the largest feasible index.</p><pre class="source" tabindex="0"><code>def search : ℕ → ℕ → ℕ
+  | 0, a =&gt; a
+  | n+1, a =&gt; search n (if p (a + 2^n) then a + 2^n else a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Lifts.lean#L28">Source · L28 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8619f82c9ac81682">
+<h3><a href="#d-8619f82c9ac81682">TopComb.LogPath.search_spec</a></h3>
+<pre class="source" tabindex="0"><code>theorem search_spec (hm : ∀ {i j}, i ≤ j → p j → p i) (n a : ℕ) (ha : p a) :
+    p (search p n a) ∧ ∀ j &lt; a + 2^n, p j → j ≤ search p n a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Lifts.lean#L32">Source · L32 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/LogPathCompletion.lean#L51">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5942d170b21916c8">
+<h3><a href="#d-5942d170b21916c8">TopComb.LogPath.index</a></h3>
+<p>Binary search uses one comparison per bit of the number of copies.</p><pre class="source" tabindex="0"><code>def index (s : Grade) (c : I) : Fin (A.last c + 1) :=
+  (site A c (search (fun j =&gt; j ≤ A.last c ∧ (A.birth (site A c j)).1 ≤ s.1)
+    (levels (A.last c+1)) 0)).2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Lifts.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-60dd49c3330ab8b7">
+<h3><a href="#d-60dd49c3330ab8b7">TopComb.LogPath.index_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem index_le {s : Grade} {c : I} (h : A.present c s) :
+    A.grade c (index A s c) ≤ s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Lifts.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1eb033d100ad04ba">
+<h3><a href="#d-1eb033d100ad04ba">TopComb.LogPath.selection</a></h3>
+<p>The choices for <code>f⁰</code> in Step 2.</p><pre class="source" tabindex="0"><code>def selection (B : Bifiltration I) : B.Selection where
+  index g c := LogPath.index B.shape (B.shape.birth g) c
+  le g c hc := index_le _ (B.filtered _ c hc g.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Lifts.lean#L75">Source · L75 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c37aebf482c85965">
+<h3><a href="#d-c37aebf482c85965">TopComb.LogPath.routes</a></h3>
+<p>Route each generator to the chosen copy at a given grade.</p><pre class="source" tabindex="0"><code>def routes (s : Grade) : Vec A.Gen →ₗ[K] Vec (Edge A) :=
+  columns fun g =&gt; path A g.1 g.2 (index A s g.1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Lifts.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-87b28ba3313493a6">
+<h3><a href="#d-87b28ba3313493a6">TopComb.LogPath.p₁_routes</a></h3>
+<pre class="source" tabindex="0"><code>theorem p₁_routes (s : Grade) {x : Vec A.Gen} (h : A.aug x = 0) :
+    p₁ A (routes A s x) = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Lifts.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d887e0c6594f6318">
+<h3><a href="#d-d887e0c6594f6318">TopComb.LogPath.routes_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem routes_mem {x : Vec A.Gen} {i : ℤ} {s : Grade} (h : x ∈ A.generators i s) :
+    routes A s x ∈ edges A i s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Lifts.lean#L95">Source · L95 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e08b828f6ffb27c3">
+<h3><a href="#d-e08b828f6ffb27c3">TopComb.LogPath.routes_sparse</a></h3>
+<pre class="source" tabindex="0"><code>theorem routes_sparse (s : Grade) {k : ℕ} (hk : ∀ c, A.last c + 1 ≤ k) :
+    Sparse (routes A s) (2 * levels k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Lifts.lean#L101">Source · L101 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6421a4cbed45447e">
+<h3><a href="#d-6421a4cbed45447e">TopComb.LogPath.first</a></h3>
+<p>The lift <code>f¹</code>, obtained by routing the lifted endpoints.</p><pre class="source" tabindex="0"><code>def first : Vec (Edge B.shape) →ₗ[K] Vec (Edge B.shape) :=
+  columns fun e =&gt; routes B.shape e.birth (P.zeroth (p₁ B.shape (unit e)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Lifts.lean#L111">Source · L111 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4c9d6687800bda26">
+<h3><a href="#d-4c9d6687800bda26">TopComb.LogPath.correct</a></h3>
+<p>The correction <code>h⁰</code> for the boundary square.</p><pre class="source" tabindex="0"><code>def correct : Vec B.shape.Gen →ₗ[K] Vec (Edge B.shape) :=
+  columns fun g =&gt; routes B.shape (B.shape.birth g) (P.zeroth (P.zeroth (unit g)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Lifts.lean#L115">Source · L115 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5fb605a3d8e10fb1">
+<h3><a href="#d-5fb605a3d8e10fb1">TopComb.LogPath.p₁_first</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem p₁_first (x : Vec (Edge B.shape)) :
+    p₁ B.shape (first P x) = P.zeroth (p₁ B.shape x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Lifts.lean#L118">Source · L118 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c63f9ed0eb715769">
+<h3><a href="#d-c63f9ed0eb715769">TopComb.LogPath.p₁_correct</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem p₁_correct (x : Vec B.shape.Gen) :
+    p₁ B.shape (correct P x) = P.zeroth (P.zeroth x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Lifts.lean#L127">Source · L127 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-364fb64f8ec5b729">
+<h3><a href="#d-364fb64f8ec5b729">TopComb.LogPath.first_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem first_mem {x : Vec (Edge B.shape)} {i : ℤ} {s : Grade} (h : x ∈ edges B.shape i s) :
+    first P x ∈ edges B.shape (i-1) s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Lifts.lean#L136">Source · L136 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0bacbfa845f4db1e">
+<h3><a href="#d-0bacbfa845f4db1e">TopComb.LogPath.correct_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem correct_mem {x : Vec B.shape.Gen} {i : ℤ} {s : Grade} (h : x ∈ B.shape.generators i s) :
+    correct P x ∈ edges B.shape (i-1-1) s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/LogPath/Lifts.lean#L143">Source · L143 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.LogPath.Route/">TopComb.LogPath.Route</a><a class="ref" href="../../modules/TopComb.LogPath.Filling/">TopComb.LogPath.Filling</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.LogPath.Correction/">TopComb.LogPath.Correction</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/cb15590a2c4520059ba906556b71971a0cecf024">cb15590</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.BigradedAlgorithm.Complexity · TopComb</title>
+<meta name="description" content="Lean module TopComb.BigradedAlgorithm.Complexity of TopComb. Multiplication-time bound for the presentation and resolution">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.BigradedAlgorithm.Complexity/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.BigradedAlgorithm.Complexity">
+<meta property="og:description" content="Lean module TopComb.BigradedAlgorithm.Complexity of TopComb. Multiplication-time bound for the presentation and resolution">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.BigradedAlgorithm.Complexity/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.BigradedAlgorithm.Complexity">
+<meta name="twitter:description" content="Lean module TopComb.BigradedAlgorithm.Complexity of TopComb. Multiplication-time bound for the presentation and resolution">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Complexity</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Multiplication-time bound for the presentation and resolution</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.BigradedAlgorithm.Complexity</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/BigradedAlgorithm/Complexity.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-38a839323e25e12f">
+<h3><a href="#d-38a839323e25e12f">TopComb.BigradedAlgorithm.Work.complementCost</a></h3>
+<p>Trace of the inverse used after reducing the equal-grade blocks.</p><pre class="source" tabindex="0"><code>def complementCost (ω : ℝ) (P : Boundary K I J) : ℝ := by
+  letI := (byGrade P.row).ord
+  let W := complement P.row P.rel P.mat
+  have hp (i : I) : Pivot W i i := by
+    by_cases h : ∃ j, Match P.row P.rel P.mat i j
+    · simpa only [Pivot, W, complement, of_apply, dite_eq_left h] using h.choose_spec.1
+    simp only [W, Pivot, complement, of_apply, dite_eq_right h, Pi.single_apply]
+    exact ⟨by simp, fun k hk =&gt; ite_eq_right hk.ne&#39;⟩
+  exact inversion ω W ⟨fun i =&gt; (hp i).1, fun i j =&gt; (hp j).2 i⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/BigradedAlgorithm/Complexity.lean#L25">Source · L25 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-98c0e5f2eedaf58a">
+<h3><a href="#d-98c0e5f2eedaf58a">TopComb.BigradedAlgorithm.Work.complement_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem complement_le (h : 2 &lt; ω) (hn : 0 &lt; n) (P : Boundary K I J)
+    (hi : Fintype.card I ≤ n) : complementCost ω P ≤ 4 * 2 ^ ω * n ^ ω</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/BigradedAlgorithm/Complexity.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-41e158a6f8db92fb">
+<h3><a href="#d-41e158a6f8db92fb">TopComb.BigradedAlgorithm.Work.tailCost</a></h3>
+<p>Work for the smaller presentation after redundant columns are gone. The two products are for the source and target changes, respectively. The last kernel call constructs the second differential.</p><pre class="source" tabindex="0"><code>def tailCost (ω : ℝ) (n : ℕ) (P : Boundary K I J) :=
+  let D := adjusted P (preprocess P (algorithm K)).val
+  let Q := Cancellation.trim D
+  blockCost ω P + 2 * product ω n + complementCost ω D + kernelCost ω n Q.mat Q.rel</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/BigradedAlgorithm/Complexity.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-90f644a3416f423c">
+<h3><a href="#d-90f644a3416f423c">TopComb.BigradedAlgorithm.Work.tail_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem tail_le (h : 2 &lt; ω) (hn : 0 &lt; n) (P : Boundary K I J)
+    (hi : Fintype.card I ≤ n) (hj : Fintype.card J ≤ n) :
+    tailCost ω n P ≤ (6 * constant ω + 18 * 2 ^ ω) * n ^ ω</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/BigradedAlgorithm/Complexity.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b868a728c73b6e4a">
+<h3><a href="#d-b868a728c73b6e4a">TopComb.BigradedAlgorithm.Work.minCost</a></h3>
+<p>Work starting at an arbitrary presentation. Only surviving relation indices are passed to the diagonal reductions.</p><pre class="source" tabindex="0"><code>def minCost (ω : ℝ) (n : ℕ) (P : Boundary K I J) :=
+  let H := (kernel (algorithm K) P.mat P.rel).2
+  kernelCost ω n P.mat P.rel + tailCost ω n (FirstStage.matrix H)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/BigradedAlgorithm/Complexity.lean#L63">Source · L63 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1c8f87a5e8d71a06">
+<h3><a href="#d-1c8f87a5e8d71a06">TopComb.BigradedAlgorithm.Work.min_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem min_le (h : 2 &lt; ω) (hn : 0 &lt; n) (P : Boundary K I J)
+    (hi : Fintype.card I ≤ n) (hj : Fintype.card J ≤ n) :
+    minCost ω n P ≤ (10 * constant ω + 28 * 2 ^ ω) * n ^ ω</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/BigradedAlgorithm/Complexity.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-71910adb1b6167fa">
+<h3><a href="#d-71910adb1b6167fa">TopComb.BigradedAlgorithm.Work.solveCost</a></h3>
+<p>The full reduction, inversion and multiplication charges, plus a quadratic allowance for grade comparisons, copying, pivot scans and output tables. The grade lists are stored with their original labels.</p><pre class="source" tabindex="0"><code>def solveCost (ω : ℝ) (n : ℕ) (A : Matrix I J K) (P : Boundary K J L)
+    (chain : A * P.mat = 0) :=
+  let H := (kernel (algorithm K) A P.row).2
+  kernelCost ω n A P.row + product ω n + minCost ω n (homPres A P chain H) +
+    128 * (n : ℝ)^2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/BigradedAlgorithm/Complexity.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4a25afd6d2c32641">
+<h3><a href="#d-4a25afd6d2c32641">TopComb.BigradedAlgorithm.Work.multiplier</a></h3>
+<p>Constant in the bound, independent of the field and of the input.</p><pre class="source" tabindex="0"><code>def multiplier (ω : ℝ) := 14 * constant ω + 40 * 2 ^ ω + 128</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/BigradedAlgorithm/Complexity.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bc1b7ca942172d91">
+<h3><a href="#d-bc1b7ca942172d91">TopComb.BigradedAlgorithm.Work.multiplier_pos</a></h3>
+<pre class="source" tabindex="0"><code>theorem multiplier_pos (h : 2 &lt; ω) : 0 &lt; multiplier ω</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/BigradedAlgorithm/Complexity.lean#L86">Source · L86 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6c73da0065c39ae7">
+<h3><a href="#d-6c73da0065c39ae7">TopComb.BigradedAlgorithm.Work.solve_le</a></h3>
+<p>Theorem 15. The time bound uses only the lower restriction on the exponent.</p><pre class="source" tabindex="0"><code>theorem solve_le (h : 2 &lt; ω) (hn : 0 &lt; n) (A : Matrix I J K)
+    (P : Boundary K J L) (chain : A * P.mat = 0)
+    (hi : Fintype.card I ≤ n) (hj : Fintype.card J ≤ n) (hl : Fintype.card L ≤ n) :
+    solveCost ω n A P chain ≤ multiplier ω * n ^ ω</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/BigradedAlgorithm/Complexity.lean#L92">Source · L92 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/BigradedAlgorithm.lean#L117">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.BigradedAlgorithm.KernelCost/">TopComb.BigradedAlgorithm.KernelCost</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.BigradedAlgorithm.Optimal/">TopComb.BigradedAlgorithm.Optimal</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/cb15590a2c4520059ba906556b71971a0cecf024">cb15590</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

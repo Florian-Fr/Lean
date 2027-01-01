@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.RipsOperations.Sampling · TopComb</title>
+<meta name="description" content="Lean module TopComb.RipsOperations.Sampling of TopComb. Sampling and projection for the round metric models. All comparisons at positive scales use one finite sample in the Rips complex at scale π/20.">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.RipsOperations.Sampling/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.RipsOperations.Sampling">
+<meta property="og:description" content="Lean module TopComb.RipsOperations.Sampling of TopComb. Sampling and projection for the round metric models. All comparisons at positive scales use one finite sample in the Rips complex at scale π/20.">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.RipsOperations.Sampling/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.RipsOperations.Sampling">
+<meta name="twitter:description" content="Lean module TopComb.RipsOperations.Sampling of TopComb. Sampling and projection for the round metric models. All comparisons at positive scales use one finite sample in the Rips complex at scale π/20.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Sampling</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Sampling and projection for the round metric models</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>All comparisons at positive scales use one finite sample in the Rips complex at scale π/20. The projection maps are the canonical barycenter maps on scales below π/2. The metric contraction is used both to kill the sample and to control transitions starting beyond π/2.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.RipsOperations.Sampling</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/RipsOperations/Sampling.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-c279e01e3c8345ed">
+<h3><a href="#d-c279e01e3c8345ed">TopComb.RipsOperations.Sampling</a></h3>
+<p>Geometric comparisons used in the homology interleaving.</p><pre class="source" tabindex="0"><code>structure Sampling (X : Type) [MetricSpace X] where
+   
+  compact : CompactSpace X
+   
+  project : ∀ {s}, s &lt; cutoff → C(VR X s, X)
+   
+  near : ∀ {s} (h : s &lt; cutoff) z, ∀ i ∈ z.val.support, dist i.val (project h z) &lt; s
+   
+  natural : ∀ {s t} (h : s ≤ t) (ht : t &lt; cutoff) z,
+    project ht (inc X h z) = project (h.trans_lt ht) z
+   
+  short : ∀ f : C(X, X), (∀ x, dist x (f x) &lt; cutoff) → (ContinuousMap.id X).Homotopic f
+   
+  cone : ∀ {s t} (_ : 0 &lt; s) (h : s ≤ t), s &lt; 3*t - 2*π →
+    ∃ x : VR X t, (inc X h).Homotopic (ContinuousMap.const _ x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/RipsOperations/Sampling.lean#L27">Source · L27 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3a5a066f4faddb3e">
+<h3><a href="#d-3a5a066f4faddb3e">TopComb.RipsOperations.Round.sampling</a></h3>
+<p>Sampling data for a sphere of positive dimension.</p><pre class="source" tabindex="0"><code>def Round.sampling (S : Round X n) (hn : 1 ≤ n) : Sampling X where
+  compact := S.coord.symm.compactSpace
+  project := S.project
+  near := S.project_close
+  natural := S.natural
+  short := S.homotopic
+  cone := S.cone hn</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/RipsOperations/Sampling.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-73e584704d30473b">
+<h3><a href="#d-73e584704d30473b">TopComb.RipsOperations.cutoff_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem cutoff_le : cutoff ≤ 2 * π / 3</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/RipsOperations/Sampling.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7d0051373e3081fc">
+<h3><a href="#d-7d0051373e3081fc">TopComb.RipsOperations.Projective.sampling</a></h3>
+<p>Sampling data for the real projective metric.</p><pre class="source" tabindex="0"><code>def Projective.sampling (P : Projective X n) (hn : 1 ≤ n) : Sampling X where
+  compact := P.coord.symm.compactSpace
+  project h := (P.coord.symm : C(TauCeti.RealProjectiveSpace n, X)).comp
+    (P.center (h.le.trans cutoff_le))
+  near h := P.near (h.le.trans cutoff_le)
+  natural h ht z := congrArg P.coord.symm (P.natural h (ht.le.trans cutoff_le) z)
+  short := P.homotopic
+  cone := P.cone hn</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/RipsOperations/Sampling.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2bcf48bb96ecf995">
+<h3><a href="#d-2bcf48bb96ecf995">TopComb.RipsOperations.Sampling.exists_sample</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_sample :
+    ∃ f : C(X, VR X fine), ∀ x, ∀ i ∈ (f x).val.support, dist x i.val &lt; fine / 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/RipsOperations/Sampling.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4f12a20f93c9648d">
+<h3><a href="#d-4f12a20f93c9648d">TopComb.RipsOperations.Sampling.points</a></h3>
+<p>A single choice of finite sample for all shifts.</p><pre class="source" tabindex="0"><code>def points := S.exists_sample.choose</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/RipsOperations/Sampling.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8bd6f33abf0d55ee">
+<h3><a href="#d-8bd6f33abf0d55ee">TopComb.RipsOperations.Sampling.points_close</a></h3>
+<pre class="source" tabindex="0"><code>theorem points_close (x) (i) (hi : i ∈ (S.points x).val.support) :
+    dist x i.val &lt; fine / 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/RipsOperations/Sampling.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a397d87eca9e2f55">
+<h3><a href="#d-a397d87eca9e2f55">TopComb.RipsOperations.Sampling.retract</a></h3>
+<pre class="source" tabindex="0"><code>theorem retract (ht : fine ≤ t) (ha : t &lt; cutoff) :
+    (ContinuousMap.id X).Homotopic ((S.project ha).comp ((inc X ht).comp S.points))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/RipsOperations/Sampling.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cda0f06662772358">
+<h3><a href="#d-cda0f06662772358">TopComb.RipsOperations.Sampling.factor</a></h3>
+<pre class="source" tabindex="0"><code>theorem factor (hs : 0 &lt; s) (ha : s &lt; cutoff) :
+    (inc X (forward s)).Homotopic
+      ((inc X (before_twice hs)).comp (S.points.comp (S.project ha)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/RipsOperations/Sampling.lean#L94">Source · L94 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d3fea32c8a2b767e">
+<h3><a href="#d-d3fea32c8a2b767e">TopComb.RipsOperations.Sampling.late</a></h3>
+<pre class="source" tabindex="0"><code>theorem late (hs : cutoff ≤ s) :
+    ∃ x : VR X (s + step + step),
+      (inc X (forward s)).Homotopic (ContinuousMap.const _ x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/RipsOperations/Sampling.lean#L109">Source · L109 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-56aeb309911eb491">
+<h3><a href="#d-56aeb309911eb491">TopComb.RipsOperations.Sampling.dies</a></h3>
+<pre class="source" tabindex="0"><code>theorem dies (h : fine ≤ t) (ht : cutoff + step ≤ t) :
+    ∃ x : VR X t, (inc X h).Homotopic (ContinuousMap.const _ x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/RipsOperations/Sampling.lean#L120">Source · L120 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.RipsOperations.Small/">TopComb.RipsOperations.Small</a><a class="ref" href="../../modules/TopComb.RipsCone.Main/">TopComb.RipsCone.Main</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.RipsOperations.Homology/">TopComb.RipsOperations.Homology</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/cb15590a2c4520059ba906556b71971a0cecf024">cb15590</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

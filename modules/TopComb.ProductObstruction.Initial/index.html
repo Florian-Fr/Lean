@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.ProductObstruction.Initial · TopComb</title>
+<meta name="description" content="Lean module TopComb.ProductObstruction.Initial of TopComb. Cohomology at the initial discrete scale">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.ProductObstruction.Initial/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.ProductObstruction.Initial">
+<meta property="og:description" content="Lean module TopComb.ProductObstruction.Initial of TopComb. Cohomology at the initial discrete scale">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.ProductObstruction.Initial/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.ProductObstruction.Initial">
+<meta name="twitter:description" content="Lean module TopComb.ProductObstruction.Initial of TopComb. Cohomology at the initial discrete scale">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Initial</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Cohomology at the initial discrete scale</h1>
+<div class="chips"><a href="../../topics/simplicial-homotopy/" class="method">Simplicial complexes and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.ProductObstruction.Initial</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ProductObstruction/Initial.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-fca116debda26055">
+<h3><a href="#d-fca116debda26055">TopComb.ProductObstruction.functions</a></h3>
+<p>In a discrete space the total cohomology is naturally the space of all functions, including those with infinite support.</p><pre class="source" tabindex="0"><code>def functions (k : Type) [Field k] (Z : TopCat) [DiscreteTopology Z] :
+    All k Z ≃ₗ[k] (Z → k) := by
+  let c := DirectSum.component k ℕ (fun j =&gt; H k j Z) 0
+  refine (LinearEquiv.ofBijective c ⟨?_, ?_⟩).trans (zeroEquiv k Z)
+  · intro x y he
+    apply DirectSum.ext_component k
+    intro n
+    rcases n with _ | n
+    · exact he
+    · exact (positive k Z (Nat.succ_pos n)).elim _ _
+  · intro z
+    refine ⟨DirectSum.lof k _ _ 0 z, ?_⟩
+    exact DirectSum.of_eq_same (ι := ℕ) (β := fun j =&gt; H k j Z) 0 z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ProductObstruction/Initial.lean#L23">Source · L23 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/ProductObstruction.lean#L51">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-540c1f937aca09f0">
+<h3><a href="#d-540c1f937aca09f0">TopComb.ProductObstruction.Sites</a></h3>
+<p>Labelled metric space with discrete strict Rips complex at radius one.</p><pre class="source" tabindex="0"><code>structure Sites (I X : Type) [MetricSpace X] where
+   
+  label : I ≃ X
+  sep : ∀ x y : X, dist x y &lt; 1 → x = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ProductObstruction/Initial.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1f5537ad61486bc9">
+<h3><a href="#d-1f5537ad61486bc9">TopComb.ProductObstruction.VR</a></h3>
+<p>Realized Rips space at a radius.</p><pre class="source" tabindex="0"><code>abbrev VR (X : Type) [MetricSpace X] (r : ℝ) := (openRips X).obj r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ProductObstruction/Initial.lean#L44">Source · L44 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1b15d17383369de2">
+<h3><a href="#d-1b15d17383369de2">TopComb.ProductObstruction.Img</a></h3>
+<p>Image at the given radius.</p><pre class="source" tabindex="0"><code>abbrev Img (P : TotalOperation k) (X : Type) [MetricSpace X] (r : ℝ) :=
+  LinearMap.range (P.app (VR X r))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ProductObstruction/Initial.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2a77b77f1cc940dc">
+<h3><a href="#d-2a77b77f1cc940dc">TopComb.ProductObstruction.Sites.bottom</a></h3>
+<pre class="source" tabindex="0"><code>theorem bottom : onVertices (strictRips X 1) = ⊥</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ProductObstruction/Initial.lean#L55">Source · L55 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/ProductObstruction.lean#L57">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-aa71bc35b221f93f">
+<h3><a href="#d-aa71bc35b221f93f">TopComb.ProductObstruction.Sites.discrete</a></h3>
+<pre class="source" tabindex="0"><code>theorem discrete : DiscreteTopology (VR X 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ProductObstruction/Initial.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ed71dacf3c1b46e6">
+<h3><a href="#d-ed71dacf3c1b46e6">TopComb.ProductObstruction.Sites.onto</a></h3>
+<pre class="source" tabindex="0"><code>theorem onto : Function.Surjective (vertex (onVertices (strictRips X 1)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ProductObstruction/Initial.lean#L73">Source · L73 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-813c106e98b2353a">
+<h3><a href="#d-813c106e98b2353a">TopComb.ProductObstruction.Sites.vertices</a></h3>
+<p>Vertex labels for the realized Rips complex at radius one.</p><pre class="source" tabindex="0"><code>def vertices : I ≃ VR X 1 :=
+  let h (x : X) : x ∈ vertexSet (strictRips X 1) :=
+    ⟨Finset.singleton_nonempty _, by simp⟩
+  let e : X ≃ vertexSet (strictRips X 1) :=
+    ⟨fun x =&gt; ⟨x, h x⟩, Subtype.val, fun _ =&gt; rfl, fun _ =&gt; rfl⟩
+  (s.label.trans e).trans (Equiv.ofBijective (vertex (onVertices (strictRips X 1)))
+    ⟨vertex_injective _, s.onto⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ProductObstruction/Initial.lean#L78">Source · L78 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e3626faee9897953">
+<h3><a href="#d-e3626faee9897953">TopComb.ProductObstruction.Sites.coordinates</a></h3>
+<p>Natural coordinates on the image in the discrete first level.</p><pre class="source" tabindex="0"><code>def coordinates (P : TotalOperation k) : Img P X 1 ≃ₗ[k] (I → k) := by
+  letI := s.discrete
+  exact ((P.toImage _).symm.trans (functions k _)).trans (LinearEquiv.funCongrLeft k k s.vertices)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ProductObstruction/Initial.lean#L87">Source · L87 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/ProductObstruction.lean#L63">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5cc33be2bfc57ace">
+<h3><a href="#d-5cc33be2bfc57ace">TopComb.ProductObstruction.Sites.coordinate_pull</a></h3>
+<pre class="source" tabindex="0"><code>theorem coordinate_pull (P : TotalOperation k) (g : VR X 1 ⟶ VR X 1) (x : Img P X 1)
+    (i j : I) (h : g (s.vertices i) = s.vertices j) :
+    s.coordinates P (P.imageMap g x) i = s.coordinates P x j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ProductObstruction/Initial.lean#L91">Source · L91 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.DiscreteCohomology.Basic/">TopComb.DiscreteCohomology.Basic</a><a class="ref" href="../../modules/TopComb.RipsOperations.Product/">TopComb.RipsOperations.Product</a><a class="ref" href="../../modules/TopComb.ProductObstruction.Diagonal/">TopComb.ProductObstruction.Diagonal</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.ProductObstruction.Merge/">TopComb.ProductObstruction.Merge</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/cb15590a2c4520059ba906556b71971a0cecf024">cb15590</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.ScaffoldBounds.Planar · TopComb</title>
+<meta name="description" content="Lean module TopComb.ScaffoldBounds.Planar of TopComb. Planar queries for intervals in two and three dimensions. Sweep once for each choice of the dropped coordinate to compute the first levels in raiseAxis.">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.ScaffoldBounds.Planar/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.ScaffoldBounds.Planar">
+<meta property="og:description" content="Lean module TopComb.ScaffoldBounds.Planar of TopComb. Planar queries for intervals in two and three dimensions. Sweep once for each choice of the dropped coordinate to compute the first levels in raiseAxis.">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.ScaffoldBounds.Planar/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.ScaffoldBounds.Planar">
+<meta name="twitter:description" content="Lean module TopComb.ScaffoldBounds.Planar of TopComb. Planar queries for intervals in two and three dimensions. Sweep once for each choice of the dropped coordinate to compute the first levels in raiseAxis.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Planar</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Planar queries for intervals in two and three dimensions</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Sweep once for each choice of the dropped coordinate to compute the first levels in <code>raiseAxis</code>. To test a box, take a minimum in the dropped coordinate and compare it to the remaining threshold. Negating the coordinates implements the dual test.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.ScaffoldBounds.Planar</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Planar.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-4e41750cccd7f6d0">
+<h3><a href="#d-4e41750cccd7f6d0">TopComb.InitialScaffold.Grid.other_axes</a></h3>
+<pre class="source" tabindex="0"><code>theorem other_axes (i : Fin d) : ∃ x y : Fin d, ∀ j, j ≠ i ↔ j = x ∨ j = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Planar.lean#L25">Source · L25 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4b32b2b8ab1d8541">
+<h3><a href="#d-4b32b2b8ab1d8541">TopComb.InitialScaffold.Grid.plane</a></h3>
+<p>A planar lower orthant after coordinate <code>i</code> is dropped.</p><pre class="source" tabindex="0"><code>noncomputable def plane (i : Fin d) (s : Point d → Fin d → ℤ)
+    (b : β → Fin d → ℤ) (o : β → Option (Point d)) : Index (Point d) β :=
+  let x := (other_axes hd i).choose
+  let y := (other_axes hd i).choose_spec.choose
+  ⟨(s · x), (s · y), (s · i), (b · x), (b · y), o⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Planar.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-84659e5de27b368e">
+<h3><a href="#d-84659e5de27b368e">TopComb.InitialScaffold.Grid.plane_answer</a></h3>
+<pre class="source" tabindex="0"><code>theorem plane_answer (i : Fin d) (s : Point d → Fin d → ℤ)
+    (b : β → Fin d → ℤ) (o : β → Option (Point d)) (M : Finset (Point d))
+    (D : Finset β) {z : β} (hz : z ∈ D) :
+    (table (plane hd i s b o) M D).1 z =
+      best (M.filter fun a =&gt; some a ≠ o z ∧ ∀ j, j ≠ i → s a j &lt; b z j) (s · i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Planar.lean#L44">Source · L44 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6091620ac42aedfb">
+<h3><a href="#d-6091620ac42aedfb">TopComb.InitialScaffold.Grid.signed</a></h3>
+<p>Coordinate scores for the ordinary and reversed order.</p><pre class="source" tabindex="0"><code>def signed (rev : Bool) (m : Point d) (i : Fin d) : ℤ :=
+  if rev then -(m i : ℤ) else m i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Planar.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4f90ba92180822d0">
+<h3><a href="#d-4f90ba92180822d0">TopComb.InitialScaffold.Grid.fastCandidates</a></h3>
+<p>Use the witnesses from <code>d</code> sweeps to compute all axial candidates.</p><pre class="source" tabindex="0"><code>noncomputable def fastCandidates (M : Finset (Point d)) : Finset (Point d) × ℕ :=
+  let t := fun i =&gt; table (plane hd i (signed false)
+    (fun m j =&gt; (m j : ℤ) + 1) some) M M
+  let G := M ×ˢ (univ : Finset (Fin d))
+  (M ∪ G.image (fun e =&gt;
+    match (t e.2).1 e.1 with
+    | none =&gt; e.1
+    | some b =&gt; Function.update e.1 e.2 (b e.2)),
+    (∑ i, (t i).2) + (#M + #G) * fee (#M + #G))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Planar.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-72a7ef0159562c4f">
+<h3><a href="#d-72a7ef0159562c4f">TopComb.InitialScaffold.Grid.fastCandidates_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem fastCandidates_eq (M : Finset (Point d)) :
+    (fastCandidates hd M).1 = axial M</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Planar.lean#L81">Source · L81 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c00f60d8f0fe2a1c">
+<h3><a href="#d-c00f60d8f0fe2a1c">TopComb.InitialScaffold.Grid.fastCandidates_cost</a></h3>
+<pre class="source" tabindex="0"><code>theorem fastCandidates_cost (M : Finset (Point d)) :
+    (fastCandidates hd M).2 ≤ d * (2 * (#M + #M) * fee (#M + #M)) +
+      (#M + #M * d) * fee (#M + #M * d)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Planar.lean#L117">Source · L117 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-74fb4c4e90efc84a">
+<h3><a href="#d-74fb4c4e90efc84a">TopComb.InitialScaffold.Grid.boxes</a></h3>
+<p>All box queries have a common orientation. A point <code>a</code> qualifies at <code>z</code> precisely when every signed coordinate is strictly below the corresponding bound.</p><pre class="source" tabindex="0"><code>noncomputable def boxes (M : Finset (Point d)) (D : Finset β) (rev : Bool)
+    (b : β → Fin d → ℤ) : (β → Option (Point d)) × ℕ :=
+  let i : Fin d := ⟨0, by omega⟩
+  let t := table (plane hd i (signed rev) b (fun _ =&gt; none)) M D
+  (fun z =&gt; (t.1 z).filter fun a =&gt; decide (signed rev a i &lt; b z i), t.2 + #D)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Planar.lean#L129">Source · L129 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5863acf34bd41ad0">
+<h3><a href="#d-5863acf34bd41ad0">TopComb.InitialScaffold.Grid.boxes_cost</a></h3>
+<pre class="source" tabindex="0"><code>theorem boxes_cost (M : Finset (Point d)) (D : Finset β) (rev : Bool) (b : β → Fin d → ℤ) :
+    (boxes hd M D rev b).2 ≤ (2 * (#M + #D)) * fee (#M + #D) + #D</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Planar.lean#L135">Source · L135 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c9c6408fcfbbd540">
+<h3><a href="#d-c9c6408fcfbbd540">TopComb.InitialScaffold.Grid.boxes_spec</a></h3>
+<pre class="source" tabindex="0"><code>theorem boxes_spec (M : Finset (Point d)) (D : Finset β) (rev : Bool)
+    (b : β → Fin d → ℤ) {z : β} (hz : z ∈ D) :
+    (∀ a, (boxes hd M D rev b).1 z = some a → a ∈ M ∧ ∀ j, signed rev a j &lt; b z j) ∧
+    (∀ a ∈ M, (∀ j, signed rev a j &lt; b z j) → ((boxes hd M D rev b).1 z).isSome)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/ScaffoldBounds/Planar.lean#L139">Source · L139 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.ScaffoldBounds.Axes/">TopComb.ScaffoldBounds.Axes</a><a class="ref" href="../../modules/TopComb.ScaffoldBounds.Sweep/">TopComb.ScaffoldBounds.Sweep</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.ScaffoldBounds.Algorithms/">TopComb.ScaffoldBounds.Algorithms</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/cb15590a2c4520059ba906556b71971a0cecf024">cb15590</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

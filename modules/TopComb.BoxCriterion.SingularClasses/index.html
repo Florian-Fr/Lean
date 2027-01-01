@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.BoxCriterion.SingularClasses · TopComb</title>
+<meta name="description" content="Lean module TopComb.BoxCriterion.SingularClasses of TopComb. Kernels in Čech and in singular cohomology. For Euclidean neighbourhood retracts the Čech cohomology with coefficients in a field is, naturally, the dual of the singular homology, and so …">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.BoxCriterion.SingularClasses/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.BoxCriterion.SingularClasses">
+<meta property="og:description" content="Lean module TopComb.BoxCriterion.SingularClasses of TopComb. Kernels in Čech and in singular cohomology. For Euclidean neighbourhood retracts the Čech cohomology with coefficients in a field is, naturally, the dual of the singular homology, and so …">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.BoxCriterion.SingularClasses/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.BoxCriterion.SingularClasses">
+<meta name="twitter:description" content="Lean module TopComb.BoxCriterion.SingularClasses of TopComb. Kernels in Čech and in singular cohomology. For Euclidean neighbourhood retracts the Čech cohomology with coefficients in a field is, naturally, the dual of the singular homology, and so …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">SingularClasses</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Kernels in Čech and in singular cohomology</h1>
+<div class="chips"><a href="../../topics/discrete-geometry/" class="method">Discrete and computational geometry</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>For Euclidean neighbourhood retracts the Čech cohomology with coefficients in a field is, naturally, the dual of the singular homology, and so is the singular cohomology. A map <code>f : X → Y</code> of such spaces is therefore not injective in Čech cohomology in some degree if it is not injective in singular cohomology in this degree.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.BoxCriterion.SingularClasses</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/BoxCriterion/SingularClasses.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-37f03be08305ed1b">
+<h3><a href="#d-37f03be08305ed1b">TopComb.BoxCriterion.singularComplex</a></h3>
+<p>The singular chain complex with coefficients in <code>k</code>.</p><pre class="source" tabindex="0"><code>abbrev singularComplex (X : Type) [TopologicalSpace X] : ChainComplex (ModuleCat.{0} k) ℕ :=
+  ((AlgebraicTopology.singularChainComplexFunctor (ModuleCat.{0} k)).obj
+    (ModuleCat.of k k)).obj (TopCat.of X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/BoxCriterion/SingularClasses.lean#L32">Source · L32 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-18fd7c3cef3c0dd8">
+<h3><a href="#d-18fd7c3cef3c0dd8">TopComb.BoxCriterion.cechDualEquiv</a></h3>
+<p>For a Euclidean neighbourhood retract, Čech cohomology with coefficients in a field is the dual of singular homology.</p><pre class="source" tabindex="0"><code>def cechDualEquiv (hX : IsENR X) (n : ℕ) :
+    cohomology PUnit.{1} X ∅ (Smith.fieldCoeff.{0, 0} k) n ≃ₗ[k]
+      Dual k ((singularComplex k X).homology n) :=
+  have := hX.isIso_cechToSingular k (Smith.fieldCoeff.{0, 0} k) n
+  (asIso (cechToSingular (TopCat.of X) k (Smith.fieldCoeff.{0, 0} k) n)).toLinearEquiv.trans
+    ((LinearEquiv.ofBijective _ (bijective_evalHomology (singularComplex k X)
+      (Smith.fieldCoeff.{0, 0} k) n)).trans
+      (ModuleCat.homLinearEquiv.trans (LinearEquiv.congrRight ULift.moduleEquiv)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/BoxCriterion/SingularClasses.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d1b8583e810a0a32">
+<h3><a href="#d-d1b8583e810a0a32">TopComb.BoxCriterion.cechDualEquiv_cohomologyMap</a></h3>
+<p>The isomorphism <code>TopComb.BoxCriterion.cechDualEquiv</code> is natural.</p><pre class="source" tabindex="0"><code>theorem cechDualEquiv_cohomologyMap (hX : IsENR X) (hY : IsENR Y) (f : C(X, Y)) (n : ℕ)
+    (x : cohomology PUnit.{1} Y ∅ (Smith.fieldCoeff.{0, 0} k) n) :
+    cechDualEquiv k hX n ((cohomologyMap .rel (Smith.fieldCoeff.{0, 0} k) n f.continuous
+        (punit_equivariant _) (empty_subset _)).hom x) =
+      (cechDualEquiv k hY n x).comp (HomologicalComplex.homologyMap
+        (((AlgebraicTopology.singularChainComplexFunctor (ModuleCat.{0} k)).obj
+          (ModuleCat.of k k)).map (TopCat.ofHom f)) n).hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/BoxCriterion/SingularClasses.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0e4eaee2315f76b3">
+<h3><a href="#d-0e4eaee2315f76b3">TopComb.BoxCriterion.exists_cech_class_of_singular_class</a></h3>
+<p>If a singular class of <code>Y</code> that is not zero has the inverse image zero under <code>f : X → Y</code>, there is a Čech class of <code>Y</code> with these properties.</p><pre class="source" tabindex="0"><code>theorem exists_cech_class_of_singular_class (hX : IsENR X) (hY : IsENR Y) (f : C(X, Y)) {n : ℕ}
+    {y : (TopCat.of Y).singularCohomology (ModuleCat.of k k) k (ModuleCat.of k k) n} (hy : y ≠ 0)
+    (h : TopCat.singularCohomologyMap (R := ModuleCat.of k k) (k := k) (M := ModuleCat.of k k)
+      (TopCat.ofHom f) n y = 0) :
+    ∃ c : cohomology PUnit.{1} Y ∅ (Smith.fieldCoeff.{0, 0} k) n, c ≠ 0 ∧
+      (cohomologyMap .rel (Smith.fieldCoeff.{0, 0} k) n f.continuous
+        (punit_equivariant _) (empty_subset _)).hom c = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/BoxCriterion/SingularClasses.lean#L67">Source · L67 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/BoxCriterion.lean#L68">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Cech.SingularComparisonNaturality/">TopComb.Cech.SingularComparisonNaturality</a><a class="ref" href="../../modules/TopComb.EulerCharacteristic.SingularComparison/">TopComb.EulerCharacteristic.SingularComparison</a><a class="ref" href="../../modules/TopComb.GCW.LefschetzCompact.DualTrace/">TopComb.GCW.LefschetzCompact.DualTrace</a><a class="ref" href="../../modules/TopComb.Volovikov.Borel/">TopComb.Volovikov.Borel</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.BoxCriterion.EulerClasses/">TopComb.BoxCriterion.EulerClasses</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/cb15590a2c4520059ba906556b71971a0cecf024">cb15590</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

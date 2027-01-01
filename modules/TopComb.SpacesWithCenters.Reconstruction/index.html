@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.SpacesWithCenters.Reconstruction · TopComb</title>
+<meta name="description" content="Lean module TopComb.SpacesWithCenters.Reconstruction of TopComb. Vietoris–Rips reconstruction from a correspondence. Let X be a metric space with λ-centers below D₀ such that ℛ_{t₀}(X) ≃ X for some 0 &lt; t₀ &lt; D₀.">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.SpacesWithCenters.Reconstruction/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.SpacesWithCenters.Reconstruction">
+<meta property="og:description" content="Lean module TopComb.SpacesWithCenters.Reconstruction of TopComb. Vietoris–Rips reconstruction from a correspondence. Let X be a metric space with λ-centers below D₀ such that ℛ_{t₀}(X) ≃ X for some 0 &lt; t₀ &lt; D₀.">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.SpacesWithCenters.Reconstruction/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.SpacesWithCenters.Reconstruction">
+<meta name="twitter:description" content="Lean module TopComb.SpacesWithCenters.Reconstruction of TopComb. Vietoris–Rips reconstruction from a correspondence. Let X be a metric space with λ-centers below D₀ such that ℛ_{t₀}(X) ≃ X for some 0 &lt; t₀ &lt; D₀.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Reconstruction</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Vietoris–Rips reconstruction from a correspondence</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>X</code> be a metric space with <code>λ</code>-centers below <code>D₀</code> such that <code>ℛ_{t₀}(X) ≃ X</code> for some <code>0 &lt; t₀ &lt; D₀</code>. Statement numbers refer to R. Komendarczyk, *Homotopy stability and Vietoris–Rips reconstruction for spaces with centers*, arXiv:2612.46767.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.SpacesWithCenters.Reconstruction</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SpacesWithCenters/Reconstruction.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-fbf355067724a913">
+<h3><a href="#d-fbf355067724a913">TopComb.SpacesWithCenters.ripsMap</a></h3>
+<p>A map that turns distances <code>≤ a</code> into distances <code>≤ β</code>, as a simplicial map <code>ℛ_a(X) → ℛ_β(S)</code>.</p><pre class="source" tabindex="0"><code>def ripsMap (φ : X → S) {a β : ℝ} (ha : 0 &lt; a) (hβ : 0 &lt; β)
+    (h : ∀ x x&#39;, dist x x&#39; ≤ a → dist (φ x) (φ x&#39;) ≤ β) :
+    SimplicialMap (ripsComplex X ha).toPreAbstractSimplicialComplex
+      (ripsComplex S hβ).toPreAbstractSimplicialComplex where
+  toFun := φ
+  map_face&#39; σ hσ := by
+    refine ⟨hσ.1.image _, ?_⟩
+    simp only [Finset.forall_mem_image]
+    exact fun x hx y hy =&gt; h x y (hσ.2 x hx y hy)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SpacesWithCenters/Reconstruction.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-191dc3ea181bea32">
+<h3><a href="#d-191dc3ea181bea32">TopComb.SpacesWithCenters.coe_ripsMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem coe_ripsMap (φ : X → S) {a β : ℝ} (ha : 0 &lt; a) (hβ : 0 &lt; β)
+    (h : ∀ x x&#39;, dist x x&#39; ≤ a → dist (φ x) (φ x&#39;) ≤ β) : ⇑(ripsMap φ ha hβ h) = φ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SpacesWithCenters/Reconstruction.lean#L60">Source · L60 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-54618f1869b43993">
+<h3><a href="#d-54618f1869b43993">TopComb.SpacesWithCenters.CenterMap.isHomotopyEquiv_of_maps</a></h3>
+<p>The common form of Theorems 6.1 and 9.1 of arXiv:2612.46767. Let <code>Φ : X → S</code> and <code>Ψ : S → X</code> be maps such that <code>Φ</code> turns distances <code>≤ a</code> into distances <code>≤ β</code>, <code>Ψ</code> turns distances <code>≤ β</code> into distances <code>≤ b'</code>, where <code>λ b' ≤ a ≤ b</code> and <code>b' ≤ b &lt; D₀</code>, <code>d(x, ΨΦ(x')) ≤ b</code> if <code>d(x, x') ≤ a</code>, and <code>d(Φ(p), s) ≤ β</code> if <code>d(p, Ψ(s)) ≤ λ b'</code>. Then <code>|Φ| : |ℛ_a(X)| → |ℛ_β(S)|</code> is a homotopy equivalence.</p><pre class="source" tabindex="0"><code>theorem CenterMap.isHomotopyEquiv_of_maps (c : CenterMap X lam D₀) {Φ : X → S} {Ψ : S → X}
+    {a b b&#39; β : ℝ} (ha : 0 &lt; a) (hβ : 0 &lt; β) (hab : a ≤ b) (hbD : b &lt; D₀) (hb&#39; : b&#39; ≤ b)
+    (hl : lam * b&#39; ≤ a) (h1 : ∀ x x&#39;, dist x x&#39; ≤ a → dist (Φ x) (Φ x&#39;) ≤ β)
+    (h2 : ∀ s s&#39;, dist s s&#39; ≤ β → dist (Ψ s) (Ψ s&#39;) ≤ b&#39;)
+    (h3 : ∀ x x&#39;, dist x x&#39; ≤ a → dist x (Ψ (Φ x&#39;)) ≤ b)
+    (h4 : ∀ p s, dist p (Ψ s) ≤ lam * b&#39; → dist (Φ p) s ≤ β) :
+    IsHomotopyEquiv (ripsMap Φ ha hβ h1).realizationMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SpacesWithCenters/Reconstruction.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5af96cd0975879b6">
+<h3><a href="#d-5af96cd0975879b6">TopComb.SpacesWithCenters.HasCenters.nonempty_homotopyEquiv_self</a></h3>
+<p>If <code>ℛ_{t₀}(X) ≃ X</code> for some <code>0 &lt; t₀ &lt; D₀</code>, then <code>ℛ_a(X) ≃ X</code> for every <code>0 &lt; a &lt; D₀</code>.</p><pre class="source" tabindex="0"><code>theorem nonempty_homotopyEquiv_self (h : HasCenters X lam D₀) (hX : HasRipsModelBelow X D₀)
+    {a : ℝ} (ha : 0 &lt; a) (haD : a &lt; D₀) :
+    Nonempty (ContinuousMap.HomotopyEquiv (Realization (ripsComplex X ha)) X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SpacesWithCenters/Reconstruction.lean#L121">Source · L121 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-97c920fd540734bb">
+<h3><a href="#d-97c920fd540734bb">TopComb.SpacesWithCenters.HasCenters.nonempty_homotopyEquiv_of_correspondence</a></h3>
+<p>Theorem 6.1 of arXiv:2612.46767. Let <code>X</code> be a metric space with <code>λ</code>-centers below <code>D₀</code> such that <code>ℛ_{t₀}(X) ≃ X</code> for some <code>0 &lt; t₀ &lt; D₀</code>. Let <code>S</code> be a metric space, <code>C ⊆ X × S</code> a correspondence, and <code>a, b, β &gt; 0</code> with <code>λ b ≤ a</code> and <code>b &lt; D₀</code>. Suppose that for all <code>(x, s), (x', s') ∈ C</code>, <code>d_X(x, x') ≤ a</code> implies <code>d_S(s, s') ≤ β</code>, and <code>d_S(s, s') ≤ β</code> implies <code>d_X(x, x') ≤ b</code>. Then <code>ℛ_β(S) ≃ X</code>.</p><pre class="source" tabindex="0"><code>theorem nonempty_homotopyEquiv_of_correspondence (h : HasCenters X lam D₀)
+    (hX : HasRipsModelBelow X D₀) {C : Set (X × S)} (hC : IsCorrespondence C) {a b β : ℝ}
+    (ha : 0 &lt; a) (hb : 0 &lt; b) (hβ : 0 &lt; β) (hab : lam * b ≤ a) (hbD : b &lt; D₀)
+    (h1 : ∀ p ∈ C, ∀ q ∈ C, dist p.1 q.1 ≤ a → dist p.2 q.2 ≤ β)
+    (h2 : ∀ p ∈ C, ∀ q ∈ C, dist p.2 q.2 ≤ β → dist p.1 q.1 ≤ b) :
+    Nonempty (ContinuousMap.HomotopyEquiv (Realization (ripsComplex S hβ)) X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SpacesWithCenters/Reconstruction.lean#L133">Source · L133 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/SpacesWithCenters.lean#L125">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-dded107b7414a5fe">
+<h3><a href="#d-dded107b7414a5fe">TopComb.SpacesWithCenters.HasCenters.nonempty_homotopyEquiv_of_subset</a></h3>
+<p>Theorem 9.1 of arXiv:2612.46767 (samples inside the space). Let <code>X</code> be as in Theorem 6.1 and let <code>A ⊆ X</code> carry the restricted metric. Suppose that every point of <code>X</code> is within <code>η</code> of a point of <code>A</code>, where <code>η &gt; 0</code>, <code>2η ≤ (1 - λ) β</code> and <code>β + 2η &lt; D₀</code>. Then <code>ℛ_β(A) ≃ X</code>.</p><pre class="source" tabindex="0"><code>theorem nonempty_homotopyEquiv_of_subset (h : HasCenters X lam D₀) (hX : HasRipsModelBelow X D₀)
+    {A : Set X} {η β : ℝ} (hη : 0 &lt; η) (hA : ∀ x, ∃ a ∈ A, dist x a ≤ η) (hβ : 0 &lt; β)
+    (hηβ : 2 * η ≤ (1 - lam) * β) (hD : β + 2 * η &lt; D₀) :
+    Nonempty (ContinuousMap.HomotopyEquiv (Realization (ripsComplex A hβ)) X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SpacesWithCenters/Reconstruction.lean#L159">Source · L159 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/SpacesWithCenters.lean#L199">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-38f482a9e5d6f70d">
+<h3><a href="#d-38f482a9e5d6f70d">TopComb.SpacesWithCenters.AreClose</a></h3>
+<p>Metric spaces <code>X</code> and <code>S</code> are <code>(η, R)</code>-close if there is a correspondence <code>C ⊆ X × S</code> such that <code>|d_X(x, x') - d_S(s, s')| ≤ 2η</code> for all <code>(x, s), (x', s') ∈ C</code> with <code>min (d_X(x, x')) (d_S(s, s')) ≤ R</code> (Definition 6.3 of arXiv:2612.46767; there <code>η ≥ 0</code> and <code>R &gt; 0</code>).</p><pre class="source" tabindex="0"><code>def AreClose (η R : ℝ) (X : Type u) [MetricSpace X] (S : Type v) [MetricSpace S] : Prop :=
+  ∃ C : Set (X × S), IsCorrespondence C ∧ ∀ p ∈ C, ∀ q ∈ C,
+    min (dist p.1 q.1) (dist p.2 q.2) ≤ R → |dist p.1 q.1 - dist p.2 q.2| ≤ 2 * η</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SpacesWithCenters/Reconstruction.lean#L200">Source · L200 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ddd826727134b498">
+<h3><a href="#d-ddd826727134b498">TopComb.SpacesWithCenters.AreClose.symm</a></h3>
+<p>Closeness is symmetric.</p><pre class="source" tabindex="0"><code>theorem AreClose.symm {η R : ℝ} (h : AreClose η R X S) : AreClose η R S X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SpacesWithCenters/Reconstruction.lean#L205">Source · L205 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8678686768708b3b">
+<h3><a href="#d-8678686768708b3b">TopComb.SpacesWithCenters.areClose_of_ghDist_lt</a></h3>
+<p>Compact spaces with <code>d_GH(X, S) &lt; η</code> are <code>(η, R)</code>-close for every <code>R</code> (Definition 6.3 of arXiv:2612.46767).</p><pre class="source" tabindex="0"><code>theorem areClose_of_ghDist_lt [CompactSpace X] [Nonempty X] [CompactSpace S] [Nonempty S] {η : ℝ}
+    (h : GromovHausdorff.ghDist X S &lt; η) (R : ℝ) : AreClose η R X S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SpacesWithCenters/Reconstruction.lean#L213">Source · L213 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/SpacesWithCenters.lean#L133">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b46a3a2a798e44ca">
+<h3><a href="#d-b46a3a2a798e44ca">TopComb.SpacesWithCenters.HasCenters.nonempty_homotopyEquiv_of_areClose</a></h3>
+<p>Corollary 6.4 of arXiv:2612.46767. Let <code>X</code> be as in Theorem 6.1, and let <code>S</code> be <code>(η, R)</code>-close to <code>X</code>. If <code>β ≤ R</code>, <code>β + 2η &lt; D₀</code> and <code>2 (1 + λ) η ≤ (1 - λ) β</code>, then <code>ℛ_β(S) ≃ X</code>.</p><pre class="source" tabindex="0"><code>theorem nonempty_homotopyEquiv_of_areClose (h : HasCenters X lam D₀) (hX : HasRipsModelBelow X D₀)
+    {η R β : ℝ} (hη : 0 ≤ η) (hS : AreClose η R X S) (hβ : 0 &lt; β) (hβR : β ≤ R)
+    (hD : β + 2 * η &lt; D₀) (hηβ : 2 * (1 + lam) * η ≤ (1 - lam) * β) :
+    Nonempty (ContinuousMap.HomotopyEquiv (Realization (ripsComplex S hβ)) X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SpacesWithCenters/Reconstruction.lean#L226">Source · L226 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/SpacesWithCenters.lean#L141">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9910fd45ac669bf4">
+<h3><a href="#d-9910fd45ac669bf4">TopComb.SpacesWithCenters.HasCenters.nonempty_homotopyEquiv_of_areClose_of_lt</a></h3>
+<p>Corollary 6.5 of arXiv:2612.46767 (stability). Let <code>X</code> and <code>X'</code> both satisfy the hypotheses of Theorem 6.1, with the same <code>λ</code> and <code>D₀</code>. If <code>X</code> and <code>X'</code> are <code>(η, R)</code>-close with <code>0 &lt; η &lt; (1 - λ) D₀ / 4</code> and <code>R ≥ 2 (1 + λ) η / (1 - λ)</code>, then <code>X ≃ X'</code>.</p><pre class="source" tabindex="0"><code>theorem nonempty_homotopyEquiv_of_areClose_of_lt {X&#39; : Type v} [MetricSpace X&#39;]
+    (h : HasCenters X lam D₀) (hX : HasRipsModelBelow X D₀) (h&#39; : HasCenters X&#39; lam D₀)
+    (hX&#39; : HasRipsModelBelow X&#39; D₀) {η R : ℝ} (hclose : AreClose η R X X&#39;) (hη : 0 &lt; η)
+    (hηD : η &lt; (1 - lam) / 4 * D₀) (hR : 2 * (1 + lam) / (1 - lam) * η ≤ R) :
+    Nonempty (ContinuousMap.HomotopyEquiv X X&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/SpacesWithCenters/Reconstruction.lean#L245">Source · L245 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/SpacesWithCenters.lean#L150">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.SpacesWithCenters.RipsInclusion/">TopComb.SpacesWithCenters.RipsInclusion</a><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.ContiguityRealization/">PaperLib.AlgebraicTopology.SimplicialComplex.ContiguityRealization</a><a class="ref" href="../../modules/PaperLib.Topology.MetricSpace.Correspondence/">PaperLib.Topology.MetricSpace.Correspondence</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.SpacesWithCenters.Hausmann/">TopComb.SpacesWithCenters.Hausmann</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/cb15590a2c4520059ba906556b71971a0cecf024">cb15590</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

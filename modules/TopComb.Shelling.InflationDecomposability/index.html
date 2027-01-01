@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Shelling.InflationDecomposability · TopComb</title>
+<meta name="description" content="Lean module TopComb.Shelling.InflationDecomposability of TopComb. Decomposable inflations. * TopComb.IsSimplyDecomposable: simply 1-decomposable complexes of dimension two (Definition 4.5 of arXiv:2609.32721). * TopComb.withoutPairs K P: the faces of K …">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.Shelling.InflationDecomposability/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Shelling.InflationDecomposability">
+<meta property="og:description" content="Lean module TopComb.Shelling.InflationDecomposability of TopComb. Decomposable inflations. * TopComb.IsSimplyDecomposable: simply 1-decomposable complexes of dimension two (Definition 4.5 of arXiv:2609.32721). * TopComb.withoutPairs K P: the faces of K …">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.Shelling.InflationDecomposability/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Shelling.InflationDecomposability">
+<meta name="twitter:description" content="Lean module TopComb.Shelling.InflationDecomposability of TopComb. Decomposable inflations. * TopComb.IsSimplyDecomposable: simply 1-decomposable complexes of dimension two (Definition 4.5 of arXiv:2609.32721). * TopComb.withoutPairs K P: the faces of K …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">InflationDecomposability</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Decomposable inflations</h1>
+<div class="chips"><a href="../../topics/simplicial-homotopy/" class="method">Simplicial complexes and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>* <code>TopComb.IsSimplyDecomposable</code>: simply 1-decomposable complexes of dimension two (Definition 4.5 of arXiv:2609.32721). * <code>TopComb.withoutPairs K P</code>: the faces of <code>K</code> that contain no edge of the family <code>P</code>. * <code>TopComb.isGluableFace_edgeBundle</code>, <code>TopComb.shedsTo_edgeBundle</code>: the edge bundle (Lemma 4.10 of arXiv:2609.32721). * <code>TopComb.IsSimplyDecomposable.isDecomposable_inflationSkeleton</code>: if <code>Γ</code> is simply 1-decomposable, then its <code>d</code>-dimensional inflation with classes of <code>d - 1</code> elements is…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Shelling.InflationDecomposability</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/Shelling/InflationDecomposability.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-a4d425e16921a90a">
+<h3><a href="#d-a4d425e16921a90a">TopComb.IsSimplyDecomposable</a></h3>
+<p>Simply 1-decomposable complexes (Definition 4.5 of arXiv:2609.32721). A pure two-dimensional complex <code>Γ</code> is simply 1-decomposable if it is a simplex, or if it has a shedding face <code>F</code> such that the deletion of <code>F</code> is simply 1-decomposable and <code>F</code> is an edge that is contained in exactly one facet or a vertex whose link is a tree.</p><pre class="source" tabindex="0"><code>inductive IsSimplyDecomposable {M : Type*} [DecidableEq M] : PreAbstractSimplicialComplex M → Prop
+   
+  | simplex {s : Finset M} (hs : #s = 3) : IsSimplyDecomposable (simplex s)
+   
+  | edge {Γ : PreAbstractSimplicialComplex M} (hΓ : Γ.IsPure 2) {a b : M} (hab : a ≠ b)
+      (hF : IsSheddingFace 1 2 Γ {a, b}) (hu : ∃! H, H ∈ Γ ∧ #H = 3 ∧ {a, b} ⊆ H)
+      (h : IsSimplyDecomposable (deletion Γ {a, b})) : IsSimplyDecomposable Γ
+   
+  | vertex {Γ : PreAbstractSimplicialComplex M} (hΓ : Γ.IsPure 2) {a : M}
+      (hF : IsSheddingFace 1 2 Γ {a}) (htree : IsTreeComplex (link Γ {a}))
+      (h : IsSimplyDecomposable (deletion Γ {a})) : IsSimplyDecomposable Γ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/Shelling/InflationDecomposability.lean#L32">Source · L32 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-95604c7da62b0f82">
+<h3><a href="#d-95604c7da62b0f82">TopComb.IsSimplyDecomposable.isDecomposable</a></h3>
+<p>Simply 1-decomposable complexes are 1-decomposable.</p><pre class="source" tabindex="0"><code>theorem IsSimplyDecomposable.isDecomposable {M : Type*} [DecidableEq M]
+    {Γ : PreAbstractSimplicialComplex M} (h : IsSimplyDecomposable Γ) : IsDecomposable 1 Γ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/Shelling/InflationDecomposability.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5b885b4a0c6f5bea">
+<h3><a href="#d-5b885b4a0c6f5bea">TopComb.withoutPairs</a></h3>
+<p>The faces of <code>K</code> that do not contain both members of a pair in <code>P</code>.</p><pre class="source" tabindex="0"><code>def withoutPairs {V : Type*} (K : PreAbstractSimplicialComplex V) (P : Finset (V × V)) :
+    PreAbstractSimplicialComplex V where
+  faces := {T | T ∈ K ∧ ∀ e ∈ P, e.1 ∈ T → e.2 ∉ T}
+  isRelLowerSet_faces := fun _ hT =&gt; ⟨(K.isRelLowerSet_faces hT.1).1, fun _ hS hne =&gt;
+    ⟨(K.isRelLowerSet_faces hT.1).2 hS hne, fun e he h1 h2 =&gt; hT.2 e he (hS h1) (hS h2)⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/Shelling/InflationDecomposability.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dfd4c65d7690a202">
+<h3><a href="#d-dfd4c65d7690a202">TopComb.mem_withoutPairs</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_withoutPairs {V : Type*} {K : PreAbstractSimplicialComplex V} {P : Finset (V × V)}
+    {T : Finset V} : T ∈ withoutPairs K P ↔ T ∈ K ∧ ∀ e ∈ P, e.1 ∈ T → e.2 ∉ T</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/Shelling/InflationDecomposability.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cd54172f5601b724">
+<h3><a href="#d-cd54172f5601b724">TopComb.deletion_withoutPairs</a></h3>
+<pre class="source" tabindex="0"><code>theorem deletion_withoutPairs {K : PreAbstractSimplicialComplex V} :
+    deletion (withoutPairs K P) {p, q} = withoutPairs K (insert (p, q) P)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/Shelling/InflationDecomposability.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4ec0ec33e794dbbf">
+<h3><a href="#d-4ec0ec33e794dbbf">TopComb.exists_exchange_edgeBundle</a></h3>
+<p>One of the two elements of an edge of the bundle can be exchanged.</p><pre class="source" tabindex="0"><code>theorem exists_exchange_edgeBundle (hC : Pairwise fun i j =&gt; Disjoint (C i) (C j)) (hd : 3 ≤ d)
+    (hcΓ : {i, j, c} ∈ Γ) (hij : i ≠ j) (hic : i ≠ c) (hjc : j ≠ c)
+    (hu : ∀ T ∈ Γ, i ∈ T → j ∈ T → T ⊆ {i, j, c}) (hCj : #(C j) = d - 1) (hCc : #(C c) = d - 1)
+    (hP : ∀ e ∈ P, e.1 ∈ C i ∧ e.2 ∈ C j ∨ e.1 ∈ C j ∧ e.2 ∈ C i) (hf : f ∈ C i) (hg : g ∈ C j)
+    (hH : H ∈ withoutPairs (inflationSkeleton d C Γ) P) (hHd : #H = d + 1) (hfH : f ∈ H)
+    (hgH : g ∈ H) : ∃ y ∉ H, insert y (H.erase f) ∈ withoutPairs (inflationSkeleton d C Γ) P</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/Shelling/InflationDecomposability.lean#L75">Source · L75 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-16c5c7f0db316cdb">
+<h3><a href="#d-16c5c7f0db316cdb">TopComb.isConed_link_edgeBundle</a></h3>
+<p>The link of an edge of the bundle is a coned complex.</p><pre class="source" tabindex="0"><code>theorem isConed_link_edgeBundle (hC : Pairwise fun i j =&gt; Disjoint (C i) (C j)) (hd : 3 ≤ d)
+    (hcΓ : {a, b, c} ∈ Γ) (hac : a ≠ c) (hbc : b ≠ c)
+    (hu : ∀ T ∈ Γ, a ∈ T → b ∈ T → T ⊆ {a, b, c}) (hP : P ⊆ C a ×ˢ C b) (hp : p ∈ C a)
+    (hq : q ∈ C b) (hpq : p ≠ q) (hmem : {p, q} ∈ withoutPairs (inflationSkeleton d C Γ) P) :
+    IsConed (d - 2) (link (withoutPairs (inflationSkeleton d C Γ) P) {p, q}) (C c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/Shelling/InflationDecomposability.lean#L138">Source · L138 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4291b8c47f9c36c6">
+<h3><a href="#d-4291b8c47f9c36c6">TopComb.isGluableFace_edgeBundle</a></h3>
+<p>The edge bundle (Lemma 4.10 of arXiv:2609.32721). Let <code>Γ</code> be a pure two-dimensional complex and <code>{a, b}</code> an edge that is contained in exactly one facet. Let <code>C</code> be a family of classes such that the class of every vertex has <code>d - 1</code> elements, <code>d ≥ 3</code>, and let <code>P</code> be a set of pairs <code>(p, q)</code> with <code>p</code> in the class of <code>a</code> and <code>q</code> in the class of <code>b</code>. Let <code>Δ_P</code> be the complex of the faces of the <code>d</code>-dimensional inflation of <code>Γ</code> that contain no edge of <code>P</code>. Then <code>Δ_P</code> is pure, every other edge <code>{p, q}</code> of this kind is a gluable face of <code>Δ_P</code> with vertex decomposable link, and its deletion is <code>Δ_{P ∪ {(p, q)}}</code>.</p><pre class="source" tabindex="0"><code>theorem isGluableFace_edgeBundle (hC : Pairwise fun i j =&gt; Disjoint (C i) (C j)) (hd : 3 ≤ d)
+    (hΓ : Γ.IsPure 2) (hab : a ≠ b) (hu : ∃! H, H ∈ Γ ∧ #H = 3 ∧ {a, b} ⊆ H)
+    (hCd : ∀ i, {i} ∈ Γ → #(C i) = d - 1) (hP : P ⊆ C a ×ˢ C b) :
+    (withoutPairs (inflationSkeleton d C Γ) P).IsPure d ∧
+      ∀ p ∈ C a, ∀ q ∈ C b, (p, q) ∉ P →
+        IsGluableFace 1 d (withoutPairs (inflationSkeleton d C Γ) P) {p, q} ∧
+        IsDecomposable 0 (link (withoutPairs (inflationSkeleton d C Γ) P) {p, q}) ∧
+        deletion (withoutPairs (inflationSkeleton d C Γ) P) {p, q} =
+          withoutPairs (inflationSkeleton d C Γ) (insert (p, q) P)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/Shelling/InflationDecomposability.lean#L198">Source · L198 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/CompletingShellings.lean#L294">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1649af5e87836e7d">
+<h3><a href="#d-1649af5e87836e7d">TopComb.shedsTo_edgeBundle</a></h3>
+<p>The edge bundle (Lemma 4.10 of arXiv:2609.32721). Under the hypotheses of <code>TopComb.isGluableFace_edgeBundle</code> the removal of all edges between the classes of <code>a</code> and <code>b</code>, one at a time and in any order, leads from the inflation of <code>Γ</code> to the inflation of the deletion of <code>{a, b}</code> through gluable edges with vertex decomposable links.</p><pre class="source" tabindex="0"><code>theorem shedsTo_edgeBundle (hC : Pairwise fun i j =&gt; Disjoint (C i) (C j)) (hd : 3 ≤ d)
+    (hΓ : Γ.IsPure 2) (hab : a ≠ b) (hu : ∃! H, H ∈ Γ ∧ #H = 3 ∧ {a, b} ⊆ H)
+    (hCd : ∀ i, {i} ∈ Γ → #(C i) = d - 1) :
+    ShedsTo 1 d (inflationSkeleton d C Γ) (inflationSkeleton d C (deletion Γ {a, b}))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/Shelling/InflationDecomposability.lean#L303">Source · L303 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/CompletingShellings.lean#L302">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a6f7d801d5236487">
+<h3><a href="#d-a6f7d801d5236487">TopComb.IsSimplyDecomposable.isDecomposable_inflationSkeleton</a></h3>
+<p>Inflations of simply 1-decomposable complexes (Proposition 4.11 of arXiv:2609.32721). If the two-dimensional complex <code>Γ</code> is simply 1-decomposable, then its <code>d</code>-dimensional inflation, where every class has <code>d - 1</code> elements, is 1-decomposable for every <code>d ≥ 3</code>.</p><pre class="source" tabindex="0"><code>theorem IsSimplyDecomposable.isDecomposable_inflationSkeleton (h : IsSimplyDecomposable Γ)
+    (hC : Pairwise fun i j =&gt; Disjoint (C i) (C j)) (hd : 3 ≤ d)
+    (hCd : ∀ i, {i} ∈ Γ → #(C i) = d - 1) : IsDecomposable 1 (inflationSkeleton d C Γ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/TopComb/Shelling/InflationDecomposability.lean#L341">Source · L341 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/lib/Audit/CompletingShellings.lean#L310">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Shelling.InflationBundles/">TopComb.Shelling.InflationBundles</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Shelling.QuietComplexDecomposition/">TopComb.Shelling.QuietComplexDecomposition</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/cb15590a2c4520059ba906556b71971a0cecf024">cb15590</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/cb15590a2c4520059ba906556b71971a0cecf024/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>
