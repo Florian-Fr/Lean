@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SteinEquidissection.Flows · TopComb</title>
+<meta name="description" content="Lean module SteinEquidissection.Flows of the formalization of Stein&#39;s equidissection conjecture (arXiv:2611.20240). Flows on trivalent graphs. This file contains Theorem 3 of arXiv:2611.20240.">
+<link rel="canonical" href="https://topcomb.org/modules/SteinEquidissection.Flows/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SteinEquidissection.Flows">
+<meta property="og:description" content="Lean module SteinEquidissection.Flows of the formalization of Stein&#39;s equidissection conjecture (arXiv:2611.20240). Flows on trivalent graphs. This file contains Theorem 3 of arXiv:2611.20240.">
+<meta property="og:url" content="https://topcomb.org/modules/SteinEquidissection.Flows/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SteinEquidissection.Flows">
+<meta name="twitter:description" content="Lean module SteinEquidissection.Flows of the formalization of Stein&#39;s equidissection conjecture (arXiv:2611.20240). Flows on trivalent graphs. This file contains Theorem 3 of arXiv:2611.20240.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/SteinEquidissection/">SteinEquidissection</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Flows</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2611.20240 &nbsp; / &nbsp; Module</span>
+<h1>Flows on trivalent graphs</h1>
+
+<p>This file contains Theorem 3 of arXiv:2611.20240. Let <code>f</code> be a flow on a trivalent graph with values in <code>K²</code> for a number field <code>K</code>, and let <code>ν</code> be the valuation of a prime ideal of the ring of integers that divides <code>2</code>. Every vertex <code>v</code> has the determinant <code>A v</code> of two of the three vectors at <code>v</code>. Then the sum of all <code>A v</code> of the smallest valuation <code>m</code> has a valuation larger than <code>m</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import SteinEquidissection.Flows</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2611.20240/SteinEquidissection/Flows.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-94a160e131e27e3c">
+<h3><a href="#d-94a160e131e27e3c">SteinEquidissection.IsFlow</a></h3>
+<p>A flow on the graph <code>Γ</code> with values in the abelian group <code>A</code>: the values of opposite oriented edges add up to zero, and for every vertex the values of the oriented edges with this source add up to zero.</p><pre class="source" tabindex="0"><code>structure IsFlow [Fintype E] [AddCommGroup A] (Γ : Multigraph V E) (f : E × Bool → A) : Prop where
+  opposite (e : E) (b : Bool) : f (e, b) + f (e, !b) = 0
+  sum_eq_zero (v : V) : ∑ x with Γ.ends x.1 x.2 = v, f x = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2611.20240/SteinEquidissection/Flows.lean#L45">Source · L45 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2611.20240/Audit.lean#L127">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5e8993ce4dd2bfef">
+<h3><a href="#d-5e8993ce4dd2bfef">SteinEquidissection.IsVertexDet</a></h3>
+<p>The numbers <code>A v</code>: for every vertex <code>v</code> the number <code>A v</code> is the determinant of the values of <code>f</code> at two different oriented edges with the source <code>v</code>. The order of the two oriented edges is arbitrary, so the sign of <code>A v</code> is arbitrary.</p><pre class="source" tabindex="0"><code>def IsVertexDet [CommRing K] (Γ : Multigraph V E) (f : E × Bool → K × K) (A : V → K) : Prop :=
+  ∀ v, ∃ x y, x ≠ y ∧ Γ.ends x.1 x.2 = v ∧ Γ.ends y.1 y.2 = v ∧ A v = lineAdditivePlaneDet (f x) (f y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2611.20240/SteinEquidissection/Flows.lean#L52">Source · L52 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2611.20240/Audit.lean#L148">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f507ae7da7232db5">
+<h3><a href="#d-f507ae7da7232db5">SteinEquidissection.theorem_3_valuation</a></h3>
+<p>Theorem 3 of arXiv:2611.20240 for discrete valuations. Let <code>ν</code> be a valuation, written multiplicatively, on a field <code>K</code> whose valuation ring is a discrete valuation ring, and let <code>ν 2 &lt; 1</code>. Let <code>M ≠ 0</code> be the largest value of the numbers <code>A v</code> for a flow on a trivalent graph with values in <code>K²</code>. Then the sum of all <code>A v</code> with <code>ν (A v) = M</code> has a value smaller than <code>M</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_3_valuation [Field K] {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
+    (ν : Valuation K Γ₀) [IsDiscreteValuationRing ν.valuationSubring] (h2 : ν 2 &lt; 1) [Fintype V]
+    [Fintype E] {Γ : Multigraph V E} (hΓ : ∀ v, Γ.degree v = 3) {f : E × Bool → K × K}
+    (hf : IsFlow Γ f) {A : V → K} (hA : IsVertexDet Γ f A) {M : Γ₀} (hM0 : M ≠ 0)
+    (hM : IsGreatest (Set.range fun v =&gt; ν (A v)) M) :
+    ν (∑ v with ν (A v) = M, A v) &lt; M</code></pre>
+<div class="actions">
+<a href="../../results/2611.20240/d-f507ae7da7232db5/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2611.20240/SteinEquidissection/Flows.lean#L60">Source · L60 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2611.20240/Audit.lean#L243">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cccbba234b5a0edf">
+<h3><a href="#d-cccbba234b5a0edf">SteinEquidissection.order</a></h3>
+<p>The valuation <code>ν_𝔭 : K → ℤ ∪ {∞}</code> of a prime ideal <code>𝔭</code> of the ring of integers of <code>K</code>: the value of <code>x ≠ 0</code> is the exponent of <code>𝔭</code> in the factorization of the fractional ideal <code>(x)</code>, and the value of <code>0</code> is <code>∞</code>. In Mathlib the valuation is written multiplicatively.</p><pre class="source" tabindex="0"><code>noncomputable def order [Field K] [NumberField K] (𝔭 : HeightOneSpectrum (𝓞 K)) (x : K) :
+    WithTop ℤ :=
+  open scoped Classical in if x = 0 then ⊤ else ((-(𝔭.valuation K x).log : ℤ) : WithTop ℤ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2611.20240/SteinEquidissection/Flows.lean#L172">Source · L172 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2611.20240/Audit.lean#L166">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e5c5f5c7b36f9493">
+<h3><a href="#d-e5c5f5c7b36f9493">SteinEquidissection.order_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem order_zero : order 𝔭 (0 : K) = ⊤</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2611.20240/SteinEquidissection/Flows.lean#L180">Source · L180 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f1145881b08cbaeb">
+<h3><a href="#d-f1145881b08cbaeb">SteinEquidissection.order_of_ne_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem order_of_ne_zero (hx : x ≠ 0) :
+    order 𝔭 x = ((-(𝔭.valuation K x).log : ℤ) : WithTop ℤ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2611.20240/SteinEquidissection/Flows.lean#L182">Source · L182 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ae0ce00b2530ef6f">
+<h3><a href="#d-ae0ce00b2530ef6f">SteinEquidissection.order_eq_top_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem order_eq_top_iff : order 𝔭 x = ⊤ ↔ x = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2611.20240/SteinEquidissection/Flows.lean#L185">Source · L185 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2611.20240/Audit.lean#L181">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f1597bd6cc27a614">
+<h3><a href="#d-f1597bd6cc27a614">SteinEquidissection.order_le_order_iff</a></h3>
+<p>The two ways to write the valuation have opposite orders.</p><pre class="source" tabindex="0"><code>theorem order_le_order_iff : order 𝔭 x ≤ order 𝔭 y ↔ 𝔭.valuation K y ≤ 𝔭.valuation K x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2611.20240/SteinEquidissection/Flows.lean#L191">Source · L191 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2611.20240/Audit.lean#L198">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a980ba3e6ba4f5e6">
+<h3><a href="#d-a980ba3e6ba4f5e6">SteinEquidissection.order_lt_order_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem order_lt_order_iff : order 𝔭 x &lt; order 𝔭 y ↔ 𝔭.valuation K y &lt; 𝔭.valuation K x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2611.20240/SteinEquidissection/Flows.lean#L200">Source · L200 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f21538bfd56b4732">
+<h3><a href="#d-f21538bfd56b4732">SteinEquidissection.theorem_3</a></h3>
+<p>Theorem 3 of arXiv:2611.20240. Let <code>f</code> be a flow with values in <code>K²</code> on a trivalent graph, where <code>K</code> is a number field, and let <code>𝔭</code> be a prime ideal of the ring of integers of <code>K</code> that divides <code>2</code>. Let <code>m &lt; ∞</code> be the smallest of the valuations of the numbers <code>A v</code>. Then the sum of all <code>A v</code> with the valuation <code>m</code> has a valuation larger than <code>m</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_3 [Field K] [NumberField K] (𝔭 : HeightOneSpectrum (𝓞 K))
+    (h2 : (2 : 𝓞 K) ∈ 𝔭.asIdeal) [Fintype V] [Fintype E] {Γ : Multigraph V E}
+    (hΓ : ∀ v, Γ.degree v = 3) {f : E × Bool → K × K} (hf : IsFlow Γ f) {A : V → K}
+    (hA : IsVertexDet Γ f A) {m : WithTop ℤ} (hm : m = Finset.univ.inf fun v =&gt; order 𝔭 (A v))
+    (hm0 : m &lt; ⊤) : m &lt; order 𝔭 (∑ v with order 𝔭 (A v) = m, A v)</code></pre>
+<div class="actions">
+<a href="../../results/2611.20240/d-f21538bfd56b4732/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2611.20240/SteinEquidissection/Flows.lean#L210">Source · L210 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2611.20240/Audit.lean#L220">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/2611.20240/">A Proof of Stein's Equidissection Conjecture</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../papers/2611.20240/">A Proof of Stein&#39;s Equidissection Conjecture</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.NumberTheory.NumberField.Completion.FinitePlace</span><a class="ref" href="../../modules/TopComb.Algebra.LineAdditiveFunctions/">TopComb.Algebra.LineAdditiveFunctions</a><a class="ref" href="../../modules/TopComb.GraphConfiguration.Realization/">TopComb.GraphConfiguration.Realization</a></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/SteinEquidissection.Lattices/">SteinEquidissection.Lattices</a><a class="ref" href="../../modules/SteinEquidissection.RationalFlows/">SteinEquidissection.RationalFlows</a><a class="ref" href="../../modules/SteinEquidissection.ResidueFlows/">SteinEquidissection.ResidueFlows</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/dadcb347569c9120c4c18c455a4e9fd93c72d5b7">dadcb34</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

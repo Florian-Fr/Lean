@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SphericalRips.RipsTightMinor · TopComb</title>
+<meta name="description" content="Lean module SphericalRips.RipsTightMinor of the formalization of Rips complexes of spheres beyond the simplex scale, a package of new results. K_{3,3} minors from the leaf certificates. Manuscript, Appendix A, property (4): the bipartite double …">
+<link rel="canonical" href="https://topcomb.org/modules/SphericalRips.RipsTightMinor/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SphericalRips.RipsTightMinor">
+<meta property="og:description" content="Lean module SphericalRips.RipsTightMinor of the formalization of Rips complexes of spheres beyond the simplex scale, a package of new results. K_{3,3} minors from the leaf certificates. Manuscript, Appendix A, property (4): the bipartite double …">
+<meta property="og:url" content="https://topcomb.org/modules/SphericalRips.RipsTightMinor/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SphericalRips.RipsTightMinor">
+<meta name="twitter:description" content="Lean module SphericalRips.RipsTightMinor of the formalization of Rips complexes of spheres beyond the simplex scale, a package of new results. K_{3,3} minors from the leaf certificates. Manuscript, Appendix A, property (4): the bipartite double …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/SphericalRips/">SphericalRips</a><span aria-hidden="true">/</span><span class="here" aria-current="page">RipsTightMinor</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Rips complexes of spheres beyond the simplex scale &nbsp; / &nbsp; Module</span>
+<h1><code>K_{3,3}</code> minors from the leaf certificates</h1>
+
+<p>Manuscript, Appendix A, property (4): the bipartite double cover of the tight graph is planar. A leaf certificate <code>LC.k33 bs</code> of the graph enumeration (<code>RipsTightCode</code>) lists six branch sets of the double cover (on the vertices <code>0, …, 2q-1</code>); <code>k33B</code> checks that they are disjoint, connected (every vertex after the first is joined to an earlier one) and that each of the first three is joined to each of the last three. Then <code>K_{3,3}</code> is a minor of the double cover (<code>isMinorOf_k33</code>), and of every…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import SphericalRips.RipsTightMinor</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsTightMinor.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-8c50861645a63abc">
+<h3><a href="#d-8c50861645a63abc">SphericalRips.TightEnum.covG</a></h3>
+<p>The bipartite double cover of the graph <code>b</code>, as a graph on <code>ℕ</code> (the vertices <code>≥ 2q</code> are isolated).</p><pre class="source" tabindex="0"><code>def covG (q : ℕ) (b : ℕ → Bool) : SimpleGraph ℕ where
+  Adj u v := covAdj q b u v = true
+  symm := ⟨fun u v h =&gt; by
+    change covAdj q b u v = true at h
+    unfold covAdj at h ⊢
+    rw [Bool.or_comm]; exact h⟩
+  loopless := ⟨fun u h =&gt; by
+    change covAdj q b u u = true at h
+    simp only [covAdj, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at h
+    omega⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsTightMinor.lean#L23">Source · L23 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4981ff7928570af7">
+<h3><a href="#d-4981ff7928570af7">SphericalRips.TightEnum.connB_reach</a></h3>
+<pre class="source" tabindex="0"><code>theorem connB_reach {q : ℕ} {b : ℕ → Bool} {s : Set ℕ} (v₀ : ℕ) (hv₀ : v₀ ∈ s) :
+    ∀ (l pre : List ℕ), connB q b pre l = true → ∀ (hs : ∀ x ∈ pre ++ l, x ∈ s),
+      (∀ x (hx : x ∈ pre), ((covG q b).induce s).Reachable ⟨v₀, hv₀⟩
+        ⟨x, hs x (List.mem_append_left _ hx)⟩) →
+      ∀ x (hx : x ∈ pre ++ l), ((covG q b).induce s).Reachable ⟨v₀, hv₀⟩ ⟨x, hs x hx⟩
+  | [], pre, _, hs, hpre, x, hx =&gt; hpre x (by simpa using hx)
+  | v :: l, pre, h, hs, hpre, x, hx =&gt; by
+    simp only [connB, Bool.and_eq_true, List.any_eq_true] at h
+    obtain ⟨⟨u, hu, huv⟩, h⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsTightMinor.lean#L34">Source · L34 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-904fc388d855ef75">
+<h3><a href="#d-904fc388d855ef75">SphericalRips.TightEnum.connected_of_branchB</a></h3>
+<p>A branch set certified by <code>branchB</code> induces a connected subgraph of the double cover.</p><pre class="source" tabindex="0"><code>theorem connected_of_branchB {q : ℕ} {b : ℕ → Bool} {B : List ℕ} (h : branchB q b B = true) :
+    ((covG q b).induce {x | x ∈ B}).Connected</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsTightMinor.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3c39f0fc0bee4c30">
+<h3><a href="#d-3c39f0fc0bee4c30">SphericalRips.TightEnum.k33Idx</a></h3>
+<p>The index of a vertex of <code>K_{3,3}</code> among the six branch sets.</p><pre class="source" tabindex="0"><code>def k33Idx : Fin 3 ⊕ Fin 3 → ℕ
+  | Sum.inl i =&gt; i
+  | Sum.inr j =&gt; 3 + j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsTightMinor.lean#L73">Source · L73 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-08c21e1a2f99ebaf">
+<h3><a href="#d-08c21e1a2f99ebaf">SphericalRips.TightEnum.k33Idx_lt</a></h3>
+<pre class="source" tabindex="0"><code>theorem k33Idx_lt (w : Fin 3 ⊕ Fin 3) : k33Idx w &lt; 6</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsTightMinor.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1b074ce2036741c1">
+<h3><a href="#d-1b074ce2036741c1">SphericalRips.TightEnum.k33Idx_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem k33Idx_injective : Function.Injective k33Idx</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsTightMinor.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-00b7eeaf53124c99">
+<h3><a href="#d-00b7eeaf53124c99">SphericalRips.TightEnum.nodupB_iff&#39;</a></h3>
+<pre class="source" tabindex="0"><code>theorem nodupB_iff&#39; (l : List ℕ) : nodupB l = true ↔ l.Nodup</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsTightMinor.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ff6331f310288365">
+<h3><a href="#d-ff6331f310288365">SphericalRips.TightEnum.isMinorOf_k33</a></h3>
+<p>A <code>K_{3,3}</code> minor from a leaf certificate. If <code>k33B q b bs</code> holds and <code>φ</code> maps the double cover of <code>b</code> injectively to a graph <code>H</code>, preserving edges, then <code>K_{3,3}</code> is a minor of <code>H</code>.</p><pre class="source" tabindex="0"><code>theorem isMinorOf_k33 {q : ℕ} {b : ℕ → Bool} {bs : List (List ℕ)} (h : k33B q b bs = true)
+    {V : Type*} {H : SimpleGraph V} (φ : ℕ → V)
+    (hφ : ∀ u &lt; 2 * q, ∀ v &lt; 2 * q, φ u = φ v → u = v)
+    (hadj : ∀ u v, covAdj q b u v = true → H.Adj (φ u) (φ v)) :
+    TopComb.IsMinorOf (completeBipartiteGraph (Fin 3) (Fin 3)) H</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsTightMinor.lean#L90">Source · L90 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/Audit.lean#L3899">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/spherical-rips/">Vietoris-Rips complexes of spheres beyond the simplex scale</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/SphericalRips.RipsTightCode/">SphericalRips.RipsTightCode</a><a class="ref" href="../../modules/TopComb.Planar.TopologicalMinors/">TopComb.Planar.TopologicalMinors</a><a class="ref" href="../../modules/TopComb.Planar.Minors/">TopComb.Planar.Minors</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/SphericalRips.RipsTightCover/">SphericalRips.RipsTightCover</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/dadcb347569c9120c4c18c455a4e9fd93c72d5b7">dadcb34</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

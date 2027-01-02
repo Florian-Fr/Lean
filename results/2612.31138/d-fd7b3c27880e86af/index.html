@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 4, balls · 2612.31138 · TopComb</title>
+<meta name="description" content="Halving by the sublevel sets of a gauge. Let N be invariant under the signs of the coordinates of ℝ^{m+1}, such that gaugeFun N is continuous in all variables and has null level sets for d …">
+<link rel="canonical" href="https://topcomb.org/results/2612.31138/d-fd7b3c27880e86af/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Section 4, balls · 2612.31138">
+<meta property="og:description" content="Halving by the sublevel sets of a gauge. Let N be invariant under the signs of the coordinates of ℝ^{m+1}, such that gaugeFun N is continuous in all variables and has null level sets for d …">
+<meta property="og:url" content="https://topcomb.org/results/2612.31138/d-fd7b3c27880e86af/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Section 4, balls · 2612.31138">
+<meta name="twitter:description" content="Halving by the sublevel sets of a gauge. Let N be invariant under the signs of the coordinates of ℝ^{m+1}, such that gaugeFun N is continuous in all variables and has null level sets for d …">
+<link rel="icon" href="../../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../static/site.css">
+<script defer src="../../../static/site.js"></script>
+</head>
+<body data-base="../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../../" class="brand"><img src="../../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../../search/">Search</a>
+<a href="../../../topics/">Topics</a>
+<a href="../../../papers/">Papers</a>
+<a href="../../../books/">Books</a>
+<a href="../../../new-results/">New results</a>
+<a href="../../../catalogue/">Catalogue</a>
+<a href="../../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="wrap page">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../../">TopComb</a><span aria-hidden="true">/</span><a href="../../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../../papers/2612.31138/">2612.31138</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Section 4, balls</span></nav>
+<div class="columns">
+<article>
+<span class="eyebrow">Theorem</span>
+<h1>Section 4, balls</h1>
+<p class="subtitle"><a href="../../../papers/2612.31138/#row-5">Partitions of mass assignments with hypercubes · arXiv 2612.31138</a></p><p class="lean-name"><code>HypercubeHalving.exists_halving_gauge</code></p>
+<div class="chips"><a href="../../../topics/fair-division/" class="area">Mass partitions and fair division</a></div>
+<p class="intro">Halving by the sublevel sets of a gauge. Let <code>N</code> be invariant under the signs of the coordinates of <code>ℝ^{m+1}</code>, such that <code>gaugeFun N</code> is continuous in all variables and has null level sets for <code>d + 1</code> mass assignments on the <code>(m + 1)</code>-dimensional subspaces of <code>ℝ^d</code>. Let <code>L'</code> be a subspace of dimension <code>m</code>. Then there are an orthonormal frame <code>v</code> whose span contains <code>L'</code> and <code>s, t</code> with <code>s² + t² = 1</code> such that one of the following holds: <code>s = 0</code>, and a half-space <code>{x | a ≤ t x₀}</code> has half of each mass; or <code>s ≠ 0</code>, and a set <code>{x | N (s x - t e₀) ≤ ρ}</code> has half of each mass; or all masses for the frame <code>v</code> are zero.</p><h2>Use in Lean</h2>
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import HypercubeHalving.Gauges
+
+#check HypercubeHalving.exists_halving_gauge</code></pre></div>
+<div class="subline">Suggested import · Lean 4.36.0 &nbsp; · &nbsp;
+<a href="../../../get-started/">Setup guide →</a></div>
+<p>This declaration belongs to the paper package. Run the example from <code>papers/2612.31138/</code> after building that package.</p><h2>Source declaration</h2>
+<pre class="source" tabindex="0"><code>theorem exists_halving_gauge (hmd : m + 1 ≤ d) {N : E (m + 1) → ℝ} (hneg : ∀ y, N (-y) = N y)
+    (hflip : ∀ i y, N (flip i y) = N y)
+    (hc : ContinuousOn (fun p : ℝ × ℝ × E (m + 1) =&gt; gaugeFun N p.1 p.2.1 p.2.2)
+      {p | p.1 ^ 2 + p.2.1 ^ 2 = 1}) (μ : Fin (d + 1) → MassAssignment (m + 1) d)
+    (hnull : ∀ i v s t b, s ^ 2 + t ^ 2 = 1 →
+      (μ i v : Measure (E (m + 1))) {x | gaugeFun N s t x = b} = 0)
+    (L&#39; : Submodule ℝ (E d)) (hL&#39; : finrank ℝ L&#39; = m) :
+    ∃ (v : Stiefel (m + 1) d) (s t : ℝ), L&#39; ≤ LinearMap.range (frameMap v).toLinearMap ∧
+      s ^ 2 + t ^ 2 = 1 ∧
+      ((s = 0 ∧ t ≠ 0 ∧ ∃ a, ∀ i, (μ i v : Measure (E (m + 1))).real {x | a ≤ t * x 0} =
+          (μ i v : Measure (E (m + 1))).real univ / 2) ∨
+        (s ≠ 0 ∧ ∃ ρ, ∀ i, (μ i v : Measure (E (m + 1))).real {x | N (shifted s t x) ≤ ρ} =
+          (μ i v : Measure (E (m + 1))).real univ / 2) ∨
+        ∀ i, (μ i v : Measure (E (m + 1))).real univ = 0)</code></pre>
+<p class="caption">Source excerpt. Use <code>#check</code> for inferred parameters and surrounding section variables.</p><section class="diffbox calm" id="difference-2612.31138-4">
+<div class="dhead"><h3>Differs from the paper · Section 4, balls</h3><span class="kind kind-version" title="A stronger, weaker or restricted form of the printed statement.">Version</span></div>
+<p>The conclusion of <a class="lean" href="../../../results/2612.31138/d-02b1202fe88190f5/"><code>remark_balls</code></a> is a closed ball of <code>L</code> of positive radius or a closed half-space of <code>L</code> with half of each mass. The quotation in the introduction has only spheres; for <code>d = k = 1</code> and two centred Gaussian measures with different variances no bounded interval halves both, so the half-spaces are needed. The mass assignments are absolutely continuous. Section 4 states more generally that the results hold for sets that are symmetric with respect to <code>k</code> pairwise orthogonal hyperplanes. This is covered by <a class="lean" href="../../../results/2612.31138/d-fd7b3c27880e86af/"><code>exists_halving_gauge</code></a> for the sublevel sets of a function <code>N</code> that is invariant under the signs of the coordinates, if the functions <code>gaugeFun N</code> are continuous and have null level sets; its conclusion is a sublevel set of <code>x ↦ N (s x − t e₀)</code> or a half-space, or that all masses for the frame are zero.</p>
+<p class="caption">From the package notes of arXiv 2612.31138, for the row Section 4, balls. <a href="../../../papers/2612.31138/#difference-4">All differences of this paper →</a></p>
+</section>
+<div class="actions"><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.31138/HypercubeHalving/Gauges.lean#L99">Lean source ↗</a>
+<a href="../../../modules/HypercubeHalving.Gauges/#d-fd7b3c27880e86af">Module entry →</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.31138/Audit.lean#L593">Axiom audit ↗</a></div>
+<h2>Other formalizations of this statement</h2>
+<p class="caption">Declarations that the result table lists for the same printed statement.</p>
+<a class="ref" href="../../../results/2612.31138/d-02b1202fe88190f5/">HypercubeHalving.remark_balls</a><h2>In the literature</h2>
+<a class="row" href="../../../papers/2612.31138/#row-5"><small>Section 4, balls · 2612.31138</small><h3>Partitions of mass assignments with hypercubes →</h3><p>E. Mighdoll, P. Soberón</p></a>
+</article>
+<aside>
+
+<h2>Declaration</h2>
+<a class="ref" href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.31138/HypercubeHalving/Gauges.lean#L99">HypercubeHalving.exists_halving_gauge ↗</a>
+<h2>Evidence</h2>
+<p>The repository includes an axiom guard for this declaration.</p>
+<p>The paper package is proved without <code>sorry</code>, using only the axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p><a href="../../../about/#review">What was checked →</a>
+<a href="https://github.com/Florian-Fr/Lean/issues/new?title=Statement+review+%C2%B7+HypercubeHalving.exists_halving_gauge+2612.31138&amp;body=Revision+dadcb347569c9120c4c18c455a4e9fd93c72d5b7%0AReference%3A+HypercubeHalving.exists_halving_gauge+2612.31138%0A%0AExpected+statement%3A%0A%0AObserved+difference%3A%0A">Report a mismatch ↗</a>
+</aside>
+</div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../../" class="brand"><img src="../../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/dadcb347569c9120c4c18c455a4e9fd93c72d5b7">dadcb34</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../../modules/">Modules</a><a href="../../../about/">About &amp; contribute</a>
+<a href="../../../about/#cite">Cite</a><a href="../../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

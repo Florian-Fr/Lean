@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ValuedNecklaces.Arrangements · TopComb</title>
+<meta name="description" content="Lean module ValuedNecklaces.Arrangements of the formalization of Necklaces with valued beads (arXiv:2612.09956). Arrangements of beads in boxes. The induction in the proof of Theorem 4.7 of arXiv:2612.09956.">
+<link rel="canonical" href="https://topcomb.org/modules/ValuedNecklaces.Arrangements/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ValuedNecklaces.Arrangements">
+<meta property="og:description" content="Lean module ValuedNecklaces.Arrangements of the formalization of Necklaces with valued beads (arXiv:2612.09956). Arrangements of beads in boxes. The induction in the proof of Theorem 4.7 of arXiv:2612.09956.">
+<meta property="og:url" content="https://topcomb.org/modules/ValuedNecklaces.Arrangements/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ValuedNecklaces.Arrangements">
+<meta name="twitter:description" content="Lean module ValuedNecklaces.Arrangements of the formalization of Necklaces with valued beads (arXiv:2612.09956). Arrangements of beads in boxes. The induction in the proof of Theorem 4.7 of arXiv:2612.09956.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/ValuedNecklaces/">ValuedNecklaces</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Arrangements</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2612.09956 &nbsp; / &nbsp; Module</span>
+<h1>Arrangements of beads in boxes</h1>
+
+<p>The induction in the proof of Theorem 4.7 of arXiv:2612.09956. The beads are the elements of a finite set <code>S</code> in a linear order, and every color that occurs in <code>S</code> occurs exactly twice. An arrangement is a monotone map <code>ρ</code> from the beads to the boxes <code>lo, …, hi</code> such that two beads of the same color lie in boxes of different parity (<code>IsArrangement</code>). A sequence of arrangements in which each step moves the two beads of one color to adjacent boxes, and every color of the set <code>T</code> is moved exactly…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import ValuedNecklaces.Arrangements</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/Arrangements.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-68fe56c435661f1d">
+<h3><a href="#d-68fe56c435661f1d">ValuedNecklaces.IsArrangement</a></h3>
+<p>Arrangements of the beads <code>S</code> in the boxes <code>lo, …, hi</code> such that the two beads of each color lie in boxes of different parity (proof of Theorem 4.7 of arXiv:2612.09956).</p><pre class="source" tabindex="0"><code>structure IsArrangement (b : X → κ) (S : Finset X) (lo hi : ℕ) (ρ : X → ℕ) : Prop where
+   
+  mono : ∀ x ∈ S, ∀ y ∈ S, x ≤ y → ρ x ≤ ρ y
+   
+  le : ∀ x ∈ S, lo ≤ ρ x
+   
+  ge : ∀ x ∈ S, ρ x ≤ hi
+   
+  parity : ∀ x ∈ S, ∀ y ∈ S, x ≠ y → b x = b y → ρ x % 2 ≠ ρ y % 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/Arrangements.lean#L29">Source · L29 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-51ea3dd4aff06940">
+<h3><a href="#d-51ea3dd4aff06940">ValuedNecklaces.IsMove</a></h3>
+<p>The move from <code>ρ</code> to <code>ρ'</code> of the beads of the color <code>c</code> to adjacent boxes.</p><pre class="source" tabindex="0"><code>def IsMove (b : X → κ) (S : Finset X) (c : κ) (ρ ρ&#39; : X → ℕ) : Prop :=
+  ∀ x ∈ S, (b x ≠ c → ρ&#39; x = ρ x) ∧ (b x = c → ρ&#39; x = ρ x + 1 ∨ ρ x = ρ&#39; x + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/Arrangements.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8e16deb2f4cb8f5e">
+<h3><a href="#d-8e16deb2f4cb8f5e">ValuedNecklaces.BoxPath</a></h3>
+<p>Sequences of arrangements from <code>ρ</code> to <code>ρ'</code> that move the two beads of every color of <code>T</code> exactly once, one color in each step.</p><pre class="source" tabindex="0"><code>inductive BoxPath (b : X → κ) (S : Finset X) (lo hi : ℕ) : Finset κ → (X → ℕ) → (X → ℕ) → Prop
+  | nil {ρ : X → ℕ} (h : IsArrangement b S lo hi ρ) : BoxPath b S lo hi ∅ ρ ρ
+  | cons {ρ σ τ : X → ℕ} {c : κ} {T : Finset κ} (h : IsArrangement b S lo hi ρ)
+      (hm : IsMove b S c ρ σ) (hc : c ∉ T) (hp : BoxPath b S lo hi T σ τ) :
+      BoxPath b S lo hi (insert c T) ρ τ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/Arrangements.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-73b495a38e3f7bde">
+<h3><a href="#d-73b495a38e3f7bde">ValuedNecklaces.BoxPath.isArrangement</a></h3>
+<pre class="source" tabindex="0"><code>theorem BoxPath.isArrangement {T : Finset κ} {ρ τ : X → ℕ} (h : BoxPath b S lo hi T ρ τ) :
+    IsArrangement b S lo hi ρ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/Arrangements.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4d93f6a4152c9fc7">
+<h3><a href="#d-4d93f6a4152c9fc7">ValuedNecklaces.lowBox</a></h3>
+<p>The box <code>lo</code> or <code>lo + 1</code> of parity different from the parity of <code>v</code>.</p><pre class="source" tabindex="0"><code>def lowBox (lo v : ℕ) : ℕ := if lo % 2 = v % 2 then lo + 1 else lo</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/Arrangements.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1ab9aeef36244f9a">
+<h3><a href="#d-1ab9aeef36244f9a">ValuedNecklaces.lowBox_spec</a></h3>
+<pre class="source" tabindex="0"><code>theorem lowBox_spec (lo v : ℕ) :
+    (lowBox lo v = lo ∨ lowBox lo v = lo + 1) ∧ lowBox lo v % 2 ≠ v % 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/Arrangements.lean#L60">Source · L60 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-83c2738fa37d798f">
+<h3><a href="#d-83c2738fa37d798f">ValuedNecklaces.extend</a></h3>
+<p>The extension of an arrangement <code>ρ</code> in which the bead <code>t</code> is put in the box <code>v</code>, and the first bead <code>x₁</code> in one of the boxes <code>lo</code> and <code>lo + 1</code>.</p><pre class="source" tabindex="0"><code>def extend (x₁ t : X) (lo v : ℕ) (ρ : X → ℕ) : X → ℕ :=
+  fun x =&gt; if x = t then v else if x = x₁ then lowBox lo v else ρ x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/Arrangements.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4e6450b3dc605f5e">
+<h3><a href="#d-4e6450b3dc605f5e">ValuedNecklaces.extend_right</a></h3>
+<pre class="source" tabindex="0"><code>theorem extend_right : extend x₁ t lo v ρ t = v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/Arrangements.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-795a97d016a8d65b">
+<h3><a href="#d-795a97d016a8d65b">ValuedNecklaces.extend_left</a></h3>
+<pre class="source" tabindex="0"><code>theorem extend_left (h : x₁ ≠ t) : extend x₁ t lo v ρ x₁ = lowBox lo v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/Arrangements.lean#L76">Source · L76 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-16215c08e384e710">
+<h3><a href="#d-16215c08e384e710">ValuedNecklaces.extend_of_ne</a></h3>
+<pre class="source" tabindex="0"><code>theorem extend_of_ne {x : X} (h : x ≠ t) (h&#39; : x ≠ x₁) : extend x₁ t lo v ρ x = ρ x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/Arrangements.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-135851e98028dda6">
+<h3><a href="#d-135851e98028dda6">ValuedNecklaces.IsInsertion</a></h3>
+<p>The beads <code>S</code> arise from the beads <code>S'</code> by the insertion of two beads <code>x₁</code>, <code>t</code> of one color that does not occur in <code>S'</code>, and <code>x₁</code> is the first bead.</p><pre class="source" tabindex="0"><code>structure IsInsertion (b : X → κ) (S S&#39; : Finset X) (x₁ t : X) : Prop where
+   
+  mem_iff : ∀ x, x ∈ S ↔ x = x₁ ∨ x = t ∨ x ∈ S&#39;
+   
+  lt : x₁ &lt; t
+   
+  lt_of_mem : ∀ x ∈ S&#39;, x₁ &lt; x
+   
+  notMem : t ∉ S&#39;
+   
+  color : b x₁ = b t
+   
+  ne : ∀ x ∈ S&#39;, b x ≠ b t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/Arrangements.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6335e5423ef950fe">
+<h3><a href="#d-6335e5423ef950fe">ValuedNecklaces.IsInsertion.isArrangement</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsInsertion.isArrangement (h : IsInsertion b S S&#39; x₁ t)
+    (hρ : IsArrangement b S&#39; (lo + 1) hi ρ) (h1 : lo + 1 ≤ v) (h2 : v ≤ hi)
+    (h3 : ∀ s ∈ S&#39;, s &lt; t → ρ s ≤ v) (h4 : ∀ s ∈ S&#39;, t &lt; s → v ≤ ρ s) :
+    IsArrangement b S lo hi (extend x₁ t lo v ρ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/Arrangements.lean#L99">Source · L99 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bafc18a999acdf1f">
+<h3><a href="#d-bafc18a999acdf1f">ValuedNecklaces.IsInsertion.isMove</a></h3>
+<p>A move of a color of <code>S'</code> is a move of the extensions with the same box of <code>t</code>.</p><pre class="source" tabindex="0"><code>theorem IsInsertion.isMove (h : IsInsertion b S S&#39; x₁ t) (hm : IsMove b S&#39; c ρ σ) (hc : c ≠ b t) :
+    IsMove b S c (extend x₁ t lo v ρ) (extend x₁ t lo v σ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/Arrangements.lean#L144">Source · L144 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-21e724747cc55d40">
+<h3><a href="#d-21e724747cc55d40">ValuedNecklaces.IsInsertion.isMove_self</a></h3>
+<p>The move of the two inserted beads.</p><pre class="source" tabindex="0"><code>theorem IsInsertion.isMove_self (h : IsInsertion b S S&#39; x₁ t) (hv : v&#39; = v + 1 ∨ v = v&#39; + 1) :
+    IsMove b S (b t) (extend x₁ t lo v ρ) (extend x₁ t lo v&#39; ρ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/Arrangements.lean#L159">Source · L159 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b31dd8d637538fd5">
+<h3><a href="#d-b31dd8d637538fd5">ValuedNecklaces.IsNeighbor</a></h3>
+<p>The bead <code>y</code> of <code>S'</code> is a neighbor of <code>t</code>: no bead of <code>S'</code> lies between <code>t</code> and <code>y</code>.</p><pre class="source" tabindex="0"><code>def IsNeighbor (S&#39; : Finset X) (t y : X) : Prop :=
+  y ∈ S&#39; ∧ ((t &lt; y ∧ ∀ s ∈ S&#39;, t &lt; s → y ≤ s) ∨ y &lt; t ∧ ∀ s ∈ S&#39;, s ≤ y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/Arrangements.lean#L175">Source · L175 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-197ca7e3d394b11a">
+<h3><a href="#d-197ca7e3d394b11a">ValuedNecklaces.IsInsertion.isArrangement_neighbor</a></h3>
+<p>The extension in which <code>t</code> lies in the box of its neighbor is an arrangement.</p><pre class="source" tabindex="0"><code>theorem IsInsertion.isArrangement_neighbor (h : IsInsertion b S S&#39; x₁ t) (hy : IsNeighbor S&#39; t y)
+    (hρ : IsArrangement b S&#39; (lo + 1) hi ρ) :
+    IsArrangement b S lo hi (extend x₁ t lo (ρ y) ρ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/Arrangements.lean#L180">Source · L180 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ebb30c46d84f1a62">
+<h3><a href="#d-ebb30c46d84f1a62">ValuedNecklaces.IsInsertion.exists_isMove</a></h3>
+<p>The step in which the neighbor <code>y</code> of <code>t</code> moves: with one additional arrangement, first the beads of one of the two colors move and then the beads of the other one.</p><pre class="source" tabindex="0"><code>theorem IsInsertion.exists_isMove (h : IsInsertion b S S&#39; x₁ t) (hy : IsNeighbor S&#39; t y)
+    (hρ : IsArrangement b S&#39; (lo + 1) hi ρ) (hσ : IsArrangement b S&#39; (lo + 1) hi σ)
+    (hm : IsMove b S&#39; (b y) ρ σ) :
+    ∃ τ, IsArrangement b S lo hi τ ∧
+      ((IsMove b S (b t) (extend x₁ t lo (ρ y) ρ) τ ∧
+          IsMove b S (b y) τ (extend x₁ t lo (σ y) σ)) ∨
+        (IsMove b S (b y) (extend x₁ t lo (ρ y) ρ) τ ∧
+          IsMove b S (b t) τ (extend x₁ t lo (σ y) σ)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/Arrangements.lean#L194">Source · L194 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2f8241ff60f6311b">
+<h3><a href="#d-2f8241ff60f6311b">ValuedNecklaces.IsInsertion.boxPath</a></h3>
+<p>The extension of a sequence of arrangements.</p><pre class="source" tabindex="0"><code>theorem IsInsertion.boxPath (h : IsInsertion b S S&#39; x₁ t) (hy : IsNeighbor S&#39; t y) {T : Finset κ}
+    (hp : BoxPath b S&#39; (lo + 1) hi T ρ σ) (hT : b t ∉ T) :
+    BoxPath b S lo hi (if b y ∈ T then insert (b t) T else T) (extend x₁ t lo (ρ y) ρ)
+      (extend x₁ t lo (σ y) σ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/Arrangements.lean#L257">Source · L257 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ab3853a58740ae70">
+<h3><a href="#d-ab3853a58740ae70">ValuedNecklaces.exists_boxPath</a></h3>
+<p>Theorem 4.7 of arXiv:2612.09956, for arrangements: if <code>S</code> contains beads of <code>k</code> colors, each occurring exactly twice, then there is a sequence of arrangements in <code>k + 2</code> boxes that moves the beads of every color exactly once.</p><pre class="source" tabindex="0"><code>theorem exists_boxPath (k : ℕ) : ∀ (S : Finset X) (lo : ℕ), #(S.image b) = k →
+    (∀ x ∈ S, #{y ∈ S | b y = b x} = 2) →
+      ∃ ρ τ, BoxPath b S lo (lo + k + 1) (S.image b) ρ τ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/Arrangements.lean#L301">Source · L301 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/2612.09956/">Fair splitting of necklaces with valued beads</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Data.Finset.Max</span><span class="ref muted">Mathlib.Order.Interval.Set.Defs</span><span class="ref muted">Mathlib.Tactic.Linarith</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/ValuedNecklaces.Gauss/">ValuedNecklaces.Gauss</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/dadcb347569c9120c4c18c455a4e9fd93c72d5b7">dadcb34</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

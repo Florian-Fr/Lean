@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SphericalRips.RipsLawDescE · TopComb</title>
+<meta name="description" content="Lean module SphericalRips.RipsLawDescE of the formalization of Rips complexes of spheres beyond the simplex scale, a package of new results. Descent in the balanced law spaces, III: the pairs (E_N, A_N) / S_N at two levels. Manuscript, proof of …">
+<link rel="canonical" href="https://topcomb.org/modules/SphericalRips.RipsLawDescE/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SphericalRips.RipsLawDescE">
+<meta property="og:description" content="Lean module SphericalRips.RipsLawDescE of the formalization of Rips complexes of spheres beyond the simplex scale, a package of new results. Descent in the balanced law spaces, III: the pairs (E_N, A_N) / S_N at two levels. Manuscript, proof of …">
+<meta property="og:url" content="https://topcomb.org/modules/SphericalRips.RipsLawDescE/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SphericalRips.RipsLawDescE">
+<meta name="twitter:description" content="Lean module SphericalRips.RipsLawDescE of the formalization of Rips complexes of spheres beyond the simplex scale, a package of new results. Descent in the balanced law spaces, III: the pairs (E_N, A_N) / S_N at two levels. Manuscript, proof of …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/SphericalRips/">SphericalRips</a><span aria-hidden="true">/</span><span class="here" aria-current="page">RipsLawDescE</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Rips complexes of spheres beyond the simplex scale &nbsp; / &nbsp; Module</span>
+<h1>Descent in the balanced law spaces, III: the pairs <code>(E_N, A_N) / S_N</code> at two levels</h1>
+
+<p>Manuscript, proof of Proposition <code>prop:descent</code>, *Weights* and the first half of *Quotients and the support filtration*. An <code>S_N</code>-equivariant descent deformation of the labeled tuples (<code>LabDescent</code>: a deformation of a set <code>K</code> of <code>N</code>-tuples at closed pair bound <code>-α'</code> into the pair bound <code>-α</code>, never decreasing the pair bound <code>-α</code>) moves the weights of a point of <code>E_N</code> by the balancing tilt (<code>tiltTransport</code> of <code>RipsLawTransport</code>). This gives explicit homotopy-equivalence data (<code>HEquivData</code>) for…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import SphericalRips.RipsLawDescE</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-59cdf0987480c061">
+<h3><a href="#d-59cdf0987480c061">SphericalRips.Law.HEquivData</a></h3>
+<p>A map <code>i : X → Y</code> with a homotopy inverse <code>r</code> and explicit homotopies <code>HX : id ≃ r ∘ i</code>, <code>HY : id ≃ i ∘ r</code>.</p><pre class="source" tabindex="0"><code>structure HEquivData (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y] where
+   
+  i : C(X, Y)
+   
+  r : C(Y, X)
+   
+  HX : C(unitInterval × X, X)
+   
+  HY : C(unitInterval × Y, Y)
+  HX0 : ∀ x, HX (0, x) = x
+  HX1 : ∀ x, HX (1, x) = r (i x)
+  HY0 : ∀ y, HY (0, y) = y
+  HY1 : ∀ y, HY (1, y) = i (r y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8cade56f260c6439">
+<h3><a href="#d-8cade56f260c6439">SphericalRips.Law.HEquivData.rev</a></h3>
+<p>Time reversal of a map on <code>I × X</code>.</p><pre class="source" tabindex="0"><code>def rev {Z : Type*} [TopologicalSpace Z] (H : C(unitInterval × X, Z)) :
+    C(unitInterval × X, Z) :=
+  H.comp ⟨fun q =&gt; (unitInterval.symm q.1, q.2),
+    (unitInterval.continuous_symm.comp continuous_fst).prodMk continuous_snd⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-80aa714dfab689b4">
+<h3><a href="#d-80aa714dfab689b4">SphericalRips.Law.HEquivData.toHomotopyEquiv</a></h3>
+<p>The homotopy equivalence with <code>toFun = i</code>.</p><pre class="source" tabindex="0"><code>def toHomotopyEquiv : ContinuousMap.HomotopyEquiv X Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d19e255d522843fa">
+<h3><a href="#d-d19e255d522843fa">SphericalRips.Law.HEquivData.toHomotopyEquiv_toFun</a></h3>
+<pre class="source" tabindex="0"><code>theorem toHomotopyEquiv_toFun : D.toHomotopyEquiv.toFun = D.i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8ae6b0a4e016f47f">
+<h3><a href="#d-8ae6b0a4e016f47f">SphericalRips.Law.HEquivData.restrict</a></h3>
+<p>Restriction of homotopy-equivalence data to subsets preserved by all maps and homotopies.</p><pre class="source" tabindex="0"><code>def restrict (A : Set X) (B : Set Y) (hi : ∀ x ∈ A, D.i x ∈ B) (hr : ∀ y ∈ B, D.r y ∈ A)
+    (hX : ∀ t, ∀ x ∈ A, D.HX (t, x) ∈ A) (hY : ∀ t, ∀ y ∈ B, D.HY (t, y) ∈ B) :
+    HEquivData A B where
+  i := ⟨fun x =&gt; ⟨D.i x, hi x x.2⟩, (D.i.continuous.comp continuous_subtype_val).subtype_mk _⟩
+  r := ⟨fun y =&gt; ⟨D.r y, hr y y.2⟩, (D.r.continuous.comp continuous_subtype_val).subtype_mk _⟩
+  HX := ⟨fun q =&gt; ⟨D.HX (q.1, q.2), hX q.1 q.2 q.2.2⟩,
+    (D.HX.continuous.comp (continuous_fst.prodMk
+      (continuous_subtype_val.comp continuous_snd))).subtype_mk _⟩
+  HY := ⟨fun q =&gt; ⟨D.HY (q.1, q.2), hY q.1 q.2 q.2.2⟩,
+    (D.HY.continuous.comp (continuous_fst.prodMk
+      (continuous_subtype_val.comp continuous_snd))).subtype_mk _⟩
+  HX0 x := Subtype.ext (D.HX0 x)
+  HX1 x := Subtype.ext (D.HX1 x)
+  HY0 y := Subtype.ext (D.HY0 y)
+  HY1 y := Subtype.ext (D.HY1 y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L86">Source · L86 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-345f1ad482b46c52">
+<h3><a href="#d-345f1ad482b46c52">SphericalRips.Law.HEquivData.restrict_i_coe</a></h3>
+<pre class="source" tabindex="0"><code>theorem restrict_i_coe (A : Set X) (B : Set Y) (hi : ∀ x ∈ A, D.i x ∈ B)
+    (hr : ∀ y ∈ B, D.r y ∈ A) (hX : ∀ t, ∀ x ∈ A, D.HX (t, x) ∈ A)
+    (hY : ∀ t, ∀ y ∈ B, D.HY (t, y) ∈ B) (x : A) :
+    ((D.restrict A B hi hr hX hY).i x : Y) = D.i x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L102">Source · L102 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4bc269b8071cc7fb">
+<h3><a href="#d-4bc269b8071cc7fb">SphericalRips.Law.orbitRel_map</a></h3>
+<pre class="source" tabindex="0"><code>theorem orbitRel_map {f : X → Y} (hf : ∀ (g : G) x, f (g • x) = g • f x) {a b : X}
+    (hab : MulAction.orbitRel G X a b) : MulAction.orbitRel G Y (f a) (f b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L118">Source · L118 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b6954efbb8a66c5f">
+<h3><a href="#d-b6954efbb8a66c5f">SphericalRips.Law.orbitMap</a></h3>
+<p>An equivariant map descends to the orbit spaces.</p><pre class="source" tabindex="0"><code>def orbitMap (f : C(X, Y)) (hf : ∀ (g : G) x, f (g • x) = g • f x) :
+    C(MulAction.orbitRel.Quotient G X, MulAction.orbitRel.Quotient G Y) :=
+  ⟨Quotient.map f fun _ _ hab =&gt; orbitRel_map hf hab,
+    (MulAction.isOpenQuotientMap_quotientMk).isQuotientMap.continuous_iff.mpr
+      (continuous_quot_mk.comp f.continuous)⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L124">Source · L124 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f5a27d8c1b1a6945">
+<h3><a href="#d-f5a27d8c1b1a6945">SphericalRips.Law.orbitMap_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem orbitMap_mk (f : C(X, Y)) (hf : ∀ (g : G) x, f (g • x) = g • f x) (x : X) :
+    orbitMap f hf (Quotient.mk _ x) = Quotient.mk _ (f x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L131">Source · L131 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1b5902cab8334846">
+<h3><a href="#d-1b5902cab8334846">SphericalRips.Law.orbitHom</a></h3>
+<p>An equivariant homotopy descends to the orbit spaces.</p><pre class="source" tabindex="0"><code>def orbitHom (H : C(unitInterval × X, Y)) (hH : ∀ (g : G) t x, H (t, g • x) = g • H (t, x)) :
+    C(unitInterval × MulAction.orbitRel.Quotient G X, MulAction.orbitRel.Quotient G Y) :=
+  ⟨fun q =&gt; Quotient.map (fun x =&gt; H (q.1, x)) (fun _ _ hab =&gt;
+    orbitRel_map (f := fun x =&gt; H (q.1, x)) (fun g x =&gt; hH g q.1 x) hab) q.2,
+    (MulAction.isOpenQuotientMap_quotientMk).isQuotientMap.continuous_lift_prod_right
+      (continuous_quot_mk.comp H.continuous)⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L135">Source · L135 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cfd295e838280565">
+<h3><a href="#d-cfd295e838280565">SphericalRips.Law.orbitHom_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem orbitHom_mk (H : C(unitInterval × X, Y))
+    (hH : ∀ (g : G) t x, H (t, g • x) = g • H (t, x)) (t : unitInterval) (x : X) :
+    orbitHom H hH (t, Quotient.mk _ x) = Quotient.mk _ (H (t, x))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L143">Source · L143 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-838681801df4d3f7">
+<h3><a href="#d-838681801df4d3f7">SphericalRips.Law.HEquivData.quot</a></h3>
+<p>Descent of equivariant homotopy-equivalence data to the orbit spaces.</p><pre class="source" tabindex="0"><code>def quot (hi : ∀ (g : G) x, D.i (g • x) = g • D.i x) (hr : ∀ (g : G) y, D.r (g • y) = g • D.r y)
+    (hX : ∀ (g : G) t x, D.HX (t, g • x) = g • D.HX (t, x))
+    (hY : ∀ (g : G) t y, D.HY (t, g • y) = g • D.HY (t, y)) :
+    HEquivData (MulAction.orbitRel.Quotient G X) (MulAction.orbitRel.Quotient G Y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L152">Source · L152 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a122f8b77577c02b">
+<h3><a href="#d-a122f8b77577c02b">SphericalRips.Law.HEquivData.quotRestrict</a></h3>
+<p>The descended data restricted to the images of invariant subsets preserved by all maps and homotopies.</p><pre class="source" tabindex="0"><code>def quotRestrict (hi : ∀ (g : G) x, D.i (g • x) = g • D.i x)
+    (hr : ∀ (g : G) y, D.r (g • y) = g • D.r y)
+    (hX : ∀ (g : G) t x, D.HX (t, g • x) = g • D.HX (t, x))
+    (hY : ∀ (g : G) t y, D.HY (t, g • y) = g • D.HY (t, y)) (A : Set X) (B : Set Y)
+    (hiA : ∀ x ∈ A, D.i x ∈ B) (hrB : ∀ y ∈ B, D.r y ∈ A)
+    (hXA : ∀ t, ∀ x ∈ A, D.HX (t, x) ∈ A) (hYB : ∀ t, ∀ y ∈ B, D.HY (t, y) ∈ B) :
+    HEquivData (Quotient.mk (MulAction.orbitRel G X) &#39;&#39; A)
+      (Quotient.mk (MulAction.orbitRel G Y) &#39;&#39; B) :=
+  (D.quot hi hr hX hY).restrict _ _
+    (by rintro _ ⟨x, hx, rfl⟩; exact ⟨D.i x, hiA x hx, rfl⟩)
+    (by rintro _ ⟨y, hy, rfl⟩; exact ⟨D.r y, hrB y hy, rfl⟩)
+    (by rintro t _ ⟨x, hx, rfl⟩; exact ⟨D.HX (t, x), hXA t x hx, rfl⟩)
+    (by rintro t _ ⟨y, hy, rfl⟩; exact ⟨D.HY (t, y), hYB t y hy, rfl⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L175">Source · L175 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a69b759eabb0f3bf">
+<h3><a href="#d-a69b759eabb0f3bf">SphericalRips.Law.LabDescent</a></h3>
+<p>An <code>S_N</code>-equivariant descent deformation of labeled tuples from the closed pair bound <code>-α'</code> to <code>-α</code>: a deformation <code>H</code> of a set <code>K</code> of <code>N</code>-tuples containing the tuples of every point of <code>E_N(α')</code>, with <code>K</code> inside the band at <code>-α'</code> and satisfying <code>C</code>, starting at the identity, ending at pair bound <code>-α</code>, never breaking the pair bound <code>-α</code>, and commuting with relabeling (manuscript, proof of Proposition <code>prop:descent</code>, *A descending flow*; built from <code>exists_descentOn</code> in <code>RipsLawDesc</code>).</p><pre class="source" tabindex="0"><code>structure LabDescent (m N : ℕ) (α α&#39; : ℝ) (C : Finset (Eu m) → Prop) where
+   
+  K : Set (Fin N → Eu m)
+   
+  H : C(unitInterval × K, K)
+  mem : ∀ z : BalLab m N α&#39; C, z.1.1 ∈ K
+  band : ∀ x ∈ K, x ∈ bandTup m (Fin N) α&#39;
+  cond : ∀ x ∈ K, C (univ.image x)
+  zero : ∀ x, H (0, x) = x
+  one : ∀ x, (H (1, x)).1 ∈ bandTup m (Fin N) α
+  pairBound : ∀ s x, PairBound x.1 α → PairBound (H (s, x)).1 α
+  equivariant : ∀ s x (τ : Equiv.Perm (Fin N)) (hx : (fun i =&gt; x.1 (τ i)) ∈ K),
+    (H (s, ⟨_, hx⟩)).1 = fun i =&gt; (H (s, x)).1 (τ i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L201">Source · L201 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dda779f9a484a56d">
+<h3><a href="#d-dda779f9a484a56d">SphericalRips.Law.LabDescent.balLabMono_refl</a></h3>
+<pre class="source" tabindex="0"><code>theorem balLabMono_refl (z : BalLab m N α C) : balLabMono (le_refl α) z = z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L219">Source · L219 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7092e1242e1c143e">
+<h3><a href="#d-7092e1242e1c143e">SphericalRips.Law.LabDescent.H_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem H_smul (s : unitInterval) (z : BalLab m N α&#39; C) (ρ : Equiv.Perm (Fin N)) :
+    (D.H (s, ⟨(ρ • z).1.1, D.mem _⟩)).1 = (D.H (s, ⟨z.1.1, D.mem z⟩)).1 ∘ ρ.symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L221">Source · L221 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-db969dbbc72bcae7">
+<h3><a href="#d-db969dbbc72bcae7">SphericalRips.Law.LabDescent.toK</a></h3>
+<p>The tuple of a point of <code>E_N(α')</code>, as a point of <code>K</code>.</p><pre class="source" tabindex="0"><code>def toK : C(BalLab m N α&#39; C, D.K) :=
+  ⟨fun z =&gt; ⟨z.1.1, D.mem z⟩, (continuous_fst.comp continuous_subtype_val).subtype_mk _⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L229">Source · L229 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e7aa10b864baf721">
+<h3><a href="#d-e7aa10b864baf721">SphericalRips.Law.LabDescent.γb</a></h3>
+<p>The tuple family at the upper level.</p><pre class="source" tabindex="0"><code>def γb : C(unitInterval × BalLab m N α&#39; C, Fin N → Eu m) :=
+  (⟨Subtype.val, continuous_subtype_val⟩ : C(D.K, Fin N → Eu m)).comp
+    (D.H.comp (ContinuousMap.prodMap (ContinuousMap.id unitInterval) D.toK))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L233">Source · L233 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9c037ee0decbb4ff">
+<h3><a href="#d-9c037ee0decbb4ff">SphericalRips.Law.LabDescent.γb_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem γb_apply (q : unitInterval × BalLab m N α&#39; C) :
+    D.γb q = (D.H (q.1, ⟨q.2.1.1, D.mem q.2⟩)).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L237">Source · L237 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4de87efe984aab55">
+<h3><a href="#d-4de87efe984aab55">SphericalRips.Law.LabDescent.tdb</a></h3>
+<p>The transport data at the upper level <code>-α'</code>.</p><pre class="source" tabindex="0"><code>def tdb : TransportData m N α&#39; α&#39; C unitInterval where
+  γ := D.γb
+  t₀ := 0
+  base z := by rw [γb_apply, D.zero]
+  band q := by rw [γb_apply]; exact D.band _ (D.H _).2
+  cond q := by rw [γb_apply]; exact D.cond _ (D.H _).2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L241">Source · L241 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-57b83a68ffd99b74">
+<h3><a href="#d-57b83a68ffd99b74">SphericalRips.Law.LabDescent.γa</a></h3>
+<p>The tuple family at the lower level.</p><pre class="source" tabindex="0"><code>def γa : C(unitInterval × BalLab m N α C, Fin N → Eu m) :=
+  D.γb.comp ⟨fun q =&gt; (q.1, balLabMono h q.2), continuous_fst.prodMk
+    ((balLabMono h).continuous.comp continuous_snd)⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L251">Source · L251 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-86ecf25623eea4df">
+<h3><a href="#d-86ecf25623eea4df">SphericalRips.Law.LabDescent.γa_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem γa_apply (q : unitInterval × BalLab m N α C) :
+    D.γa h q = (D.H (q.1, ⟨q.2.1.1, D.mem (balLabMono h q.2)⟩)).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L255">Source · L255 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6cc60055e4422d5d">
+<h3><a href="#d-6cc60055e4422d5d">SphericalRips.Law.LabDescent.tda</a></h3>
+<p>The transport data at the lower level <code>-α</code>.</p><pre class="source" tabindex="0"><code>def tda : TransportData m N α α C unitInterval where
+  γ := D.γa h
+  t₀ := 0
+  base z := by rw [γa_apply, D.zero]
+  band q := by
+    rw [γa_apply]
+    exact ⟨(D.band _ (D.H _).2).1, D.pairBound q.1 ⟨q.2.1.1, D.mem (balLabMono h q.2)⟩
+      q.2.2.1.2⟩
+  cond q := by rw [γa_apply]; exact D.cond _ (D.H _).2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L259">Source · L259 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e97ff425c138f833">
+<h3><a href="#d-e97ff425c138f833">SphericalRips.Law.LabDescent.tdb_γ</a></h3>
+<pre class="source" tabindex="0"><code>theorem tdb_γ : D.tdb.γ = D.γb</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L269">Source · L269 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bf581e71efa67603">
+<h3><a href="#d-bf581e71efa67603">SphericalRips.Law.LabDescent.ret_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem ret_mem (hα&#39; : BandParam m α&#39;) (z : BalLab m N α&#39; C) :
+    (tiltTransport D.tdb hα&#39; (1, z)).1 ∈ balLab m N α C</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L271">Source · L271 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4bc986a67a8c1854">
+<h3><a href="#d-4bc986a67a8c1854">SphericalRips.Law.LabDescent.ret</a></h3>
+<p>The time-one transport, landing at the lower level: the homotopy inverse.</p><pre class="source" tabindex="0"><code>def ret (hα&#39; : BandParam m α&#39;) : C(BalLab m N α&#39; C, BalLab m N α C) :=
+  ⟨fun z =&gt; ⟨(tiltTransport D.tdb hα&#39; (1, z)).1, D.ret_mem hα&#39; z⟩,
+    (continuous_subtype_val.comp ((tiltTransport D.tdb hα&#39;).continuous.comp
+      (continuous_const.prodMk continuous_id))).subtype_mk _⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L278">Source · L278 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-274343a425274017">
+<h3><a href="#d-274343a425274017">SphericalRips.Law.LabDescent.ret_coe</a></h3>
+<pre class="source" tabindex="0"><code>theorem ret_coe (hα&#39; : BandParam m α&#39;) (z : BalLab m N α&#39; C) :
+    ((D.ret hα&#39; z : BalLab m N α C) : (Fin N → Eu m) × (Fin N → ℝ)) =
+      (tiltTransport D.tdb hα&#39; (1, z)).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L283">Source · L283 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-261c08e5d73c0e07">
+<h3><a href="#d-261c08e5d73c0e07">SphericalRips.Law.LabDescent.mono_coe</a></h3>
+<pre class="source" tabindex="0"><code>theorem mono_coe (z : BalLab m N α C) :
+    ((balLabMono h z : BalLab m N α&#39; C) : (Fin N → Eu m) × (Fin N → ℝ)) = z.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L287">Source · L287 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6eabf882391994e9">
+<h3><a href="#d-6eabf882391994e9">SphericalRips.Law.LabDescent.heData</a></h3>
+<p>The equivariant homotopy-equivalence data for <code>E_N(α) ↪ E_N(α')</code> (manuscript, proof of Proposition <code>prop:descent</code>, *Weights*).</p><pre class="source" tabindex="0"><code>def heData (hα : BandParam m α) (hα&#39; : BandParam m α&#39;) :
+    HEquivData (BalLab m N α C) (BalLab m N α&#39; C) where
+  i := balLabMono h
+  r := D.ret hα&#39;
+  HX := tiltTransport (D.tda h) hα
+  HY := tiltTransport D.tdb hα&#39;
+  HX0 z := transport_base (D.tda h) hα le_rfl z
+  HX1 z := Subtype.ext (by
+    rw [ret_coe]
+    rfl)
+  HY0 z := transport_base D.tdb hα&#39; le_rfl z
+  HY1 z := Subtype.ext (by
+    rw [mono_coe, ret_coe])</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L292">Source · L292 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-00d8ae1a99636074">
+<h3><a href="#d-00d8ae1a99636074">SphericalRips.Law.LabDescent.heData_i</a></h3>
+<pre class="source" tabindex="0"><code>theorem heData_i (hα : BandParam m α) (hα&#39; : BandParam m α&#39;) :
+    (D.heData h hα hα&#39;).i = balLabMono h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L306">Source · L306 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ab743f2b0cc51dcf">
+<h3><a href="#d-ab743f2b0cc51dcf">SphericalRips.Law.LabDescent.γb_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem γb_smul (ρ : Equiv.Perm (Fin N)) (t : unitInterval) (z : BalLab m N α&#39; C) :
+    D.γb (t, ρ • z) = D.γb (t, z) ∘ ρ.symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L309">Source · L309 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-968ae8c07c9a6725">
+<h3><a href="#d-968ae8c07c9a6725">SphericalRips.Law.LabDescent.tdb_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem tdb_smul (hα&#39; : BandParam m α&#39;) (ρ : Equiv.Perm (Fin N)) (t : unitInterval)
+    (z : BalLab m N α&#39; C) :
+    tiltTransport D.tdb hα&#39; (t, ρ • z) = ρ • tiltTransport D.tdb hα&#39; (t, z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L312">Source · L312 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-680a6800d9e8e3c0">
+<h3><a href="#d-680a6800d9e8e3c0">SphericalRips.Law.LabDescent.tda_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem tda_smul (hα : BandParam m α) (ρ : Equiv.Perm (Fin N)) (t : unitInterval)
+    (z : BalLab m N α C) :
+    tiltTransport (D.tda h) hα (t, ρ • z) = ρ • tiltTransport (D.tda h) hα (t, z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L317">Source · L317 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-40f05d9d5910aad8">
+<h3><a href="#d-40f05d9d5910aad8">SphericalRips.Law.LabDescent.ret_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem ret_smul (hα&#39; : BandParam m α&#39;) (ρ : Equiv.Perm (Fin N)) (z : BalLab m N α&#39; C) :
+    D.ret hα&#39; (ρ • z) = ρ • D.ret hα&#39; z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L322">Source · L322 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-558f4aa67a07d17b">
+<h3><a href="#d-558f4aa67a07d17b">SphericalRips.Law.LabDescent.ret_mem_zeroStr_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem ret_mem_zeroStr_iff (hα&#39; : BandParam m α&#39;) (z : BalLab m N α&#39; C) :
+    D.ret hα&#39; z ∈ zeroStr m N α C ↔ z ∈ zeroStr m N α&#39; C</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L327">Source · L327 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4c0aa24dcb0bca6a">
+<h3><a href="#d-4c0aa24dcb0bca6a">SphericalRips.Law.LabDescent.heDataQ</a></h3>
+<p><code>E_N(α)/S_N ↪ E_N(α')/S_N</code> is a homotopy equivalence (with the explicit data).</p><pre class="source" tabindex="0"><code>def heDataQ (hα : BandParam m α) (hα&#39; : BandParam m α&#39;) :
+    HEquivData (BalLabQ m N α C) (BalLabQ m N α&#39; C) :=
+  (D.heData h hα hα&#39;).quot (fun ρ z =&gt; balLabMono_smul h ρ z) (D.ret_smul hα&#39;)
+    (fun ρ t z =&gt; D.tda_smul h hα ρ t z) (fun ρ t z =&gt; D.tdb_smul hα&#39; ρ t z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L334">Source · L334 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a978337667a23165">
+<h3><a href="#d-a978337667a23165">SphericalRips.Law.LabDescent.heDataQ_i</a></h3>
+<pre class="source" tabindex="0"><code>theorem heDataQ_i (hα : BandParam m α) (hα&#39; : BandParam m α&#39;) :
+    (D.heDataQ h hα hα&#39;).i = BalLabQ.mono h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L339">Source · L339 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6de49658ad78706a">
+<h3><a href="#d-6de49658ad78706a">SphericalRips.Law.LabDescent.heDataZeroQ</a></h3>
+<p>The data restricted to the zero strata <code>A_N(α)/S_N ↪ A_N(α')/S_N</code>.</p><pre class="source" tabindex="0"><code>def heDataZeroQ (hα : BandParam m α) (hα&#39; : BandParam m α&#39;) :
+    HEquivData (zeroStrQ m N α C) (zeroStrQ m N α&#39; C) :=
+  (D.heData h hα hα&#39;).quotRestrict (fun ρ z =&gt; balLabMono_smul h ρ z) (D.ret_smul hα&#39;)
+    (fun ρ t z =&gt; D.tda_smul h hα ρ t z) (fun ρ t z =&gt; D.tdb_smul hα&#39; ρ t z)
+    (zeroStr m N α C) (zeroStr m N α&#39; C) (fun _ hz =&gt; hz)
+    (fun z hz =&gt; (D.ret_mem_zeroStr_iff hα&#39; z).mpr hz)
+    (fun t z hz =&gt; (transport_mem_zeroStr_iff (D.tda h) hα (t, z)).mpr hz)
+    (fun t z hz =&gt; (transport_mem_zeroStr_iff D.tdb hα&#39; (t, z)).mpr hz)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L343">Source · L343 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9f7de463f79abc9e">
+<h3><a href="#d-9f7de463f79abc9e">SphericalRips.Law.LabDescent.heDataZeroQ_i</a></h3>
+<pre class="source" tabindex="0"><code>theorem heDataZeroQ_i (hα : BandParam m α) (hα&#39; : BandParam m α&#39;)
+    (a : zeroStrQ m N α C) :
+    ((D.heDataZeroQ h hα hα&#39;).i a : BalLabQ m N α&#39; C) = BalLabQ.mono h a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L352">Source · L352 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-230dfe870ba8a952">
+<h3><a href="#d-230dfe870ba8a952">SphericalRips.Law.LabDescent.homotopyEquivQ</a></h3>
+<p><code>E_N(α)/S_N ↪ E_N(α')/S_N</code> is a homotopy equivalence.</p><pre class="source" tabindex="0"><code>def homotopyEquivQ (hα : BandParam m α) (hα&#39; : BandParam m α&#39;) :
+    ContinuousMap.HomotopyEquiv (BalLabQ m N α C) (BalLabQ m N α&#39; C) :=
+  (D.heDataQ h hα hα&#39;).toHomotopyEquiv</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L357">Source · L357 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/Audit.lean#L2419">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-385ba04180899d13">
+<h3><a href="#d-385ba04180899d13">SphericalRips.Law.LabDescent.homotopyEquivQ_toFun</a></h3>
+<pre class="source" tabindex="0"><code>theorem homotopyEquivQ_toFun (hα : BandParam m α) (hα&#39; : BandParam m α&#39;) :
+    (D.homotopyEquivQ h hα hα&#39;).toFun = BalLabQ.mono h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L361">Source · L361 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-47d15e92fbad02ab">
+<h3><a href="#d-47d15e92fbad02ab">SphericalRips.Law.LabDescent.homotopyEquivZeroQ</a></h3>
+<p><code>A_N(α)/S_N ↪ A_N(α')/S_N</code> is a homotopy equivalence.</p><pre class="source" tabindex="0"><code>def homotopyEquivZeroQ (hα : BandParam m α) (hα&#39; : BandParam m α&#39;) :
+    ContinuousMap.HomotopyEquiv (zeroStrQ m N α C) (zeroStrQ m N α&#39; C) :=
+  (D.heDataZeroQ h hα hα&#39;).toHomotopyEquiv</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L365">Source · L365 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/Audit.lean#L2425">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-59ebe0e7152a1d13">
+<h3><a href="#d-59ebe0e7152a1d13">SphericalRips.Law.LabDescent.homotopyEquivZeroQ_toFun</a></h3>
+<pre class="source" tabindex="0"><code>theorem homotopyEquivZeroQ_toFun (hα : BandParam m α) (hα&#39; : BandParam m α&#39;)
+    (a : zeroStrQ m N α C) :
+    (D.homotopyEquivZeroQ h hα hα&#39;).toFun a = ⟨BalLabQ.mono h a, BalLabQ.mono_mapsTo h a.2⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsLawDescE.lean#L369">Source · L369 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/spherical-rips/">Vietoris-Rips complexes of spheres beyond the simplex scale</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/SphericalRips.RipsLawPush/">SphericalRips.RipsLawPush</a><a class="ref" href="../../modules/SphericalRips.RipsLawTransport/">SphericalRips.RipsLawTransport</a><a class="ref" href="../../modules/SphericalRips.RipsLawDescStep/">SphericalRips.RipsLawDescStep</a><a class="ref" href="../../modules/SphericalRips.RipsMWDescent/">SphericalRips.RipsMWDescent</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/SphericalRips.RipsLawDesc/">SphericalRips.RipsLawDesc</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/dadcb347569c9120c4c18c455a4e9fd93c72d5b7">dadcb34</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

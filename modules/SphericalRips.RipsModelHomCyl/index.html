@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SphericalRips.RipsModelHomCyl · TopComb</title>
+<meta name="description" content="Lean module SphericalRips.RipsModelHomCyl of the formalization of Rips complexes of spheres beyond the simplex scale, a package of new results. The double mapping cylinder and its Mayer–Vietoris cover. For maps f : A → M and g : A → Q the double …">
+<link rel="canonical" href="https://topcomb.org/modules/SphericalRips.RipsModelHomCyl/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SphericalRips.RipsModelHomCyl">
+<meta property="og:description" content="Lean module SphericalRips.RipsModelHomCyl of the formalization of Rips complexes of spheres beyond the simplex scale, a package of new results. The double mapping cylinder and its Mayer–Vietoris cover. For maps f : A → M and g : A → Q the double …">
+<meta property="og:url" content="https://topcomb.org/modules/SphericalRips.RipsModelHomCyl/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SphericalRips.RipsModelHomCyl">
+<meta name="twitter:description" content="Lean module SphericalRips.RipsModelHomCyl of the formalization of Rips complexes of spheres beyond the simplex scale, a package of new results. The double mapping cylinder and its Mayer–Vietoris cover. For maps f : A → M and g : A → Q the double …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/SphericalRips/">SphericalRips</a><span aria-hidden="true">/</span><span class="here" aria-current="page">RipsModelHomCyl</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Rips complexes of spheres beyond the simplex scale &nbsp; / &nbsp; Module</span>
+<h1>The double mapping cylinder and its Mayer–Vietoris cover</h1>
+
+<p>For maps <code>f : A → M</code> and <code>g : A → Q</code> the double mapping cylinder (the homotopy pushout <code>M ∪^h_A Q</code> of the manuscript, Section <code>sec:marked</code>) is the quotient</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import SphericalRips.RipsModelHomCyl</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-2b9754f9a5f10123">
+<h3><a href="#d-2b9754f9a5f10123">SphericalRips.ModelHom.DPre</a></h3>
+<p>The disjoint union <code>M ⊔ A × [0, 1] ⊔ Q</code>.</p><pre class="source" tabindex="0"><code>abbrev DPre (A M Q : Type) : Type := M ⊕ (A × I) ⊕ Q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L30">Source · L30 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9b944b7ea5b12105">
+<h3><a href="#d-9b944b7ea5b12105">SphericalRips.ModelHom.DRel</a></h3>
+<p>The gluing relation of the double mapping cylinder.</p><pre class="source" tabindex="0"><code>inductive DRel (f : A → M) (g : A → Q) : DPre A M Q → DPre A M Q → Prop
+  | left (a : A) : DRel f g (Sum.inr (Sum.inl (a, 0))) (Sum.inl (f a))
+  | right (a : A) : DRel f g (Sum.inr (Sum.inl (a, 1))) (Sum.inr (Sum.inr (g a)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ee35fd6165a86286">
+<h3><a href="#d-ee35fd6165a86286">SphericalRips.ModelHom.DMC</a></h3>
+<p>The double mapping cylinder <code>M ∪^h_A Q</code> of <code>M ←f A →g Q</code>.</p><pre class="source" tabindex="0"><code>def DMC (f : C(A, M)) (g : C(A, Q)) : Type := Quot (DRel f g)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-57b4fe45e8151612">
+<h3><a href="#d-57b4fe45e8151612">SphericalRips.ModelHom.DMC.π</a></h3>
+<p>The quotient map.</p><pre class="source" tabindex="0"><code>def π : DPre A M Q → DMC f g := Quot.mk _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3242ad23c3629c4e">
+<h3><a href="#d-3242ad23c3629c4e">SphericalRips.ModelHom.DMC.continuous_π</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_π : Continuous (π f g)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b0d423d5622eeeb6">
+<h3><a href="#d-b0d423d5622eeeb6">SphericalRips.ModelHom.DMC.isQuotientMap_π</a></h3>
+<pre class="source" tabindex="0"><code>theorem isQuotientMap_π : IsQuotientMap (π f g)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4dcac18a345658c6">
+<h3><a href="#d-4dcac18a345658c6">SphericalRips.ModelHom.DMC.ofM</a></h3>
+<p>The point of <code>M</code>.</p><pre class="source" tabindex="0"><code>def ofM (m : M) : DMC f g := π f g (Sum.inl m)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c1f146179a6381e4">
+<h3><a href="#d-c1f146179a6381e4">SphericalRips.ModelHom.DMC.ofA</a></h3>
+<p>The point <code>(a, t)</code> of the cylinder.</p><pre class="source" tabindex="0"><code>def ofA (a : A) (t : I) : DMC f g := π f g (Sum.inr (Sum.inl (a, t)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3b1cc0b6c5ac8bde">
+<h3><a href="#d-3b1cc0b6c5ac8bde">SphericalRips.ModelHom.DMC.ofQ</a></h3>
+<p>The point of <code>Q</code>.</p><pre class="source" tabindex="0"><code>def ofQ (q : Q) : DMC f g := π f g (Sum.inr (Sum.inr q))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L60">Source · L60 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f165653d7fd22ec9">
+<h3><a href="#d-f165653d7fd22ec9">SphericalRips.ModelHom.DMC.ofA_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem ofA_zero (a : A) : ofA (f := f) (g := g) a 0 = ofM (f a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-79cc9c83116f9eea">
+<h3><a href="#d-79cc9c83116f9eea">SphericalRips.ModelHom.DMC.ofA_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem ofA_one (a : A) : ofA (f := f) (g := g) a 1 = ofQ (g a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L63">Source · L63 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ffa13f3aa15d6449">
+<h3><a href="#d-ffa13f3aa15d6449">SphericalRips.ModelHom.DMC.levelPre</a></h3>
+<p>The height on the disjoint union.</p><pre class="source" tabindex="0"><code>def levelPre : DPre A M Q → ℝ := Sum.elim (fun _ ↦ 0) (Sum.elim (fun p ↦ (p.2 : ℝ)) fun _ ↦ 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-322fe0765fe0ff83">
+<h3><a href="#d-322fe0765fe0ff83">SphericalRips.ModelHom.DMC.continuous_levelPre</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_levelPre : Continuous (levelPre (A := A) (M := M) (Q := Q))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-01ff6c6b6ca4f502">
+<h3><a href="#d-01ff6c6b6ca4f502">SphericalRips.ModelHom.DMC.level</a></h3>
+<p>The height <code>level : DMC f g → [0, 1]</code>.</p><pre class="source" tabindex="0"><code>def level : DMC f g → ℝ := Quot.lift levelPre (by
+  rintro _ _ (⟨a⟩ | ⟨a⟩) &lt;;&gt; simp [levelPre])</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L75">Source · L75 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1b250d8a151cb4c4">
+<h3><a href="#d-1b250d8a151cb4c4">SphericalRips.ModelHom.DMC.level_π</a></h3>
+<pre class="source" tabindex="0"><code>theorem level_π (p : DPre A M Q) : level f g (π f g p) = levelPre p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L78">Source · L78 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6bedc92c1e4ef57b">
+<h3><a href="#d-6bedc92c1e4ef57b">SphericalRips.ModelHom.DMC.continuous_level</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_level : Continuous (level f g)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2214d0ed73793c33">
+<h3><a href="#d-2214d0ed73793c33">SphericalRips.ModelHom.DMC.U</a></h3>
+<p>The open set <code>{level &lt; 2/3}</code>, which retracts onto <code>M</code>.</p><pre class="source" tabindex="0"><code>def U : Set (DMC f g) := {w | level f g w &lt; 2 / 3}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a16e2b93d67568d2">
+<h3><a href="#d-a16e2b93d67568d2">SphericalRips.ModelHom.DMC.V</a></h3>
+<p>The open set <code>{level &gt; 1/3}</code>, which retracts onto <code>Q</code>.</p><pre class="source" tabindex="0"><code>def V : Set (DMC f g) := {w | 1 / 3 &lt; level f g w}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b6368e499195e1eb">
+<h3><a href="#d-b6368e499195e1eb">SphericalRips.ModelHom.DMC.isOpen_U</a></h3>
+<pre class="source" tabindex="0"><code>theorem isOpen_U : IsOpen (U f g)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L89">Source · L89 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7366296a7e62e84e">
+<h3><a href="#d-7366296a7e62e84e">SphericalRips.ModelHom.DMC.isOpen_V</a></h3>
+<pre class="source" tabindex="0"><code>theorem isOpen_V : IsOpen (V f g)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L90">Source · L90 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b4cd9e90669c03e4">
+<h3><a href="#d-b4cd9e90669c03e4">SphericalRips.ModelHom.DMC.U_union_V</a></h3>
+<pre class="source" tabindex="0"><code>theorem U_union_V : U f g ∪ V f g = univ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L91">Source · L91 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4eb44b2edad09390">
+<h3><a href="#d-4eb44b2edad09390">SphericalRips.ModelHom.DMC.continuous_subtype_sum</a></h3>
+<p>A function on a subset of <code>X ⊕ Y</code> is continuous if its restrictions to the parts in <code>X</code> and in <code>Y</code> are.</p><pre class="source" tabindex="0"><code>theorem continuous_subtype_sum {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    [TopologicalSpace Z] {s : Set (X ⊕ Y)} {h : s → Z}
+    (h₁ : Continuous fun x : Sum.inl ⁻¹&#39; s ↦ h ⟨Sum.inl x.1, x.2⟩)
+    (h₂ : Continuous fun y : Sum.inr ⁻¹&#39; s ↦ h ⟨Sum.inr y.1, y.2⟩) : Continuous h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L101">Source · L101 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fbfe30e7878ca25a">
+<h3><a href="#d-fbfe30e7878ca25a">SphericalRips.ModelHom.DMC.retMOpt</a></h3>
+<p>The retraction of <code>U</code> to <code>M</code>, as a partial map on the double mapping cylinder.</p><pre class="source" tabindex="0"><code>def retMOpt : DMC f g → Option M := Quot.lift
+  (Sum.elim (fun m ↦ some m) (Sum.elim (fun p ↦ if (p.2 : ℝ) &lt; 2 / 3 then some (f p.1) else none)
+    fun _ ↦ none)) (by
+  rintro _ _ (⟨a⟩ | ⟨a⟩) &lt;;&gt; norm_num)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1b57cff22485f3ca">
+<h3><a href="#d-1b57cff22485f3ca">SphericalRips.ModelHom.DMC.retQOpt</a></h3>
+<p>The retraction of <code>V</code> to <code>Q</code>, as a partial map on the double mapping cylinder.</p><pre class="source" tabindex="0"><code>def retQOpt : DMC f g → Option Q := Quot.lift
+  (Sum.elim (fun _ ↦ none) (Sum.elim (fun p ↦ if 1 / 3 &lt; (p.2 : ℝ) then some (g p.1) else none)
+    fun q ↦ some q)) (by
+  rintro _ _ (⟨a⟩ | ⟨a⟩) &lt;;&gt; norm_num)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L123">Source · L123 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f48768c25fe860ff">
+<h3><a href="#d-f48768c25fe860ff">SphericalRips.ModelHom.DMC.retAOpt</a></h3>
+<p>The retraction of <code>U ∩ V</code> to <code>A</code>, as a partial map on the double mapping cylinder.</p><pre class="source" tabindex="0"><code>def retAOpt : DMC f g → Option A := Quot.lift
+  (Sum.elim (fun _ ↦ none)
+    (Sum.elim (fun p ↦ if 1 / 3 &lt; (p.2 : ℝ) ∧ (p.2 : ℝ) &lt; 2 / 3 then some p.1 else none)
+    fun _ ↦ none)) (by
+  rintro _ _ (⟨a⟩ | ⟨a⟩) &lt;;&gt; norm_num)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L130">Source · L130 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3ccf0ac87f0df930">
+<h3><a href="#d-3ccf0ac87f0df930">SphericalRips.ModelHom.DMC.isSome_retMOpt</a></h3>
+<pre class="source" tabindex="0"><code>theorem isSome_retMOpt (w : DMC f g) (hw : w ∈ U f g) : (retMOpt f g w).isSome</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L136">Source · L136 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b83d725e5af504b9">
+<h3><a href="#d-b83d725e5af504b9">SphericalRips.ModelHom.DMC.isSome_retQOpt</a></h3>
+<pre class="source" tabindex="0"><code>theorem isSome_retQOpt (w : DMC f g) (hw : w ∈ V f g) : (retQOpt f g w).isSome</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L146">Source · L146 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a1cae9fd126d7ad7">
+<h3><a href="#d-a1cae9fd126d7ad7">SphericalRips.ModelHom.DMC.isSome_retAOpt</a></h3>
+<pre class="source" tabindex="0"><code>theorem isSome_retAOpt (w : DMC f g) (hw : w ∈ U f g ∩ V f g) : (retAOpt f g w).isSome</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L158">Source · L158 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-66e40033aa5855d3">
+<h3><a href="#d-66e40033aa5855d3">SphericalRips.ModelHom.DMC.retMFun</a></h3>
+<p>The retraction <code>U → M</code>: <code>[m] ↦ m</code>, <code>[a, t] ↦ f a</code>.</p><pre class="source" tabindex="0"><code>def retMFun (w : U f g) : M := (retMOpt f g w.1).get (isSome_retMOpt w.1 w.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L174">Source · L174 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-65b84c43ce98a68f">
+<h3><a href="#d-65b84c43ce98a68f">SphericalRips.ModelHom.DMC.retQFun</a></h3>
+<p>The retraction <code>V → Q</code>: <code>[q] ↦ q</code>, <code>[a, t] ↦ g a</code>.</p><pre class="source" tabindex="0"><code>def retQFun (w : V f g) : Q := (retQOpt f g w.1).get (isSome_retQOpt w.1 w.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L177">Source · L177 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-43616ad59e0d581e">
+<h3><a href="#d-43616ad59e0d581e">SphericalRips.ModelHom.DMC.retAFun</a></h3>
+<p>The retraction <code>U ∩ V → A</code>: <code>[a, t] ↦ a</code>.</p><pre class="source" tabindex="0"><code>def retAFun (w : (U f g ∩ V f g : Set (DMC f g))) : A :=
+  (retAOpt f g w.1).get (isSome_retAOpt w.1 w.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L180">Source · L180 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f7819bc9aff5d59f">
+<h3><a href="#d-f7819bc9aff5d59f">SphericalRips.ModelHom.DMC.retMFun_ofM</a></h3>
+<pre class="source" tabindex="0"><code>theorem retMFun_ofM (m : M) (h : ofM (f := f) (g := g) m ∈ U f g) : retMFun f g ⟨_, h⟩ = m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L183">Source · L183 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b5498fc9604dbc9f">
+<h3><a href="#d-b5498fc9604dbc9f">SphericalRips.ModelHom.DMC.retMFun_ofA</a></h3>
+<pre class="source" tabindex="0"><code>theorem retMFun_ofA (a : A) (t : I) (h : ofA (f := f) (g := g) a t ∈ U f g) :
+    retMFun f g ⟨_, h⟩ = f a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L185">Source · L185 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d1a7679cd3647755">
+<h3><a href="#d-d1a7679cd3647755">SphericalRips.ModelHom.DMC.retQFun_ofQ</a></h3>
+<pre class="source" tabindex="0"><code>theorem retQFun_ofQ (q : Q) (h : ofQ (f := f) (g := g) q ∈ V f g) : retQFun f g ⟨_, h⟩ = q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L190">Source · L190 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-982e11b0fc200090">
+<h3><a href="#d-982e11b0fc200090">SphericalRips.ModelHom.DMC.retQFun_ofA</a></h3>
+<pre class="source" tabindex="0"><code>theorem retQFun_ofA (a : A) (t : I) (h : ofA (f := f) (g := g) a t ∈ V f g) :
+    retQFun f g ⟨_, h⟩ = g a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L192">Source · L192 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2eb26b4e2e39e0e2">
+<h3><a href="#d-2eb26b4e2e39e0e2">SphericalRips.ModelHom.DMC.retAFun_ofA</a></h3>
+<pre class="source" tabindex="0"><code>theorem retAFun_ofA (a : A) (t : I) (h : ofA (f := f) (g := g) a t ∈ U f g ∩ V f g) :
+    retAFun f g ⟨_, h⟩ = a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L199">Source · L199 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e5e2ccf1c0e58b23">
+<h3><a href="#d-e5e2ccf1c0e58b23">SphericalRips.ModelHom.DMC.continuous_of_isEmpty&#39;</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_of_isEmpty&#39; {X Z : Type*} [TopologicalSpace X] [TopologicalSpace Z]
+    [IsEmpty X] (h : X → Z) : Continuous h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L209">Source · L209 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d1bd91e4cf6aa405">
+<h3><a href="#d-d1bd91e4cf6aa405">SphericalRips.ModelHom.DMC.continuous_retMFun</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_retMFun : Continuous (retMFun f g)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L213">Source · L213 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-85a8995f3813ba19">
+<h3><a href="#d-85a8995f3813ba19">SphericalRips.ModelHom.DMC.continuous_retQFun</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_retQFun : Continuous (retQFun f g)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L223">Source · L223 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b7294281018bf140">
+<h3><a href="#d-b7294281018bf140">SphericalRips.ModelHom.DMC.continuous_retAFun</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_retAFun : Continuous (retAFun f g)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L233">Source · L233 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9406d424f85c4ea5">
+<h3><a href="#d-9406d424f85c4ea5">SphericalRips.ModelHom.DMC.reparamPre</a></h3>
+<p>Replace the cylinder coordinate <code>t</code> by <code>φ s t</code>.</p><pre class="source" tabindex="0"><code>def reparamPre (φ : I → I → I) (s : I) : DPre A M Q → DPre A M Q :=
+  Sum.elim Sum.inl (Sum.elim (fun p ↦ Sum.inr (Sum.inl (p.1, φ s p.2))) fun q ↦ Sum.inr (Sum.inr q))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L248">Source · L248 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-288f1cc0136aa27d">
+<h3><a href="#d-288f1cc0136aa27d">SphericalRips.ModelHom.DMC.continuous_reparamPre</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_reparamPre {φ : I → I → I} (hφ : Continuous fun p : I × I ↦ φ p.1 p.2) :
+    Continuous fun p : I × DPre A M Q ↦ reparamPre φ p.1 p.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L251">Source · L251 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-29d839b0110990ca">
+<h3><a href="#d-29d839b0110990ca">SphericalRips.ModelHom.DMC.reparam</a></h3>
+<p>The reparametrization <code>[p] ↦ [p with t replaced by φ s t]</code> of the double mapping cylinder, for <code>φ s 0 = 0</code> and <code>φ s 1 = 1</code>.</p><pre class="source" tabindex="0"><code>def reparam (φ : I → I → I) (h0 : ∀ s, φ s 0 = 0) (h1 : ∀ s, φ s 1 = 1) (p : I × DMC f g) :
+    DMC f g :=
+  Quot.lift (fun q ↦ π f g (reparamPre φ p.1 q)) (by
+    rintro _ _ (⟨a⟩ | ⟨a⟩)
+    · change ofA a (φ p.1 0) = ofM (f a)
+      rw [h0]; exact ofA_zero a
+    · change ofA a (φ p.1 1) = ofQ (g a)
+      rw [h1]; exact ofA_one a) p.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L273">Source · L273 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e35be03add2a81bc">
+<h3><a href="#d-e35be03add2a81bc">SphericalRips.ModelHom.DMC.continuous_reparam</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_reparam {φ : I → I → I} (hφ : Continuous fun p : I × I ↦ φ p.1 p.2)
+    (h0 : ∀ s, φ s 0 = 0) (h1 : ∀ s, φ s 1 = 1) : Continuous (reparam f g φ h0 h1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L282">Source · L282 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-966f4d0555d3a382">
+<h3><a href="#d-966f4d0555d3a382">SphericalRips.ModelHom.DMC.reparam_ofM</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem reparam_ofM (φ : I → I → I) (h0 h1) (s : I) (m : M) :
+    reparam f g φ h0 h1 (s, ofM m) = ofM m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L287">Source · L287 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d55181bc2a6b00ba">
+<h3><a href="#d-d55181bc2a6b00ba">SphericalRips.ModelHom.DMC.reparam_ofA</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem reparam_ofA (φ : I → I → I) (h0 h1) (s : I) (a : A) (t : I) :
+    reparam f g φ h0 h1 (s, ofA a t) = ofA a (φ s t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L289">Source · L289 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-979764af6b070b6f">
+<h3><a href="#d-979764af6b070b6f">SphericalRips.ModelHom.DMC.reparam_ofQ</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem reparam_ofQ (φ : I → I → I) (h0 h1) (s : I) (q : Q) :
+    reparam f g φ h0 h1 (s, ofQ q) = ofQ q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L291">Source · L291 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f0694bfc36528370">
+<h3><a href="#d-f0694bfc36528370">SphericalRips.ModelHom.DMC.level_ofM</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem level_ofM (m : M) : level f g (ofM m) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L294">Source · L294 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3c7ec59ba4678785">
+<h3><a href="#d-3c7ec59ba4678785">SphericalRips.ModelHom.DMC.level_ofA</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem level_ofA (a : A) (t : I) : level f g (ofA a t) = t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L295">Source · L295 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f035513d2b056824">
+<h3><a href="#d-f035513d2b056824">SphericalRips.ModelHom.DMC.level_ofQ</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem level_ofQ (q : Q) : level f g (ofQ q) = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L296">Source · L296 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-45f609c8b53b20fe">
+<h3><a href="#d-45f609c8b53b20fe">SphericalRips.ModelHom.DMC.DMC_ind</a></h3>
+<pre class="source" tabindex="0"><code>theorem DMC_ind {P : DMC f g → Prop} (hM : ∀ m, P (ofM m)) (hA : ∀ a t, P (ofA a t))
+    (hQ : ∀ q, P (ofQ q)) (w : DMC f g) : P w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L298">Source · L298 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4f6d9ddbd6476ca8">
+<h3><a href="#d-4f6d9ddbd6476ca8">SphericalRips.ModelHom.DMC.den_pos</a></h3>
+<pre class="source" tabindex="0"><code>theorem den_pos (s : I) : 0 &lt; 1 - 2 / 3 * (s : ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L307">Source · L307 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-32ef3d008d3299e1">
+<h3><a href="#d-32ef3d008d3299e1">SphericalRips.ModelHom.DMC.downφ</a></h3>
+<p>Lowering the cylinder coordinate: at time one, <code>[0, 2/3]</code> is pushed to <code>0</code>.</p><pre class="source" tabindex="0"><code>def downφ (s t : I) : I := Set.projIcc 0 1 zero_le_one ((t - 2 / 3 * s) / (1 - 2 / 3 * s))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L310">Source · L310 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-523dfe30f240c936">
+<h3><a href="#d-523dfe30f240c936">SphericalRips.ModelHom.DMC.upφ</a></h3>
+<p>Raising the cylinder coordinate: at time one, <code>[1/3, 1]</code> is pushed to <code>1</code>.</p><pre class="source" tabindex="0"><code>def upφ (s t : I) : I := Set.projIcc 0 1 zero_le_one (t / (1 - 2 / 3 * s))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L312">Source · L312 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ab44e6247007e212">
+<h3><a href="#d-ab44e6247007e212">SphericalRips.ModelHom.DMC.midProfile</a></h3>
+<p>The profile of the middle deformation: <code>0</code> at <code>0</code>, <code>1/2</code> on <code>[1/3, 2/3]</code>, <code>1</code> at <code>1</code>.</p><pre class="source" tabindex="0"><code>def midProfile (t : ℝ) : ℝ := 1 / 2 + 3 / 2 * (max 0 (t - 2 / 3) + min 0 (t - 1 / 3))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L314">Source · L314 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e3036ca6954cfa5a">
+<h3><a href="#d-e3036ca6954cfa5a">SphericalRips.ModelHom.DMC.midφ</a></h3>
+<p>Centring the cylinder coordinate: at time one, <code>[1/3, 2/3]</code> is pushed to <code>1/2</code>.</p><pre class="source" tabindex="0"><code>def midφ (s t : I) : I := Set.projIcc 0 1 zero_le_one ((1 - s) * t + s * midProfile t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L316">Source · L316 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-53fc04be809fa8b6">
+<h3><a href="#d-53fc04be809fa8b6">SphericalRips.ModelHom.DMC.continuous_den</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_den : Continuous fun p : I × I ↦ 1 - 2 / 3 * (p.1 : ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L318">Source · L318 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a52ac0fda1538677">
+<h3><a href="#d-a52ac0fda1538677">SphericalRips.ModelHom.DMC.continuous_downφ</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_downφ : Continuous fun p : I × I ↦ downφ p.1 p.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L321">Source · L321 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b1da5f87ccdd7097">
+<h3><a href="#d-b1da5f87ccdd7097">SphericalRips.ModelHom.DMC.continuous_upφ</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_upφ : Continuous fun p : I × I ↦ upφ p.1 p.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L325">Source · L325 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4f3fba62c03dabfd">
+<h3><a href="#d-4f3fba62c03dabfd">SphericalRips.ModelHom.DMC.continuous_midφ</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_midφ : Continuous fun p : I × I ↦ midφ p.1 p.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L328">Source · L328 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e79164bfba035ace">
+<h3><a href="#d-e79164bfba035ace">SphericalRips.ModelHom.DMC.coe_projIcc&#39;</a></h3>
+<pre class="source" tabindex="0"><code>theorem coe_projIcc&#39; (x : ℝ) : (Set.projIcc (0 : ℝ) 1 zero_le_one x : ℝ) = max 0 (min 1 x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L331">Source · L331 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-27f35d4e93a90085">
+<h3><a href="#d-27f35d4e93a90085">SphericalRips.ModelHom.DMC.downφ_zero_left</a></h3>
+<pre class="source" tabindex="0"><code>theorem downφ_zero_left (t : I) : downφ 0 t = t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L334">Source · L334 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8e2679c56b1012bd">
+<h3><a href="#d-8e2679c56b1012bd">SphericalRips.ModelHom.DMC.downφ_t0</a></h3>
+<pre class="source" tabindex="0"><code>theorem downφ_t0 (s : I) : downφ s 0 = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L336">Source · L336 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4e41afe853dffe63">
+<h3><a href="#d-4e41afe853dffe63">SphericalRips.ModelHom.DMC.downφ_t1</a></h3>
+<pre class="source" tabindex="0"><code>theorem downφ_t1 (s : I) : downφ s 1 = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L343">Source · L343 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f34e485dee05d7c6">
+<h3><a href="#d-f34e485dee05d7c6">SphericalRips.ModelHom.DMC.downφ_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem downφ_le (s t : I) : (downφ s t : ℝ) ≤ t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L345">Source · L345 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ee9c50cf18ba22f9">
+<h3><a href="#d-ee9c50cf18ba22f9">SphericalRips.ModelHom.DMC.downφ_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem downφ_one (t : I) (ht : (t : ℝ) &lt; 2 / 3) : downφ 1 t = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L351">Source · L351 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c4071e5ef22a4fae">
+<h3><a href="#d-c4071e5ef22a4fae">SphericalRips.ModelHom.DMC.upφ_zero_left</a></h3>
+<pre class="source" tabindex="0"><code>theorem upφ_zero_left (t : I) : upφ 0 t = t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L357">Source · L357 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8d952d13ca31becc">
+<h3><a href="#d-8d952d13ca31becc">SphericalRips.ModelHom.DMC.upφ_t0</a></h3>
+<pre class="source" tabindex="0"><code>theorem upφ_t0 (s : I) : upφ s 0 = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L359">Source · L359 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-74c35f051b9cdb88">
+<h3><a href="#d-74c35f051b9cdb88">SphericalRips.ModelHom.DMC.upφ_t1</a></h3>
+<pre class="source" tabindex="0"><code>theorem upφ_t1 (s : I) : upφ s 1 = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L360">Source · L360 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b6a9cf9aeab5e538">
+<h3><a href="#d-b6a9cf9aeab5e538">SphericalRips.ModelHom.DMC.le_upφ</a></h3>
+<pre class="source" tabindex="0"><code>theorem le_upφ (s t : I) : (t : ℝ) ≤ upφ s t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L365">Source · L365 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1245a17995262a5d">
+<h3><a href="#d-1245a17995262a5d">SphericalRips.ModelHom.DMC.upφ_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem upφ_one (t : I) (ht : 1 / 3 &lt; (t : ℝ)) : upφ 1 t = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L370">Source · L370 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ebce65bf3463a2fd">
+<h3><a href="#d-ebce65bf3463a2fd">SphericalRips.ModelHom.DMC.midProfile_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem midProfile_zero : midProfile 0 = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L375">Source · L375 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-41f6614ba11d4e56">
+<h3><a href="#d-41f6614ba11d4e56">SphericalRips.ModelHom.DMC.midProfile_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem midProfile_one : midProfile 1 = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L376">Source · L376 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a40b11a0579b42be">
+<h3><a href="#d-a40b11a0579b42be">SphericalRips.ModelHom.DMC.midProfile_of_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem midProfile_of_mem {t : ℝ} (h1 : 1 / 3 &lt; t) (h2 : t &lt; 2 / 3) : midProfile t = 1 / 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L377">Source · L377 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-688c0c72f5d2ba34">
+<h3><a href="#d-688c0c72f5d2ba34">SphericalRips.ModelHom.DMC.midφ_zero_left</a></h3>
+<pre class="source" tabindex="0"><code>theorem midφ_zero_left (t : I) : midφ 0 t = t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L380">Source · L380 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b2d884cbb0e85b08">
+<h3><a href="#d-b2d884cbb0e85b08">SphericalRips.ModelHom.DMC.midφ_t0</a></h3>
+<pre class="source" tabindex="0"><code>theorem midφ_t0 (s : I) : midφ s 0 = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L382">Source · L382 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-10b6e9d6ae54f364">
+<h3><a href="#d-10b6e9d6ae54f364">SphericalRips.ModelHom.DMC.midφ_t1</a></h3>
+<pre class="source" tabindex="0"><code>theorem midφ_t1 (s : I) : midφ s 1 = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L384">Source · L384 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-89c6fd38f146c622">
+<h3><a href="#d-89c6fd38f146c622">SphericalRips.ModelHom.DMC.midφ_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem midφ_mem (s t : I) (h1 : 1 / 3 &lt; (t : ℝ)) (h2 : (t : ℝ) &lt; 2 / 3) :
+    1 / 3 &lt; (midφ s t : ℝ) ∧ (midφ s t : ℝ) &lt; 2 / 3</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L386">Source · L386 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-06b33544f04b058a">
+<h3><a href="#d-06b33544f04b058a">SphericalRips.ModelHom.DMC.midφ_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem midφ_one (t : I) (h1 : 1 / 3 &lt; (t : ℝ)) (h2 : (t : ℝ) &lt; 2 / 3) :
+    (midφ 1 t : ℝ) = 1 / 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L394">Source · L394 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3067de63be5f0b8d">
+<h3><a href="#d-3067de63be5f0b8d">SphericalRips.ModelHom.DMC.reparam_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem reparam_zero {φ : I → I → I} (h0 h1) (hφ : ∀ t, φ 0 t = t) (w : DMC f g) :
+    reparam f g φ h0 h1 (0, w) = w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L400">Source · L400 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c212357ec5c756b7">
+<h3><a href="#d-c212357ec5c756b7">SphericalRips.ModelHom.DMC.inM</a></h3>
+<p>The inclusion <code>M → U</code>.</p><pre class="source" tabindex="0"><code>def inM : C(M, U f g) := ⟨fun m ↦ ⟨ofM m, show (0 : ℝ) &lt; 2 / 3 by norm_num⟩,
+  ((continuous_π f g).comp continuous_inl).subtype_mk _⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L408">Source · L408 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-43f0d039c9cda1b5">
+<h3><a href="#d-43f0d039c9cda1b5">SphericalRips.ModelHom.DMC.inQ</a></h3>
+<p>The inclusion <code>Q → V</code>.</p><pre class="source" tabindex="0"><code>def inQ : C(Q, V f g) := ⟨fun q ↦ ⟨ofQ q, show (1 / 3 : ℝ) &lt; 1 by norm_num⟩,
+  ((continuous_π f g).comp (continuous_inr.comp continuous_inr)).subtype_mk _⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L411">Source · L411 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ba11bf80145f6d35">
+<h3><a href="#d-ba11bf80145f6d35">SphericalRips.ModelHom.DMC.half</a></h3>
+<p>The midpoint <code>1/2</code> of the cylinder coordinate.</p><pre class="source" tabindex="0"><code>def half : I := ⟨1 / 2, by norm_num, by norm_num⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L414">Source · L414 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0b565603245f45bb">
+<h3><a href="#d-0b565603245f45bb">SphericalRips.ModelHom.DMC.inA</a></h3>
+<p>The inclusion <code>A → U ∩ V</code>, <code>a ↦ [a, 1/2]</code>.</p><pre class="source" tabindex="0"><code>def inA : C(A, (U f g ∩ V f g : Set (DMC f g))) :=
+  ⟨fun a ↦ ⟨ofA a half, show (1 / 2 : ℝ) &lt; 2 / 3 by norm_num, show (1 / 3 : ℝ) &lt; 1 / 2 by norm_num⟩,
+    ((continuous_π f g).comp (continuous_inr.comp (continuous_inl.comp
+      (continuous_id.prodMk continuous_const)))).subtype_mk _⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L416">Source · L416 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c73d8c6788d5e552">
+<h3><a href="#d-c73d8c6788d5e552">SphericalRips.ModelHom.DMC.retM</a></h3>
+<p>The retraction <code>U → M</code>.</p><pre class="source" tabindex="0"><code>def retM : C(U f g, M) := ⟨retMFun f g, continuous_retMFun⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L421">Source · L421 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4313b5a34023a0f8">
+<h3><a href="#d-4313b5a34023a0f8">SphericalRips.ModelHom.DMC.retQ</a></h3>
+<p>The retraction <code>V → Q</code>.</p><pre class="source" tabindex="0"><code>def retQ : C(V f g, Q) := ⟨retQFun f g, continuous_retQFun⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L423">Source · L423 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-282ea5a8959dd645">
+<h3><a href="#d-282ea5a8959dd645">SphericalRips.ModelHom.DMC.retA</a></h3>
+<p>The retraction <code>U ∩ V → A</code>.</p><pre class="source" tabindex="0"><code>def retA : C((U f g ∩ V f g : Set (DMC f g)), A) := ⟨retAFun f g, continuous_retAFun⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L425">Source · L425 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c21c23eb2884afa6">
+<h3><a href="#d-c21c23eb2884afa6">SphericalRips.ModelHom.DMC.down_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem down_mem (s : I) (w : DMC f g) (hw : w ∈ U f g) :
+    reparam f g downφ downφ_t0 downφ_t1 (s, w) ∈ U f g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L427">Source · L427 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e7808d9ae3e0c74a">
+<h3><a href="#d-e7808d9ae3e0c74a">SphericalRips.ModelHom.DMC.down_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem down_one (w : DMC f g) (hw : w ∈ U f g) :
+    reparam f g downφ downφ_t0 downφ_t1 (1, w) = ofM (retMFun f g ⟨w, hw⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L436">Source · L436 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-60e81440b35bd09a">
+<h3><a href="#d-60e81440b35bd09a">SphericalRips.ModelHom.DMC.up_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem up_mem (s : I) (w : DMC f g) (hw : w ∈ V f g) :
+    reparam f g upφ upφ_t0 upφ_t1 (s, w) ∈ V f g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L449">Source · L449 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-933e0230285723e2">
+<h3><a href="#d-933e0230285723e2">SphericalRips.ModelHom.DMC.up_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem up_one (w : DMC f g) (hw : w ∈ V f g) :
+    reparam f g upφ upφ_t0 upφ_t1 (1, w) = ofQ (retQFun f g ⟨w, hw⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L458">Source · L458 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-80a6b5369579769b">
+<h3><a href="#d-80a6b5369579769b">SphericalRips.ModelHom.DMC.mid_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem mid_mem (s : I) (w : DMC f g) (hw : w ∈ U f g ∩ V f g) :
+    reparam f g midφ midφ_t0 midφ_t1 (s, w) ∈ U f g ∩ V f g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L471">Source · L471 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4edaadbe07066826">
+<h3><a href="#d-4edaadbe07066826">SphericalRips.ModelHom.DMC.mid_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem mid_one (w : DMC f g) (hw : w ∈ U f g ∩ V f g) :
+    reparam f g midφ midφ_t0 midφ_t1 (1, w) = ofA (retAFun f g ⟨w, hw⟩) half</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L488">Source · L488 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1b1b342ca2364955">
+<h3><a href="#d-1b1b342ca2364955">SphericalRips.ModelHom.DMC.homotopyM</a></h3>
+<p>The deformation of <code>U</code> onto <code>M</code>.</p><pre class="source" tabindex="0"><code>def homotopyM : ContinuousMap.Homotopy (ContinuousMap.id (U f g)) ((inM (f := f) (g := g)).comp
+    retM) where
+  toFun p := ⟨reparam f g downφ downφ_t0 downφ_t1 (p.1, p.2.1), down_mem p.1 p.2.1 p.2.2⟩
+  continuous_toFun := ((continuous_reparam continuous_downφ downφ_t0 downφ_t1).comp
+    (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))).subtype_mk _
+  map_zero_left w := Subtype.ext (reparam_zero downφ_t0 downφ_t1 downφ_zero_left w.1)
+  map_one_left w := Subtype.ext (down_one w.1 w.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L507">Source · L507 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2c93815b70e00364">
+<h3><a href="#d-2c93815b70e00364">SphericalRips.ModelHom.DMC.homotopyQ</a></h3>
+<p>The deformation of <code>V</code> onto <code>Q</code>.</p><pre class="source" tabindex="0"><code>def homotopyQ : ContinuousMap.Homotopy (ContinuousMap.id (V f g)) ((inQ (f := f) (g := g)).comp
+    retQ) where
+  toFun p := ⟨reparam f g upφ upφ_t0 upφ_t1 (p.1, p.2.1), up_mem p.1 p.2.1 p.2.2⟩
+  continuous_toFun := ((continuous_reparam continuous_upφ upφ_t0 upφ_t1).comp
+    (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))).subtype_mk _
+  map_zero_left w := Subtype.ext (reparam_zero upφ_t0 upφ_t1 upφ_zero_left w.1)
+  map_one_left w := Subtype.ext (up_one w.1 w.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L516">Source · L516 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8e24b9c91f203053">
+<h3><a href="#d-8e24b9c91f203053">SphericalRips.ModelHom.DMC.homotopyA</a></h3>
+<p>The deformation of <code>U ∩ V</code> onto <code>A × {1/2}</code>.</p><pre class="source" tabindex="0"><code>def homotopyA : ContinuousMap.Homotopy (ContinuousMap.id (U f g ∩ V f g : Set (DMC f g)))
+    ((inA (f := f) (g := g)).comp retA) where
+  toFun p := ⟨reparam f g midφ midφ_t0 midφ_t1 (p.1, p.2.1), mid_mem p.1 p.2.1 p.2.2⟩
+  continuous_toFun := ((continuous_reparam continuous_midφ midφ_t0 midφ_t1).comp
+    (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))).subtype_mk _
+  map_zero_left w := Subtype.ext (reparam_zero midφ_t0 midφ_t1 midφ_zero_left w.1)
+  map_one_left w := Subtype.ext (mid_one w.1 w.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L525">Source · L525 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-db3eeac6c8a913aa">
+<h3><a href="#d-db3eeac6c8a913aa">SphericalRips.ModelHom.DMC.heqM</a></h3>
+<p><code>U</code> is homotopy equivalent to <code>M</code>.</p><pre class="source" tabindex="0"><code>def heqM : ContinuousMap.HomotopyEquiv (U f g) M where
+  toFun := retM
+  invFun := inM
+  left_inv := ⟨homotopyM.symm⟩
+  right_inv := ContinuousMap.Homotopic.refl _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L534">Source · L534 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-00818096f35c0164">
+<h3><a href="#d-00818096f35c0164">SphericalRips.ModelHom.DMC.heqQ</a></h3>
+<p><code>V</code> is homotopy equivalent to <code>Q</code>.</p><pre class="source" tabindex="0"><code>def heqQ : ContinuousMap.HomotopyEquiv (V f g) Q where
+  toFun := retQ
+  invFun := inQ
+  left_inv := ⟨homotopyQ.symm⟩
+  right_inv := ContinuousMap.Homotopic.refl _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L541">Source · L541 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a1e567dfb93debcf">
+<h3><a href="#d-a1e567dfb93debcf">SphericalRips.ModelHom.DMC.heqA</a></h3>
+<p><code>U ∩ V</code> is homotopy equivalent to <code>A</code>.</p><pre class="source" tabindex="0"><code>def heqA : ContinuousMap.HomotopyEquiv (U f g ∩ V f g : Set (DMC f g)) A where
+  toFun := retA
+  invFun := inA
+  left_inv := ⟨homotopyA.symm⟩
+  right_inv := by
+    convert ContinuousMap.Homotopic.refl (ContinuousMap.id A)
+    ext a
+    exact retAFun_ofA a half _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L548">Source · L548 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7c122e4a243f09e7">
+<h3><a href="#d-7c122e4a243f09e7">SphericalRips.ModelHom.DMC.retM_comp_inclusion</a></h3>
+<pre class="source" tabindex="0"><code>theorem retM_comp_inclusion : (retM (f := f) (g := g)).comp
+    (ContinuousMap.inclusion Set.inter_subset_left) = f.comp retA</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L557">Source · L557 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-98c4976c858b6e71">
+<h3><a href="#d-98c4976c858b6e71">SphericalRips.ModelHom.DMC.retQ_comp_inclusion</a></h3>
+<pre class="source" tabindex="0"><code>theorem retQ_comp_inclusion : (retQ (f := f) (g := g)).comp
+    (ContinuousMap.inclusion Set.inter_subset_right) = g.comp retA</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsModelHomCyl.lean#L575">Source · L575 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/spherical-rips/">Vietoris-Rips complexes of spheres beyond the simplex scale</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/SphericalRips.RipsModelHomWang/">SphericalRips.RipsModelHomWang</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/SphericalRips.RipsModelHomMV/">SphericalRips.RipsModelHomMV</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/dadcb347569c9120c4c18c455a4e9fd93c72d5b7">dadcb34</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

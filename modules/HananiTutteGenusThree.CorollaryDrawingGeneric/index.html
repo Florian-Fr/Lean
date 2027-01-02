@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HananiTutteGenusThree.CorollaryDrawingGeneric · TopComb</title>
+<meta name="description" content="Lean module HananiTutteGenusThree.CorollaryDrawingGeneric of the formalization of Strong Hanani–Tutte in genus three, a package of new results. Drawings of K_k from walk systems of K in a rotation system. A *walk system* of K in a finite rotation …">
+<link rel="canonical" href="https://topcomb.org/modules/HananiTutteGenusThree.CorollaryDrawingGeneric/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="HananiTutteGenusThree.CorollaryDrawingGeneric">
+<meta property="og:description" content="Lean module HananiTutteGenusThree.CorollaryDrawingGeneric of the formalization of Strong Hanani–Tutte in genus three, a package of new results. Drawings of K_k from walk systems of K in a rotation system. A *walk system* of K in a finite rotation …">
+<meta property="og:url" content="https://topcomb.org/modules/HananiTutteGenusThree.CorollaryDrawingGeneric/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="HananiTutteGenusThree.CorollaryDrawingGeneric">
+<meta name="twitter:description" content="Lean module HananiTutteGenusThree.CorollaryDrawingGeneric of the formalization of Strong Hanani–Tutte in genus three, a package of new results. Drawings of K_k from walk systems of K in a rotation system. A *walk system* of K in a finite rotation …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/HananiTutteGenusThree/">HananiTutteGenusThree</a><span aria-hidden="true">/</span><span class="here" aria-current="page">CorollaryDrawingGeneric</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Strong Hanani–Tutte in genus three &nbsp; / &nbsp; Module</span>
+<h1>Drawings of <code>K_k</code> from walk systems of <code>K</code> in a rotation system</h1>
+
+<p>A *walk system* of <code>K</code> in a finite rotation system <code>R</code> assigns distinct vertices of <code>R</code> to the vertices of <code>K</code> and to each edge of <code>K</code> a simple dart walk between the vertices of its ends, meeting no other vertex of <code>K</code>, with the walks of distinct edges edge-disjoint.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import HananiTutteGenusThree.CorollaryDrawingGeneric</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CorollaryDrawingGeneric.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-2ad2f8a462b40d41">
+<h3><a href="#d-2ad2f8a462b40d41">HananiTutteGenusThree.CorollaryDrawing.KWalks</a></h3>
+<p>A walk system of <code>K</code> in the rotation system <code>R</code>.</p><pre class="source" tabindex="0"><code>structure KWalks (R : RibbonData D V E F) where
+  site : KVertex → V
+  site_injective : Function.Injective site
+  walk : KEdge → DartWalk R
+  simple : ∀ e, (walk e).Simple
+  start : ∀ e, (walk e).vtx 0 = site (ends e).1
+  finish : ∀ e, (walk e).vtx (walk e).r = site (ends e).2
+  avoid : ∀ e v i, i ≤ (walk e).r → (walk e).vtx i = site v → v = (ends e).1 ∨ v = (ends e).2
+  edges : ∀ e f, e ≠ f → ∀ i i&#39;, i &lt; (walk e).r → i&#39; &lt; (walk f).r →
+    R.edge ((walk e).ds i) ≠ R.edge ((walk f).ds i&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CorollaryDrawingGeneric.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f03a93f796e3f5ac">
+<h3><a href="#d-f03a93f796e3f5ac">HananiTutteGenusThree.CorollaryDrawing.KWalks.verts</a></h3>
+<p>The vertex set of the walk of an edge.</p><pre class="source" tabindex="0"><code>def verts (e : KEdge) : Set V := {x | ∃ i ≤ (W.walk e).r, (W.walk e).vtx i = x}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CorollaryDrawingGeneric.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-121c4b5d7be7edb8">
+<h3><a href="#d-121c4b5d7be7edb8">HananiTutteGenusThree.CorollaryDrawing.walk_r_pos&#39;</a></h3>
+<pre class="source" tabindex="0"><code>theorem walk_r_pos&#39; {R&#39; : RibbonData D V E F} (w : DartWalk R&#39;) :
+    (0:ℝ) &lt; ((4*w.r : Nat) : ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CorollaryDrawingGeneric.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0c41307c81a4999d">
+<h3><a href="#d-0c41307c81a4999d">HananiTutteGenusThree.CorollaryDrawing.wreparam</a></h3>
+<p>The reparametrization of the unit interval onto the parameter interval of a walk arc.</p><pre class="source" tabindex="0"><code>noncomputable def wreparam {R&#39; : RibbonData D V E F} (w : DartWalk R&#39;) :
+    unitInterval ≃ₜ Icc (0:ℝ) ((4*w.r:Nat):ℝ) :=
+  (iccHomeoI (0:ℝ) _ (walk_r_pos&#39; w)).symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CorollaryDrawingGeneric.lean#L63">Source · L63 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3dda19c1b870bad1">
+<h3><a href="#d-3dda19c1b870bad1">HananiTutteGenusThree.CorollaryDrawing.wreparam_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem wreparam_zero {R&#39; : RibbonData D V E F} (w : DartWalk R&#39;) :
+    wreparam w 0 = WalkArc.param 0 (by omega)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CorollaryDrawingGeneric.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-69f151514222bf9c">
+<h3><a href="#d-69f151514222bf9c">HananiTutteGenusThree.CorollaryDrawing.wreparam_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem wreparam_one {R&#39; : RibbonData D V E F} (w : DartWalk R&#39;) :
+    wreparam w 1 = WalkArc.param (4*w.r) le_rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CorollaryDrawingGeneric.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e6495244ba005341">
+<h3><a href="#d-e6495244ba005341">HananiTutteGenusThree.CorollaryDrawing.cArc</a></h3>
+<p>The arc of edge <code>e</code> of copy <code>j</code>.</p><pre class="source" tabindex="0"><code>noncomputable def cArc (e : KkEdge (n+1)) : WalkArcPL (B) (copyWalk R n a e.1 (W.walk e.2)) :=
+  copyArc R n a e.1 (W.walk e.2) (W.simple e.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CorollaryDrawingGeneric.lean#L78">Source · L78 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9ee81d525e81c9d9">
+<h3><a href="#d-9ee81d525e81c9d9">HananiTutteGenusThree.CorollaryDrawing.copyDrawing</a></h3>
+<p>The drawing of <code>K_{n+1}</code> on the bridged surface.</p><pre class="source" tabindex="0"><code>noncomputable def copyDrawing : KkDrawing (n+1) (Poly (B).surface)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CorollaryDrawingGeneric.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ff11eabe2da5be07">
+<h3><a href="#d-ff11eabe2da5be07">HananiTutteGenusThree.CorollaryDrawing.copyDrawing_range</a></h3>
+<pre class="source" tabindex="0"><code>theorem copyDrawing_range (e : KkEdge (n+1)) :
+    range ((copyDrawing W n a).arc e) = range (cArc W n a e).g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CorollaryDrawingGeneric.lean#L113">Source · L113 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-715cdb1ac48930ed">
+<h3><a href="#d-715cdb1ac48930ed">HananiTutteGenusThree.CorollaryDrawing.copyDrawing_inter_ne</a></h3>
+<pre class="source" tabindex="0"><code>theorem copyDrawing_inter_ne (e f : KkEdge (n+1)) (h : e.1 ≠ f.1) :
+    range ((copyDrawing W n a).arc e) ∩ range ((copyDrawing W n a).arc f) = ∅</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CorollaryDrawingGeneric.lean#L118">Source · L118 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-289ff2b1095a7ffb">
+<h3><a href="#d-289ff2b1095a7ffb">HananiTutteGenusThree.CorollaryDrawing.copyDrawing_inter_same</a></h3>
+<pre class="source" tabindex="0"><code>theorem copyDrawing_inter_same (j : Fin (n+1)) (e f : KEdge) (hef : e ≠ f) :
+    range ((copyDrawing W n a).arc (j,e)) ∩ range ((copyDrawing W n a).arc (j,f)) =
+      vertexSite (B) &#39;&#39; ((fun v =&gt; ((j,v) : BV V n)) &#39;&#39; (W.verts e ∩ W.verts f))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CorollaryDrawingGeneric.lean#L123">Source · L123 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bfc7a707acbf686b">
+<h3><a href="#d-bfc7a707acbf686b">HananiTutteGenusThree.CorollaryDrawing.copyDrawing_mem_site</a></h3>
+<pre class="source" tabindex="0"><code>theorem copyDrawing_mem_site (g : KkEdge (n+1)) (x : BV V n) :
+    vertexSite (B) x ∈ range ((copyDrawing W n a).arc g) ↔ g.1 = x.1 ∧ x.2 ∈ W.verts g.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CorollaryDrawingGeneric.lean#L129">Source · L129 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-63795b13ea424f6b">
+<h3><a href="#d-63795b13ea424f6b">HananiTutteGenusThree.CorollaryDrawing.kIndependent_of_kk</a></h3>
+<pre class="source" tabindex="0"><code>theorem kIndependent_of_kk {j : Fin (n+1)} {e f : KEdge}
+    (h : KkIndependent ((j,e) : KkEdge (n+1)) (j,f)) : KIndependent e f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CorollaryDrawingGeneric.lean#L138">Source · L138 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-77f9e769b227a799">
+<h3><a href="#d-77f9e769b227a799">HananiTutteGenusThree.CorollaryDrawing.copyDrawing_independentlyEven</a></h3>
+<pre class="source" tabindex="0"><code>theorem copyDrawing_independentlyEven
+    (hW : ∀ e f, KIndependent e f → (W.verts e ∩ W.verts f).ncard % 2 = 0) :
+    (copyDrawing W n a).IndependentlyEven</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CorollaryDrawingGeneric.lean#L144">Source · L144 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e6bdcb075db83a65">
+<h3><a href="#d-e6bdcb075db83a65">HananiTutteGenusThree.CorollaryDrawing.copyDrawing_isEmbedding</a></h3>
+<pre class="source" tabindex="0"><code>theorem copyDrawing_isEmbedding
+    (hW : ∀ e f, e ≠ f → W.verts e ∩ W.verts f =
+      W.site &#39;&#39; {v | (v=(ends e).1 ∨ v=(ends e).2) ∧ (v=(ends f).1 ∨ v=(ends f).2)}) :
+    (copyDrawing W n a).IsEmbedding</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CorollaryDrawingGeneric.lean#L163">Source · L163 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f44fcbf1c2b4ffd8">
+<h3><a href="#d-f44fcbf1c2b4ffd8">HananiTutteGenusThree.CorollaryDrawing.KWalks.CombProper</a></h3>
+<p>Combinatorial properness of a walk system, relative to the attachment dart <code>a</code>.</p><pre class="source" tabindex="0"><code>def KWalks.CombProper : Prop :=
+  ∀ e f, e ≠ f → ∀ x, x ∈ W.verts e → x ∈ W.verts f →
+    (∃ v, (v=(ends e).1 ∨ v=(ends e).2) ∧ (v=(ends f).1 ∨ v=(ends f).2) ∧ x = W.site v) ∨
+    (x ≠ R.vertex a ∧ x ≠ R.vertex (bdart R a) ∧
+      (∃ (S : Deg4 R x) (i i&#39; : Nat), 0 &lt; i ∧ i &lt; (W.walk e).r ∧ 0 &lt; i&#39; ∧ i&#39; &lt; (W.walk f).r ∧
+        (W.walk e).vtx i = x ∧ (W.walk f).vtx i&#39; = x ∧
+        ({.l (R.rev ((W.walk e).ds (i-1))),.l ((W.walk e).ds i)} : Finset PtR) =
+          {S.lP 0,S.lP 2} ∧
+        ({.l (R.rev ((W.walk f).ds (i&#39;-1))),.l ((W.walk f).ds i&#39;)} : Finset PtR) =
+          {S.lP 1,S.lP 3}) ∧
+      ∀ g, x ∈ W.verts g → g = e ∨ g = f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CorollaryDrawingGeneric.lean#L197">Source · L197 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9b1da4734c3e9a07">
+<h3><a href="#d-9b1da4734c3e9a07">HananiTutteGenusThree.CorollaryDrawing.copyDrawing_isProper</a></h3>
+<pre class="source" tabindex="0"><code>theorem copyDrawing_isProper (hW : W.CombProper a) : (copyDrawing W n a).IsProper</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CorollaryDrawingGeneric.lean#L209">Source · L209 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/hanani-tutte-genus-three/">A counterexample to the strong Hanani-Tutte theorem in orientable genus three</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/HananiTutteGenusThree.CorollaryDrawingCopy/">HananiTutteGenusThree.CorollaryDrawingCopy</a><a class="ref" href="../../modules/HananiTutteGenusThree.CorollaryDefs/">HananiTutteGenusThree.CorollaryDefs</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/HananiTutteGenusThree.CorollaryDrawingMain/">HananiTutteGenusThree.CorollaryDrawingMain</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/dadcb347569c9120c4c18c455a4e9fd93c72d5b7">dadcb34</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

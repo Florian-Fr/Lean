@@ -1,0 +1,2301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HananiTutteGenusThree.CrossingSpokes · TopComb</title>
+<meta name="description" content="Lean module HananiTutteGenusThree.CrossingSpokes of the formalization of Strong Hanani–Tutte in genus three, a package of new results: its declarations, imports and the papers that use it.">
+<link rel="canonical" href="https://topcomb.org/modules/HananiTutteGenusThree.CrossingSpokes/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="HananiTutteGenusThree.CrossingSpokes">
+<meta property="og:description" content="Lean module HananiTutteGenusThree.CrossingSpokes of the formalization of Strong Hanani–Tutte in genus three, a package of new results: its declarations, imports and the papers that use it.">
+<meta property="og:url" content="https://topcomb.org/modules/HananiTutteGenusThree.CrossingSpokes/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="HananiTutteGenusThree.CrossingSpokes">
+<meta name="twitter:description" content="Lean module HananiTutteGenusThree.CrossingSpokes of the formalization of Strong Hanani–Tutte in genus three, a package of new results: its declarations, imports and the papers that use it.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/HananiTutteGenusThree/">HananiTutteGenusThree</a><span aria-hidden="true">/</span><span class="here" aria-current="page">CrossingSpokes</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Strong Hanani–Tutte in genus three &nbsp; / &nbsp; Module</span>
+<h1>CrossingSpokes</h1>
+
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import HananiTutteGenusThree.CrossingSpokes</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-8ba91fc89dc2a168">
+<h3><a href="#d-8ba91fc89dc2a168">HananiTutteGenusThree.Planarization.incidentColor</a></h3>
+<pre class="source" tabindex="0"><code>def incidentColor (v c : Nat) : Bool := (row rotations v).any (fun d =&gt; color d==c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L8">Source · L8 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-363ac94194188b99">
+<h3><a href="#d-363ac94194188b99">HananiTutteGenusThree.Planarization.SpokeProps</a></h3>
+<p>At a crossing, the path reaches the vertex along one left port and leaves at the opposite left port in the original four-dart rotation.</p><pre class="source" tabindex="0"><code>def SpokeProps (c v : Nat) : Prop :=
+  let r := row rotations v
+  let j := (row expandedNodes c).idxOf v
+  let k := r.idxOf (node c (j-1)-1226)
+  (5≤v ∧ incidentColor v c=true) →
+    0&lt;j ∧ j+1&lt;(row expandedNodes c).length ∧ node c j=v ∧ k&lt;4 ∧
+    node c (j-1)=1226+lg r k ∧ node c (j+1)=1226+lg r ((k+2)%4)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L12">Source · L12 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7afaf9813851a37a">
+<h3><a href="#d-7afaf9813851a37a">HananiTutteGenusThree.Planarization.CrossingLocalProps</a></h3>
+<p>The two colors alternate in the four cyclic darts, and are different.</p><pre class="source" tabindex="0"><code>def CrossingLocalProps (v : Nat) : Prop :=
+  let r := row rotations v
+  5≤v → r.length=4 ∧ color (lg r 0)=color (lg r 2) ∧
+    color (lg r 1)=color (lg r 3) ∧ color (lg r 0)≠color (lg r 1) ∧
+    (row crossingGroups (pairIndex (color (lg r 0)) (color (lg r 1)))).contains v=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L22">Source · L22 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ff4396f651be5953">
+<h3><a href="#d-ff4396f651be5953">HananiTutteGenusThree.Planarization.LocalColorProps</a></h3>
+<pre class="source" tabindex="0"><code>def LocalColorProps (c v : Nat) : Prop :=
+  let r := row rotations v
+  5≤v → (incidentColor v c=true ↔ c=color (lg r 0) ∨ c=color (lg r 1))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L29">Source · L29 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-72091f46fb8ce4c4">
+<h3><a href="#d-72091f46fb8ce4c4">HananiTutteGenusThree.Planarization.localCrossChunk0</a></h3>
+<pre class="source" tabindex="0"><code>theorem localCrossChunk0 : checkRange 0 32 (fun v =&gt; decide (CrossingLocalProps v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L34">Source · L34 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d70afd0c5318f030">
+<h3><a href="#d-d70afd0c5318f030">HananiTutteGenusThree.Planarization.localCrossChunk1</a></h3>
+<pre class="source" tabindex="0"><code>theorem localCrossChunk1 : checkRange 32 32 (fun v =&gt; decide (CrossingLocalProps v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fa9d2d26ca464129">
+<h3><a href="#d-fa9d2d26ca464129">HananiTutteGenusThree.Planarization.localCrossChunk2</a></h3>
+<pre class="source" tabindex="0"><code>theorem localCrossChunk2 : checkRange 64 32 (fun v =&gt; decide (CrossingLocalProps v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-99275046f3d23054">
+<h3><a href="#d-99275046f3d23054">HananiTutteGenusThree.Planarization.localCrossChunk3</a></h3>
+<pre class="source" tabindex="0"><code>theorem localCrossChunk3 : checkRange 96 32 (fun v =&gt; decide (CrossingLocalProps v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bdd6589c0e74b5d5">
+<h3><a href="#d-bdd6589c0e74b5d5">HananiTutteGenusThree.Planarization.localCrossChunk4</a></h3>
+<pre class="source" tabindex="0"><code>theorem localCrossChunk4 : checkRange 128 32 (fun v =&gt; decide (CrossingLocalProps v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7c17c40e7ad60e6d">
+<h3><a href="#d-7c17c40e7ad60e6d">HananiTutteGenusThree.Planarization.localCrossChunk5</a></h3>
+<pre class="source" tabindex="0"><code>theorem localCrossChunk5 : checkRange 160 32 (fun v =&gt; decide (CrossingLocalProps v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a6dc2960fa3dca1e">
+<h3><a href="#d-a6dc2960fa3dca1e">HananiTutteGenusThree.Planarization.localCrossChunk6</a></h3>
+<pre class="source" tabindex="0"><code>theorem localCrossChunk6 : checkRange 192 32 (fun v =&gt; decide (CrossingLocalProps v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e93e3130ad5d0731">
+<h3><a href="#d-e93e3130ad5d0731">HananiTutteGenusThree.Planarization.localCrossChunk7</a></h3>
+<pre class="source" tabindex="0"><code>theorem localCrossChunk7 : checkRange 224 32 (fun v =&gt; decide (CrossingLocalProps v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6cc66fb29a0c2b3a">
+<h3><a href="#d-6cc66fb29a0c2b3a">HananiTutteGenusThree.Planarization.localCrossChunk8</a></h3>
+<pre class="source" tabindex="0"><code>theorem localCrossChunk8 : checkRange 256 32 (fun v =&gt; decide (CrossingLocalProps v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L42">Source · L42 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a31566f5835eed87">
+<h3><a href="#d-a31566f5835eed87">HananiTutteGenusThree.Planarization.localCrossChunk9</a></h3>
+<pre class="source" tabindex="0"><code>theorem localCrossChunk9 : checkRange 288 18 (fun v =&gt; decide (CrossingLocalProps v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5045a0b42c4a8700">
+<h3><a href="#d-5045a0b42c4a8700">HananiTutteGenusThree.Planarization.localCross_valid</a></h3>
+<pre class="source" tabindex="0"><code>theorem localCross_valid (i : Nat) (hi : i&lt;306) : ((fun v =&gt; decide (CrossingLocalProps v))) i=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c0ae1063c29c7dae">
+<h3><a href="#d-c0ae1063c29c7dae">HananiTutteGenusThree.Planarization.spoke0Chunk0</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke0Chunk0 : checkRange 0 24 (fun v =&gt; decide (SpokeProps 0 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ac045213f110a6b3">
+<h3><a href="#d-ac045213f110a6b3">HananiTutteGenusThree.Planarization.spoke0Chunk1</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke0Chunk1 : checkRange 24 24 (fun v =&gt; decide (SpokeProps 0 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L85">Source · L85 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b0bd62a30e1635ac">
+<h3><a href="#d-b0bd62a30e1635ac">HananiTutteGenusThree.Planarization.spoke0Chunk2</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke0Chunk2 : checkRange 48 24 (fun v =&gt; decide (SpokeProps 0 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L86">Source · L86 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f91e75da01f6cce6">
+<h3><a href="#d-f91e75da01f6cce6">HananiTutteGenusThree.Planarization.spoke0Chunk3</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke0Chunk3 : checkRange 72 24 (fun v =&gt; decide (SpokeProps 0 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6f4a1c6af88953c3">
+<h3><a href="#d-6f4a1c6af88953c3">HananiTutteGenusThree.Planarization.spoke0Chunk4</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke0Chunk4 : checkRange 96 24 (fun v =&gt; decide (SpokeProps 0 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-debf497681a75642">
+<h3><a href="#d-debf497681a75642">HananiTutteGenusThree.Planarization.spoke0Chunk5</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke0Chunk5 : checkRange 120 24 (fun v =&gt; decide (SpokeProps 0 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L89">Source · L89 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c2956e061586b22b">
+<h3><a href="#d-c2956e061586b22b">HananiTutteGenusThree.Planarization.spoke0Chunk6</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke0Chunk6 : checkRange 144 24 (fun v =&gt; decide (SpokeProps 0 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L90">Source · L90 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d08a656f75eebc0c">
+<h3><a href="#d-d08a656f75eebc0c">HananiTutteGenusThree.Planarization.spoke0Chunk7</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke0Chunk7 : checkRange 168 24 (fun v =&gt; decide (SpokeProps 0 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L91">Source · L91 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9183e01d77830762">
+<h3><a href="#d-9183e01d77830762">HananiTutteGenusThree.Planarization.spoke0Chunk8</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke0Chunk8 : checkRange 192 24 (fun v =&gt; decide (SpokeProps 0 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L92">Source · L92 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-efbe307f8073a860">
+<h3><a href="#d-efbe307f8073a860">HananiTutteGenusThree.Planarization.spoke0Chunk9</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke0Chunk9 : checkRange 216 24 (fun v =&gt; decide (SpokeProps 0 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L93">Source · L93 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-abaf833259d01b56">
+<h3><a href="#d-abaf833259d01b56">HananiTutteGenusThree.Planarization.spoke0Chunk10</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke0Chunk10 : checkRange 240 24 (fun v =&gt; decide (SpokeProps 0 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L94">Source · L94 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f9bea488a43bc824">
+<h3><a href="#d-f9bea488a43bc824">HananiTutteGenusThree.Planarization.spoke0Chunk11</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke0Chunk11 : checkRange 264 24 (fun v =&gt; decide (SpokeProps 0 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L95">Source · L95 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-178f98aad46f6a61">
+<h3><a href="#d-178f98aad46f6a61">HananiTutteGenusThree.Planarization.spoke0Chunk12</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke0Chunk12 : checkRange 288 18 (fun v =&gt; decide (SpokeProps 0 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L96">Source · L96 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d5be6175ffc24c4f">
+<h3><a href="#d-d5be6175ffc24c4f">HananiTutteGenusThree.Planarization.spoke0_valid</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke0_valid (i : Nat) (hi : i&lt;306) : ((fun v =&gt; decide (SpokeProps 0 v))) i=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L98">Source · L98 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f5338e3eafada0f6">
+<h3><a href="#d-f5338e3eafada0f6">HananiTutteGenusThree.Planarization.localColor0Chunk0</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor0Chunk0 : checkRange 0 32 (fun v =&gt; decide (LocalColorProps 0 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L149">Source · L149 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-06d64f2a8e056ced">
+<h3><a href="#d-06d64f2a8e056ced">HananiTutteGenusThree.Planarization.localColor0Chunk1</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor0Chunk1 : checkRange 32 32 (fun v =&gt; decide (LocalColorProps 0 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L150">Source · L150 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5e383c0c1e41cc79">
+<h3><a href="#d-5e383c0c1e41cc79">HananiTutteGenusThree.Planarization.localColor0Chunk2</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor0Chunk2 : checkRange 64 32 (fun v =&gt; decide (LocalColorProps 0 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L151">Source · L151 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3846a40e5a238ed1">
+<h3><a href="#d-3846a40e5a238ed1">HananiTutteGenusThree.Planarization.localColor0Chunk3</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor0Chunk3 : checkRange 96 32 (fun v =&gt; decide (LocalColorProps 0 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L152">Source · L152 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c38cb933fbec0639">
+<h3><a href="#d-c38cb933fbec0639">HananiTutteGenusThree.Planarization.localColor0Chunk4</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor0Chunk4 : checkRange 128 32 (fun v =&gt; decide (LocalColorProps 0 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L153">Source · L153 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4e888ca310fe5c97">
+<h3><a href="#d-4e888ca310fe5c97">HananiTutteGenusThree.Planarization.localColor0Chunk5</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor0Chunk5 : checkRange 160 32 (fun v =&gt; decide (LocalColorProps 0 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L154">Source · L154 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-45ac69d27c8e1eb3">
+<h3><a href="#d-45ac69d27c8e1eb3">HananiTutteGenusThree.Planarization.localColor0Chunk6</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor0Chunk6 : checkRange 192 32 (fun v =&gt; decide (LocalColorProps 0 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L155">Source · L155 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8215ef54a4d5d640">
+<h3><a href="#d-8215ef54a4d5d640">HananiTutteGenusThree.Planarization.localColor0Chunk7</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor0Chunk7 : checkRange 224 32 (fun v =&gt; decide (LocalColorProps 0 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L156">Source · L156 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-14567eb4bac62b12">
+<h3><a href="#d-14567eb4bac62b12">HananiTutteGenusThree.Planarization.localColor0Chunk8</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor0Chunk8 : checkRange 256 32 (fun v =&gt; decide (LocalColorProps 0 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L157">Source · L157 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0c64e93734864e85">
+<h3><a href="#d-0c64e93734864e85">HananiTutteGenusThree.Planarization.localColor0Chunk9</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor0Chunk9 : checkRange 288 18 (fun v =&gt; decide (LocalColorProps 0 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L158">Source · L158 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d74f6ecc9cea2774">
+<h3><a href="#d-d74f6ecc9cea2774">HananiTutteGenusThree.Planarization.localColor0_valid</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor0_valid (i : Nat) (hi : i&lt;306) : ((fun v =&gt; decide (LocalColorProps 0 v))) i=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L160">Source · L160 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bb30969003a5a4e3">
+<h3><a href="#d-bb30969003a5a4e3">HananiTutteGenusThree.Planarization.spoke1Chunk0</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke1Chunk0 : checkRange 0 24 (fun v =&gt; decide (SpokeProps 1 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L199">Source · L199 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1795247e103cac00">
+<h3><a href="#d-1795247e103cac00">HananiTutteGenusThree.Planarization.spoke1Chunk1</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke1Chunk1 : checkRange 24 24 (fun v =&gt; decide (SpokeProps 1 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L200">Source · L200 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-056cab47852c8fe5">
+<h3><a href="#d-056cab47852c8fe5">HananiTutteGenusThree.Planarization.spoke1Chunk2</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke1Chunk2 : checkRange 48 24 (fun v =&gt; decide (SpokeProps 1 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L201">Source · L201 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4ee62c3745a94d99">
+<h3><a href="#d-4ee62c3745a94d99">HananiTutteGenusThree.Planarization.spoke1Chunk3</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke1Chunk3 : checkRange 72 24 (fun v =&gt; decide (SpokeProps 1 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L202">Source · L202 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-857b41e2d991efb2">
+<h3><a href="#d-857b41e2d991efb2">HananiTutteGenusThree.Planarization.spoke1Chunk4</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke1Chunk4 : checkRange 96 24 (fun v =&gt; decide (SpokeProps 1 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L203">Source · L203 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-32a0b0e3eac616b8">
+<h3><a href="#d-32a0b0e3eac616b8">HananiTutteGenusThree.Planarization.spoke1Chunk5</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke1Chunk5 : checkRange 120 24 (fun v =&gt; decide (SpokeProps 1 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L204">Source · L204 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-abba51c4d30ff21d">
+<h3><a href="#d-abba51c4d30ff21d">HananiTutteGenusThree.Planarization.spoke1Chunk6</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke1Chunk6 : checkRange 144 24 (fun v =&gt; decide (SpokeProps 1 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L205">Source · L205 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0e954179049fe1eb">
+<h3><a href="#d-0e954179049fe1eb">HananiTutteGenusThree.Planarization.spoke1Chunk7</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke1Chunk7 : checkRange 168 24 (fun v =&gt; decide (SpokeProps 1 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L206">Source · L206 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-93a225359038df08">
+<h3><a href="#d-93a225359038df08">HananiTutteGenusThree.Planarization.spoke1Chunk8</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke1Chunk8 : checkRange 192 24 (fun v =&gt; decide (SpokeProps 1 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L207">Source · L207 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-957b19e1be7c4f04">
+<h3><a href="#d-957b19e1be7c4f04">HananiTutteGenusThree.Planarization.spoke1Chunk9</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke1Chunk9 : checkRange 216 24 (fun v =&gt; decide (SpokeProps 1 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L208">Source · L208 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f33f2dd181bffe91">
+<h3><a href="#d-f33f2dd181bffe91">HananiTutteGenusThree.Planarization.spoke1Chunk10</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke1Chunk10 : checkRange 240 24 (fun v =&gt; decide (SpokeProps 1 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L209">Source · L209 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5152517561d6c44b">
+<h3><a href="#d-5152517561d6c44b">HananiTutteGenusThree.Planarization.spoke1Chunk11</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke1Chunk11 : checkRange 264 24 (fun v =&gt; decide (SpokeProps 1 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L210">Source · L210 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bfa50e02db31e68c">
+<h3><a href="#d-bfa50e02db31e68c">HananiTutteGenusThree.Planarization.spoke1Chunk12</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke1Chunk12 : checkRange 288 18 (fun v =&gt; decide (SpokeProps 1 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L211">Source · L211 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-775d508378accf6d">
+<h3><a href="#d-775d508378accf6d">HananiTutteGenusThree.Planarization.spoke1_valid</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke1_valid (i : Nat) (hi : i&lt;306) : ((fun v =&gt; decide (SpokeProps 1 v))) i=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L213">Source · L213 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8b728d7da006bc69">
+<h3><a href="#d-8b728d7da006bc69">HananiTutteGenusThree.Planarization.localColor1Chunk0</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor1Chunk0 : checkRange 0 32 (fun v =&gt; decide (LocalColorProps 1 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L264">Source · L264 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cad546bdcd1ff1af">
+<h3><a href="#d-cad546bdcd1ff1af">HananiTutteGenusThree.Planarization.localColor1Chunk1</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor1Chunk1 : checkRange 32 32 (fun v =&gt; decide (LocalColorProps 1 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L265">Source · L265 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-22adc984030d466d">
+<h3><a href="#d-22adc984030d466d">HananiTutteGenusThree.Planarization.localColor1Chunk2</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor1Chunk2 : checkRange 64 32 (fun v =&gt; decide (LocalColorProps 1 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L266">Source · L266 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-189170dd8d65015b">
+<h3><a href="#d-189170dd8d65015b">HananiTutteGenusThree.Planarization.localColor1Chunk3</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor1Chunk3 : checkRange 96 32 (fun v =&gt; decide (LocalColorProps 1 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L267">Source · L267 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-034ab2809cbc20a4">
+<h3><a href="#d-034ab2809cbc20a4">HananiTutteGenusThree.Planarization.localColor1Chunk4</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor1Chunk4 : checkRange 128 32 (fun v =&gt; decide (LocalColorProps 1 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L268">Source · L268 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9f23b23ee63820e4">
+<h3><a href="#d-9f23b23ee63820e4">HananiTutteGenusThree.Planarization.localColor1Chunk5</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor1Chunk5 : checkRange 160 32 (fun v =&gt; decide (LocalColorProps 1 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L269">Source · L269 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2dbcbd7e18de1491">
+<h3><a href="#d-2dbcbd7e18de1491">HananiTutteGenusThree.Planarization.localColor1Chunk6</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor1Chunk6 : checkRange 192 32 (fun v =&gt; decide (LocalColorProps 1 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L270">Source · L270 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a8489e5403a5b698">
+<h3><a href="#d-a8489e5403a5b698">HananiTutteGenusThree.Planarization.localColor1Chunk7</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor1Chunk7 : checkRange 224 32 (fun v =&gt; decide (LocalColorProps 1 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L271">Source · L271 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8e3a2567864aebf9">
+<h3><a href="#d-8e3a2567864aebf9">HananiTutteGenusThree.Planarization.localColor1Chunk8</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor1Chunk8 : checkRange 256 32 (fun v =&gt; decide (LocalColorProps 1 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L272">Source · L272 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-afbc9ad558ad1d05">
+<h3><a href="#d-afbc9ad558ad1d05">HananiTutteGenusThree.Planarization.localColor1Chunk9</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor1Chunk9 : checkRange 288 18 (fun v =&gt; decide (LocalColorProps 1 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L273">Source · L273 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2ae51f267f9a7a38">
+<h3><a href="#d-2ae51f267f9a7a38">HananiTutteGenusThree.Planarization.localColor1_valid</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor1_valid (i : Nat) (hi : i&lt;306) : ((fun v =&gt; decide (LocalColorProps 1 v))) i=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L275">Source · L275 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f4d7943d7a525580">
+<h3><a href="#d-f4d7943d7a525580">HananiTutteGenusThree.Planarization.spoke2Chunk0</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke2Chunk0 : checkRange 0 24 (fun v =&gt; decide (SpokeProps 2 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L314">Source · L314 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b5c5696877676d5d">
+<h3><a href="#d-b5c5696877676d5d">HananiTutteGenusThree.Planarization.spoke2Chunk1</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke2Chunk1 : checkRange 24 24 (fun v =&gt; decide (SpokeProps 2 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L315">Source · L315 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2a872b34b28876ad">
+<h3><a href="#d-2a872b34b28876ad">HananiTutteGenusThree.Planarization.spoke2Chunk2</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke2Chunk2 : checkRange 48 24 (fun v =&gt; decide (SpokeProps 2 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L316">Source · L316 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6f7a7744dbf36937">
+<h3><a href="#d-6f7a7744dbf36937">HananiTutteGenusThree.Planarization.spoke2Chunk3</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke2Chunk3 : checkRange 72 24 (fun v =&gt; decide (SpokeProps 2 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L317">Source · L317 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-552cdcdadaa576aa">
+<h3><a href="#d-552cdcdadaa576aa">HananiTutteGenusThree.Planarization.spoke2Chunk4</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke2Chunk4 : checkRange 96 24 (fun v =&gt; decide (SpokeProps 2 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L318">Source · L318 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fe92ea680201703c">
+<h3><a href="#d-fe92ea680201703c">HananiTutteGenusThree.Planarization.spoke2Chunk5</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke2Chunk5 : checkRange 120 24 (fun v =&gt; decide (SpokeProps 2 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L319">Source · L319 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e1f42bf3c106cd04">
+<h3><a href="#d-e1f42bf3c106cd04">HananiTutteGenusThree.Planarization.spoke2Chunk6</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke2Chunk6 : checkRange 144 24 (fun v =&gt; decide (SpokeProps 2 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L320">Source · L320 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1c17b2ad8a2a0180">
+<h3><a href="#d-1c17b2ad8a2a0180">HananiTutteGenusThree.Planarization.spoke2Chunk7</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke2Chunk7 : checkRange 168 24 (fun v =&gt; decide (SpokeProps 2 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L321">Source · L321 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-657c76cdea3edea1">
+<h3><a href="#d-657c76cdea3edea1">HananiTutteGenusThree.Planarization.spoke2Chunk8</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke2Chunk8 : checkRange 192 24 (fun v =&gt; decide (SpokeProps 2 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L322">Source · L322 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-85bf276bf1d1514e">
+<h3><a href="#d-85bf276bf1d1514e">HananiTutteGenusThree.Planarization.spoke2Chunk9</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke2Chunk9 : checkRange 216 24 (fun v =&gt; decide (SpokeProps 2 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L323">Source · L323 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c706d6e0353d2048">
+<h3><a href="#d-c706d6e0353d2048">HananiTutteGenusThree.Planarization.spoke2Chunk10</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke2Chunk10 : checkRange 240 24 (fun v =&gt; decide (SpokeProps 2 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L324">Source · L324 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-78c6df3db979d43e">
+<h3><a href="#d-78c6df3db979d43e">HananiTutteGenusThree.Planarization.spoke2Chunk11</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke2Chunk11 : checkRange 264 24 (fun v =&gt; decide (SpokeProps 2 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L325">Source · L325 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1276daa86e6987d6">
+<h3><a href="#d-1276daa86e6987d6">HananiTutteGenusThree.Planarization.spoke2Chunk12</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke2Chunk12 : checkRange 288 18 (fun v =&gt; decide (SpokeProps 2 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L326">Source · L326 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aaa6e17a108c14b9">
+<h3><a href="#d-aaa6e17a108c14b9">HananiTutteGenusThree.Planarization.spoke2_valid</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke2_valid (i : Nat) (hi : i&lt;306) : ((fun v =&gt; decide (SpokeProps 2 v))) i=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L328">Source · L328 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ee5b5994f3195376">
+<h3><a href="#d-ee5b5994f3195376">HananiTutteGenusThree.Planarization.localColor2Chunk0</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor2Chunk0 : checkRange 0 32 (fun v =&gt; decide (LocalColorProps 2 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L379">Source · L379 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6e091d9b5575e5d4">
+<h3><a href="#d-6e091d9b5575e5d4">HananiTutteGenusThree.Planarization.localColor2Chunk1</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor2Chunk1 : checkRange 32 32 (fun v =&gt; decide (LocalColorProps 2 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L380">Source · L380 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5e8547e3a24eff51">
+<h3><a href="#d-5e8547e3a24eff51">HananiTutteGenusThree.Planarization.localColor2Chunk2</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor2Chunk2 : checkRange 64 32 (fun v =&gt; decide (LocalColorProps 2 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L381">Source · L381 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a8f89c079582e8a5">
+<h3><a href="#d-a8f89c079582e8a5">HananiTutteGenusThree.Planarization.localColor2Chunk3</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor2Chunk3 : checkRange 96 32 (fun v =&gt; decide (LocalColorProps 2 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L382">Source · L382 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ad9a0043ca6c8a5f">
+<h3><a href="#d-ad9a0043ca6c8a5f">HananiTutteGenusThree.Planarization.localColor2Chunk4</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor2Chunk4 : checkRange 128 32 (fun v =&gt; decide (LocalColorProps 2 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L383">Source · L383 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6546b9ccb6b32eee">
+<h3><a href="#d-6546b9ccb6b32eee">HananiTutteGenusThree.Planarization.localColor2Chunk5</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor2Chunk5 : checkRange 160 32 (fun v =&gt; decide (LocalColorProps 2 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L384">Source · L384 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-43f16c6202b217ab">
+<h3><a href="#d-43f16c6202b217ab">HananiTutteGenusThree.Planarization.localColor2Chunk6</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor2Chunk6 : checkRange 192 32 (fun v =&gt; decide (LocalColorProps 2 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L385">Source · L385 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cd0f62cbe1c329ba">
+<h3><a href="#d-cd0f62cbe1c329ba">HananiTutteGenusThree.Planarization.localColor2Chunk7</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor2Chunk7 : checkRange 224 32 (fun v =&gt; decide (LocalColorProps 2 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L386">Source · L386 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a1b5ee42d3a090b4">
+<h3><a href="#d-a1b5ee42d3a090b4">HananiTutteGenusThree.Planarization.localColor2Chunk8</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor2Chunk8 : checkRange 256 32 (fun v =&gt; decide (LocalColorProps 2 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L387">Source · L387 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1e0c2e0c1a6b7328">
+<h3><a href="#d-1e0c2e0c1a6b7328">HananiTutteGenusThree.Planarization.localColor2Chunk9</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor2Chunk9 : checkRange 288 18 (fun v =&gt; decide (LocalColorProps 2 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L388">Source · L388 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-876e2300593e7a6f">
+<h3><a href="#d-876e2300593e7a6f">HananiTutteGenusThree.Planarization.localColor2_valid</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor2_valid (i : Nat) (hi : i&lt;306) : ((fun v =&gt; decide (LocalColorProps 2 v))) i=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L390">Source · L390 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-45af75134aef7083">
+<h3><a href="#d-45af75134aef7083">HananiTutteGenusThree.Planarization.spoke3Chunk0</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke3Chunk0 : checkRange 0 24 (fun v =&gt; decide (SpokeProps 3 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L429">Source · L429 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f51a3ac597a35161">
+<h3><a href="#d-f51a3ac597a35161">HananiTutteGenusThree.Planarization.spoke3Chunk1</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke3Chunk1 : checkRange 24 24 (fun v =&gt; decide (SpokeProps 3 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L430">Source · L430 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8e1eece69fbd56eb">
+<h3><a href="#d-8e1eece69fbd56eb">HananiTutteGenusThree.Planarization.spoke3Chunk2</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke3Chunk2 : checkRange 48 24 (fun v =&gt; decide (SpokeProps 3 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L431">Source · L431 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9e394d1681cbd897">
+<h3><a href="#d-9e394d1681cbd897">HananiTutteGenusThree.Planarization.spoke3Chunk3</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke3Chunk3 : checkRange 72 24 (fun v =&gt; decide (SpokeProps 3 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L432">Source · L432 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-877c94a059d5588e">
+<h3><a href="#d-877c94a059d5588e">HananiTutteGenusThree.Planarization.spoke3Chunk4</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke3Chunk4 : checkRange 96 24 (fun v =&gt; decide (SpokeProps 3 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L433">Source · L433 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cc78fb80c805fdd6">
+<h3><a href="#d-cc78fb80c805fdd6">HananiTutteGenusThree.Planarization.spoke3Chunk5</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke3Chunk5 : checkRange 120 24 (fun v =&gt; decide (SpokeProps 3 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L434">Source · L434 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-100bc12ba6cc4e61">
+<h3><a href="#d-100bc12ba6cc4e61">HananiTutteGenusThree.Planarization.spoke3Chunk6</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke3Chunk6 : checkRange 144 24 (fun v =&gt; decide (SpokeProps 3 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L435">Source · L435 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-61f0def380ab020c">
+<h3><a href="#d-61f0def380ab020c">HananiTutteGenusThree.Planarization.spoke3Chunk7</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke3Chunk7 : checkRange 168 24 (fun v =&gt; decide (SpokeProps 3 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L436">Source · L436 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e0c89a2a1a557856">
+<h3><a href="#d-e0c89a2a1a557856">HananiTutteGenusThree.Planarization.spoke3Chunk8</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke3Chunk8 : checkRange 192 24 (fun v =&gt; decide (SpokeProps 3 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L437">Source · L437 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-104bc32e3771ddbf">
+<h3><a href="#d-104bc32e3771ddbf">HananiTutteGenusThree.Planarization.spoke3Chunk9</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke3Chunk9 : checkRange 216 24 (fun v =&gt; decide (SpokeProps 3 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L438">Source · L438 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f86a7e7fe761170d">
+<h3><a href="#d-f86a7e7fe761170d">HananiTutteGenusThree.Planarization.spoke3Chunk10</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke3Chunk10 : checkRange 240 24 (fun v =&gt; decide (SpokeProps 3 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L439">Source · L439 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2b8110e07b1d6830">
+<h3><a href="#d-2b8110e07b1d6830">HananiTutteGenusThree.Planarization.spoke3Chunk11</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke3Chunk11 : checkRange 264 24 (fun v =&gt; decide (SpokeProps 3 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L440">Source · L440 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f9f43646387fdc6e">
+<h3><a href="#d-f9f43646387fdc6e">HananiTutteGenusThree.Planarization.spoke3Chunk12</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke3Chunk12 : checkRange 288 18 (fun v =&gt; decide (SpokeProps 3 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L441">Source · L441 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5b117380de91f3b6">
+<h3><a href="#d-5b117380de91f3b6">HananiTutteGenusThree.Planarization.spoke3_valid</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke3_valid (i : Nat) (hi : i&lt;306) : ((fun v =&gt; decide (SpokeProps 3 v))) i=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L443">Source · L443 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-24f764f1a459b484">
+<h3><a href="#d-24f764f1a459b484">HananiTutteGenusThree.Planarization.localColor3Chunk0</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor3Chunk0 : checkRange 0 32 (fun v =&gt; decide (LocalColorProps 3 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L494">Source · L494 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cf83fcabc0a298a8">
+<h3><a href="#d-cf83fcabc0a298a8">HananiTutteGenusThree.Planarization.localColor3Chunk1</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor3Chunk1 : checkRange 32 32 (fun v =&gt; decide (LocalColorProps 3 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L495">Source · L495 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a05eec7fe7a15220">
+<h3><a href="#d-a05eec7fe7a15220">HananiTutteGenusThree.Planarization.localColor3Chunk2</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor3Chunk2 : checkRange 64 32 (fun v =&gt; decide (LocalColorProps 3 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L496">Source · L496 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6f2c78f5143f06da">
+<h3><a href="#d-6f2c78f5143f06da">HananiTutteGenusThree.Planarization.localColor3Chunk3</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor3Chunk3 : checkRange 96 32 (fun v =&gt; decide (LocalColorProps 3 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L497">Source · L497 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a4a893f1710a7a6c">
+<h3><a href="#d-a4a893f1710a7a6c">HananiTutteGenusThree.Planarization.localColor3Chunk4</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor3Chunk4 : checkRange 128 32 (fun v =&gt; decide (LocalColorProps 3 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L498">Source · L498 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fd117a4c8935810a">
+<h3><a href="#d-fd117a4c8935810a">HananiTutteGenusThree.Planarization.localColor3Chunk5</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor3Chunk5 : checkRange 160 32 (fun v =&gt; decide (LocalColorProps 3 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L499">Source · L499 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ddc01b05676473f2">
+<h3><a href="#d-ddc01b05676473f2">HananiTutteGenusThree.Planarization.localColor3Chunk6</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor3Chunk6 : checkRange 192 32 (fun v =&gt; decide (LocalColorProps 3 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L500">Source · L500 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1772d5ceddda7152">
+<h3><a href="#d-1772d5ceddda7152">HananiTutteGenusThree.Planarization.localColor3Chunk7</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor3Chunk7 : checkRange 224 32 (fun v =&gt; decide (LocalColorProps 3 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L501">Source · L501 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f5b9cd0be84d39dc">
+<h3><a href="#d-f5b9cd0be84d39dc">HananiTutteGenusThree.Planarization.localColor3Chunk8</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor3Chunk8 : checkRange 256 32 (fun v =&gt; decide (LocalColorProps 3 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L502">Source · L502 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-71dbbf8264f1e31b">
+<h3><a href="#d-71dbbf8264f1e31b">HananiTutteGenusThree.Planarization.localColor3Chunk9</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor3Chunk9 : checkRange 288 18 (fun v =&gt; decide (LocalColorProps 3 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L503">Source · L503 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-883f20902f085f28">
+<h3><a href="#d-883f20902f085f28">HananiTutteGenusThree.Planarization.localColor3_valid</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor3_valid (i : Nat) (hi : i&lt;306) : ((fun v =&gt; decide (LocalColorProps 3 v))) i=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L505">Source · L505 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-76ef178c90ad703e">
+<h3><a href="#d-76ef178c90ad703e">HananiTutteGenusThree.Planarization.spoke4Chunk0</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke4Chunk0 : checkRange 0 24 (fun v =&gt; decide (SpokeProps 4 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L544">Source · L544 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2fa434d7c860c0a6">
+<h3><a href="#d-2fa434d7c860c0a6">HananiTutteGenusThree.Planarization.spoke4Chunk1</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke4Chunk1 : checkRange 24 24 (fun v =&gt; decide (SpokeProps 4 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L545">Source · L545 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-85f979ddfcb06dbf">
+<h3><a href="#d-85f979ddfcb06dbf">HananiTutteGenusThree.Planarization.spoke4Chunk2</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke4Chunk2 : checkRange 48 24 (fun v =&gt; decide (SpokeProps 4 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L546">Source · L546 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-26cc9010124b573a">
+<h3><a href="#d-26cc9010124b573a">HananiTutteGenusThree.Planarization.spoke4Chunk3</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke4Chunk3 : checkRange 72 24 (fun v =&gt; decide (SpokeProps 4 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L547">Source · L547 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2fd6e4efc7d836b2">
+<h3><a href="#d-2fd6e4efc7d836b2">HananiTutteGenusThree.Planarization.spoke4Chunk4</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke4Chunk4 : checkRange 96 24 (fun v =&gt; decide (SpokeProps 4 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L548">Source · L548 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e3457a1f969ba78b">
+<h3><a href="#d-e3457a1f969ba78b">HananiTutteGenusThree.Planarization.spoke4Chunk5</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke4Chunk5 : checkRange 120 24 (fun v =&gt; decide (SpokeProps 4 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L549">Source · L549 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-666c359f7e19fb8e">
+<h3><a href="#d-666c359f7e19fb8e">HananiTutteGenusThree.Planarization.spoke4Chunk6</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke4Chunk6 : checkRange 144 24 (fun v =&gt; decide (SpokeProps 4 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L550">Source · L550 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-93882b39440983ee">
+<h3><a href="#d-93882b39440983ee">HananiTutteGenusThree.Planarization.spoke4Chunk7</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke4Chunk7 : checkRange 168 24 (fun v =&gt; decide (SpokeProps 4 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L551">Source · L551 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e819c218332e8fb0">
+<h3><a href="#d-e819c218332e8fb0">HananiTutteGenusThree.Planarization.spoke4Chunk8</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke4Chunk8 : checkRange 192 24 (fun v =&gt; decide (SpokeProps 4 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L552">Source · L552 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c11fa8ee83e95d4a">
+<h3><a href="#d-c11fa8ee83e95d4a">HananiTutteGenusThree.Planarization.spoke4Chunk9</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke4Chunk9 : checkRange 216 24 (fun v =&gt; decide (SpokeProps 4 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L553">Source · L553 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2ec0ae9ecdf4ebbd">
+<h3><a href="#d-2ec0ae9ecdf4ebbd">HananiTutteGenusThree.Planarization.spoke4Chunk10</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke4Chunk10 : checkRange 240 24 (fun v =&gt; decide (SpokeProps 4 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L554">Source · L554 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cd445820e716b03f">
+<h3><a href="#d-cd445820e716b03f">HananiTutteGenusThree.Planarization.spoke4Chunk11</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke4Chunk11 : checkRange 264 24 (fun v =&gt; decide (SpokeProps 4 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L555">Source · L555 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1bdd334f4eb2e847">
+<h3><a href="#d-1bdd334f4eb2e847">HananiTutteGenusThree.Planarization.spoke4Chunk12</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke4Chunk12 : checkRange 288 18 (fun v =&gt; decide (SpokeProps 4 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L556">Source · L556 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-82a313a41d561c46">
+<h3><a href="#d-82a313a41d561c46">HananiTutteGenusThree.Planarization.spoke4_valid</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke4_valid (i : Nat) (hi : i&lt;306) : ((fun v =&gt; decide (SpokeProps 4 v))) i=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L558">Source · L558 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e8eb67c1d5f0d7ab">
+<h3><a href="#d-e8eb67c1d5f0d7ab">HananiTutteGenusThree.Planarization.localColor4Chunk0</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor4Chunk0 : checkRange 0 32 (fun v =&gt; decide (LocalColorProps 4 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L609">Source · L609 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1df478d23c5080d0">
+<h3><a href="#d-1df478d23c5080d0">HananiTutteGenusThree.Planarization.localColor4Chunk1</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor4Chunk1 : checkRange 32 32 (fun v =&gt; decide (LocalColorProps 4 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L610">Source · L610 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-169264b6e693312d">
+<h3><a href="#d-169264b6e693312d">HananiTutteGenusThree.Planarization.localColor4Chunk2</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor4Chunk2 : checkRange 64 32 (fun v =&gt; decide (LocalColorProps 4 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L611">Source · L611 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f4cb8d1aedbc3f90">
+<h3><a href="#d-f4cb8d1aedbc3f90">HananiTutteGenusThree.Planarization.localColor4Chunk3</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor4Chunk3 : checkRange 96 32 (fun v =&gt; decide (LocalColorProps 4 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L612">Source · L612 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ade2de7bce49727d">
+<h3><a href="#d-ade2de7bce49727d">HananiTutteGenusThree.Planarization.localColor4Chunk4</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor4Chunk4 : checkRange 128 32 (fun v =&gt; decide (LocalColorProps 4 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L613">Source · L613 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5195033a7ed58bca">
+<h3><a href="#d-5195033a7ed58bca">HananiTutteGenusThree.Planarization.localColor4Chunk5</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor4Chunk5 : checkRange 160 32 (fun v =&gt; decide (LocalColorProps 4 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L614">Source · L614 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-add92fed3b58743b">
+<h3><a href="#d-add92fed3b58743b">HananiTutteGenusThree.Planarization.localColor4Chunk6</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor4Chunk6 : checkRange 192 32 (fun v =&gt; decide (LocalColorProps 4 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L615">Source · L615 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-10a57d5e9b46a067">
+<h3><a href="#d-10a57d5e9b46a067">HananiTutteGenusThree.Planarization.localColor4Chunk7</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor4Chunk7 : checkRange 224 32 (fun v =&gt; decide (LocalColorProps 4 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L616">Source · L616 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e13c95093e3f17c8">
+<h3><a href="#d-e13c95093e3f17c8">HananiTutteGenusThree.Planarization.localColor4Chunk8</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor4Chunk8 : checkRange 256 32 (fun v =&gt; decide (LocalColorProps 4 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L617">Source · L617 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-746eff512095824e">
+<h3><a href="#d-746eff512095824e">HananiTutteGenusThree.Planarization.localColor4Chunk9</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor4Chunk9 : checkRange 288 18 (fun v =&gt; decide (LocalColorProps 4 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L618">Source · L618 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-023d2b70aaf4c0a7">
+<h3><a href="#d-023d2b70aaf4c0a7">HananiTutteGenusThree.Planarization.localColor4_valid</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor4_valid (i : Nat) (hi : i&lt;306) : ((fun v =&gt; decide (LocalColorProps 4 v))) i=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L620">Source · L620 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e1424834add7ac8d">
+<h3><a href="#d-e1424834add7ac8d">HananiTutteGenusThree.Planarization.spoke5Chunk0</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke5Chunk0 : checkRange 0 24 (fun v =&gt; decide (SpokeProps 5 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L659">Source · L659 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eb4f2835900b6f91">
+<h3><a href="#d-eb4f2835900b6f91">HananiTutteGenusThree.Planarization.spoke5Chunk1</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke5Chunk1 : checkRange 24 24 (fun v =&gt; decide (SpokeProps 5 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L660">Source · L660 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9259815a3799fd48">
+<h3><a href="#d-9259815a3799fd48">HananiTutteGenusThree.Planarization.spoke5Chunk2</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke5Chunk2 : checkRange 48 24 (fun v =&gt; decide (SpokeProps 5 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L661">Source · L661 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1b40ffa01814b9e5">
+<h3><a href="#d-1b40ffa01814b9e5">HananiTutteGenusThree.Planarization.spoke5Chunk3</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke5Chunk3 : checkRange 72 24 (fun v =&gt; decide (SpokeProps 5 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L662">Source · L662 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-53a460aeb4d3c496">
+<h3><a href="#d-53a460aeb4d3c496">HananiTutteGenusThree.Planarization.spoke5Chunk4</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke5Chunk4 : checkRange 96 24 (fun v =&gt; decide (SpokeProps 5 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L663">Source · L663 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b81b4878e4843418">
+<h3><a href="#d-b81b4878e4843418">HananiTutteGenusThree.Planarization.spoke5Chunk5</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke5Chunk5 : checkRange 120 24 (fun v =&gt; decide (SpokeProps 5 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L664">Source · L664 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9a28fd9593328118">
+<h3><a href="#d-9a28fd9593328118">HananiTutteGenusThree.Planarization.spoke5Chunk6</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke5Chunk6 : checkRange 144 24 (fun v =&gt; decide (SpokeProps 5 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L665">Source · L665 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b25697c4fe16349c">
+<h3><a href="#d-b25697c4fe16349c">HananiTutteGenusThree.Planarization.spoke5Chunk7</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke5Chunk7 : checkRange 168 24 (fun v =&gt; decide (SpokeProps 5 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L666">Source · L666 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7e4244cb87b1b15a">
+<h3><a href="#d-7e4244cb87b1b15a">HananiTutteGenusThree.Planarization.spoke5Chunk8</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke5Chunk8 : checkRange 192 24 (fun v =&gt; decide (SpokeProps 5 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L667">Source · L667 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f9527fbc32b142d8">
+<h3><a href="#d-f9527fbc32b142d8">HananiTutteGenusThree.Planarization.spoke5Chunk9</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke5Chunk9 : checkRange 216 24 (fun v =&gt; decide (SpokeProps 5 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L668">Source · L668 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-263dd1783ee1415e">
+<h3><a href="#d-263dd1783ee1415e">HananiTutteGenusThree.Planarization.spoke5Chunk10</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke5Chunk10 : checkRange 240 24 (fun v =&gt; decide (SpokeProps 5 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L669">Source · L669 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a744e5d19dc9fa9b">
+<h3><a href="#d-a744e5d19dc9fa9b">HananiTutteGenusThree.Planarization.spoke5Chunk11</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke5Chunk11 : checkRange 264 24 (fun v =&gt; decide (SpokeProps 5 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L670">Source · L670 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b59c59bb45ad1653">
+<h3><a href="#d-b59c59bb45ad1653">HananiTutteGenusThree.Planarization.spoke5Chunk12</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke5Chunk12 : checkRange 288 18 (fun v =&gt; decide (SpokeProps 5 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L671">Source · L671 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-709bd6861da10c60">
+<h3><a href="#d-709bd6861da10c60">HananiTutteGenusThree.Planarization.spoke5_valid</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke5_valid (i : Nat) (hi : i&lt;306) : ((fun v =&gt; decide (SpokeProps 5 v))) i=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L673">Source · L673 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-de1ebc9ccc612525">
+<h3><a href="#d-de1ebc9ccc612525">HananiTutteGenusThree.Planarization.localColor5Chunk0</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor5Chunk0 : checkRange 0 32 (fun v =&gt; decide (LocalColorProps 5 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L724">Source · L724 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6a723a385c422afa">
+<h3><a href="#d-6a723a385c422afa">HananiTutteGenusThree.Planarization.localColor5Chunk1</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor5Chunk1 : checkRange 32 32 (fun v =&gt; decide (LocalColorProps 5 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L725">Source · L725 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bc061ac3b9dfc8e2">
+<h3><a href="#d-bc061ac3b9dfc8e2">HananiTutteGenusThree.Planarization.localColor5Chunk2</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor5Chunk2 : checkRange 64 32 (fun v =&gt; decide (LocalColorProps 5 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L726">Source · L726 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-98ccbc0d9881e7b0">
+<h3><a href="#d-98ccbc0d9881e7b0">HananiTutteGenusThree.Planarization.localColor5Chunk3</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor5Chunk3 : checkRange 96 32 (fun v =&gt; decide (LocalColorProps 5 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L727">Source · L727 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-984648dd683bc67f">
+<h3><a href="#d-984648dd683bc67f">HananiTutteGenusThree.Planarization.localColor5Chunk4</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor5Chunk4 : checkRange 128 32 (fun v =&gt; decide (LocalColorProps 5 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L728">Source · L728 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-212d53a36b18a9b3">
+<h3><a href="#d-212d53a36b18a9b3">HananiTutteGenusThree.Planarization.localColor5Chunk5</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor5Chunk5 : checkRange 160 32 (fun v =&gt; decide (LocalColorProps 5 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L729">Source · L729 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6d16c47263ff2260">
+<h3><a href="#d-6d16c47263ff2260">HananiTutteGenusThree.Planarization.localColor5Chunk6</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor5Chunk6 : checkRange 192 32 (fun v =&gt; decide (LocalColorProps 5 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L730">Source · L730 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7bba7afe5aa11d26">
+<h3><a href="#d-7bba7afe5aa11d26">HananiTutteGenusThree.Planarization.localColor5Chunk7</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor5Chunk7 : checkRange 224 32 (fun v =&gt; decide (LocalColorProps 5 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L731">Source · L731 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-42210cec7b5321ff">
+<h3><a href="#d-42210cec7b5321ff">HananiTutteGenusThree.Planarization.localColor5Chunk8</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor5Chunk8 : checkRange 256 32 (fun v =&gt; decide (LocalColorProps 5 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L732">Source · L732 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1960b542f98b657d">
+<h3><a href="#d-1960b542f98b657d">HananiTutteGenusThree.Planarization.localColor5Chunk9</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor5Chunk9 : checkRange 288 18 (fun v =&gt; decide (LocalColorProps 5 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L733">Source · L733 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a735914eeeaa78b5">
+<h3><a href="#d-a735914eeeaa78b5">HananiTutteGenusThree.Planarization.localColor5_valid</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor5_valid (i : Nat) (hi : i&lt;306) : ((fun v =&gt; decide (LocalColorProps 5 v))) i=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L735">Source · L735 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-da52752711d2973d">
+<h3><a href="#d-da52752711d2973d">HananiTutteGenusThree.Planarization.spoke6Chunk0</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke6Chunk0 : checkRange 0 24 (fun v =&gt; decide (SpokeProps 6 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L774">Source · L774 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f436f567dd2e07c7">
+<h3><a href="#d-f436f567dd2e07c7">HananiTutteGenusThree.Planarization.spoke6Chunk1</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke6Chunk1 : checkRange 24 24 (fun v =&gt; decide (SpokeProps 6 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L775">Source · L775 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9263e5f48de74840">
+<h3><a href="#d-9263e5f48de74840">HananiTutteGenusThree.Planarization.spoke6Chunk2</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke6Chunk2 : checkRange 48 24 (fun v =&gt; decide (SpokeProps 6 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L776">Source · L776 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e7d0e1b77b88b43c">
+<h3><a href="#d-e7d0e1b77b88b43c">HananiTutteGenusThree.Planarization.spoke6Chunk3</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke6Chunk3 : checkRange 72 24 (fun v =&gt; decide (SpokeProps 6 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L777">Source · L777 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2d8f41f00108d0a8">
+<h3><a href="#d-2d8f41f00108d0a8">HananiTutteGenusThree.Planarization.spoke6Chunk4</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke6Chunk4 : checkRange 96 24 (fun v =&gt; decide (SpokeProps 6 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L778">Source · L778 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-66004b7d4c22c419">
+<h3><a href="#d-66004b7d4c22c419">HananiTutteGenusThree.Planarization.spoke6Chunk5</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke6Chunk5 : checkRange 120 24 (fun v =&gt; decide (SpokeProps 6 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L779">Source · L779 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-96ce663e45b41643">
+<h3><a href="#d-96ce663e45b41643">HananiTutteGenusThree.Planarization.spoke6Chunk6</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke6Chunk6 : checkRange 144 24 (fun v =&gt; decide (SpokeProps 6 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L780">Source · L780 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aecc73eb05cdacd8">
+<h3><a href="#d-aecc73eb05cdacd8">HananiTutteGenusThree.Planarization.spoke6Chunk7</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke6Chunk7 : checkRange 168 24 (fun v =&gt; decide (SpokeProps 6 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L781">Source · L781 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-60501b8afda91f47">
+<h3><a href="#d-60501b8afda91f47">HananiTutteGenusThree.Planarization.spoke6Chunk8</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke6Chunk8 : checkRange 192 24 (fun v =&gt; decide (SpokeProps 6 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L782">Source · L782 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-61fb12f7168cb75d">
+<h3><a href="#d-61fb12f7168cb75d">HananiTutteGenusThree.Planarization.spoke6Chunk9</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke6Chunk9 : checkRange 216 24 (fun v =&gt; decide (SpokeProps 6 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L783">Source · L783 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-42f2b33145d9c919">
+<h3><a href="#d-42f2b33145d9c919">HananiTutteGenusThree.Planarization.spoke6Chunk10</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke6Chunk10 : checkRange 240 24 (fun v =&gt; decide (SpokeProps 6 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L784">Source · L784 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b178715045cfbe1e">
+<h3><a href="#d-b178715045cfbe1e">HananiTutteGenusThree.Planarization.spoke6Chunk11</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke6Chunk11 : checkRange 264 24 (fun v =&gt; decide (SpokeProps 6 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L785">Source · L785 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2ae42fa674b66dbd">
+<h3><a href="#d-2ae42fa674b66dbd">HananiTutteGenusThree.Planarization.spoke6Chunk12</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke6Chunk12 : checkRange 288 18 (fun v =&gt; decide (SpokeProps 6 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L786">Source · L786 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-43f8a517df794155">
+<h3><a href="#d-43f8a517df794155">HananiTutteGenusThree.Planarization.spoke6_valid</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke6_valid (i : Nat) (hi : i&lt;306) : ((fun v =&gt; decide (SpokeProps 6 v))) i=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L788">Source · L788 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0fc02e3d184d7688">
+<h3><a href="#d-0fc02e3d184d7688">HananiTutteGenusThree.Planarization.localColor6Chunk0</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor6Chunk0 : checkRange 0 32 (fun v =&gt; decide (LocalColorProps 6 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L839">Source · L839 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c273cec4a6298163">
+<h3><a href="#d-c273cec4a6298163">HananiTutteGenusThree.Planarization.localColor6Chunk1</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor6Chunk1 : checkRange 32 32 (fun v =&gt; decide (LocalColorProps 6 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L840">Source · L840 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2b6ad2689df02b1f">
+<h3><a href="#d-2b6ad2689df02b1f">HananiTutteGenusThree.Planarization.localColor6Chunk2</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor6Chunk2 : checkRange 64 32 (fun v =&gt; decide (LocalColorProps 6 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L841">Source · L841 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3fc3c32047d7d8b3">
+<h3><a href="#d-3fc3c32047d7d8b3">HananiTutteGenusThree.Planarization.localColor6Chunk3</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor6Chunk3 : checkRange 96 32 (fun v =&gt; decide (LocalColorProps 6 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L842">Source · L842 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bf9fa6798a110ac2">
+<h3><a href="#d-bf9fa6798a110ac2">HananiTutteGenusThree.Planarization.localColor6Chunk4</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor6Chunk4 : checkRange 128 32 (fun v =&gt; decide (LocalColorProps 6 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L843">Source · L843 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1984393abd9c41ae">
+<h3><a href="#d-1984393abd9c41ae">HananiTutteGenusThree.Planarization.localColor6Chunk5</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor6Chunk5 : checkRange 160 32 (fun v =&gt; decide (LocalColorProps 6 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L844">Source · L844 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-27ef4dcc211409b2">
+<h3><a href="#d-27ef4dcc211409b2">HananiTutteGenusThree.Planarization.localColor6Chunk6</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor6Chunk6 : checkRange 192 32 (fun v =&gt; decide (LocalColorProps 6 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L845">Source · L845 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-871eb7f2ecd9266d">
+<h3><a href="#d-871eb7f2ecd9266d">HananiTutteGenusThree.Planarization.localColor6Chunk7</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor6Chunk7 : checkRange 224 32 (fun v =&gt; decide (LocalColorProps 6 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L846">Source · L846 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-57cb3727bce94393">
+<h3><a href="#d-57cb3727bce94393">HananiTutteGenusThree.Planarization.localColor6Chunk8</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor6Chunk8 : checkRange 256 32 (fun v =&gt; decide (LocalColorProps 6 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L847">Source · L847 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0423083e4dce8972">
+<h3><a href="#d-0423083e4dce8972">HananiTutteGenusThree.Planarization.localColor6Chunk9</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor6Chunk9 : checkRange 288 18 (fun v =&gt; decide (LocalColorProps 6 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L848">Source · L848 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-705ca495e0d512d9">
+<h3><a href="#d-705ca495e0d512d9">HananiTutteGenusThree.Planarization.localColor6_valid</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor6_valid (i : Nat) (hi : i&lt;306) : ((fun v =&gt; decide (LocalColorProps 6 v))) i=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L850">Source · L850 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a678e133a20a97a0">
+<h3><a href="#d-a678e133a20a97a0">HananiTutteGenusThree.Planarization.spoke7Chunk0</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke7Chunk0 : checkRange 0 24 (fun v =&gt; decide (SpokeProps 7 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L889">Source · L889 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4cd43de663767b35">
+<h3><a href="#d-4cd43de663767b35">HananiTutteGenusThree.Planarization.spoke7Chunk1</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke7Chunk1 : checkRange 24 24 (fun v =&gt; decide (SpokeProps 7 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L890">Source · L890 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-940db04d09ca9841">
+<h3><a href="#d-940db04d09ca9841">HananiTutteGenusThree.Planarization.spoke7Chunk2</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke7Chunk2 : checkRange 48 24 (fun v =&gt; decide (SpokeProps 7 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L891">Source · L891 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-daf78fef3d89c988">
+<h3><a href="#d-daf78fef3d89c988">HananiTutteGenusThree.Planarization.spoke7Chunk3</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke7Chunk3 : checkRange 72 24 (fun v =&gt; decide (SpokeProps 7 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L892">Source · L892 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-74b457b247a6f8a9">
+<h3><a href="#d-74b457b247a6f8a9">HananiTutteGenusThree.Planarization.spoke7Chunk4</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke7Chunk4 : checkRange 96 24 (fun v =&gt; decide (SpokeProps 7 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L893">Source · L893 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ab51b3a2c4121430">
+<h3><a href="#d-ab51b3a2c4121430">HananiTutteGenusThree.Planarization.spoke7Chunk5</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke7Chunk5 : checkRange 120 24 (fun v =&gt; decide (SpokeProps 7 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L894">Source · L894 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-138fd171b251ed44">
+<h3><a href="#d-138fd171b251ed44">HananiTutteGenusThree.Planarization.spoke7Chunk6</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke7Chunk6 : checkRange 144 24 (fun v =&gt; decide (SpokeProps 7 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L895">Source · L895 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9a6ccc80e25b09a2">
+<h3><a href="#d-9a6ccc80e25b09a2">HananiTutteGenusThree.Planarization.spoke7Chunk7</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke7Chunk7 : checkRange 168 24 (fun v =&gt; decide (SpokeProps 7 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L896">Source · L896 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cf98ac2bf9ec6b1c">
+<h3><a href="#d-cf98ac2bf9ec6b1c">HananiTutteGenusThree.Planarization.spoke7Chunk8</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke7Chunk8 : checkRange 192 24 (fun v =&gt; decide (SpokeProps 7 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L897">Source · L897 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-929d77a855930ad3">
+<h3><a href="#d-929d77a855930ad3">HananiTutteGenusThree.Planarization.spoke7Chunk9</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke7Chunk9 : checkRange 216 24 (fun v =&gt; decide (SpokeProps 7 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L898">Source · L898 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0c7b283d56044fa1">
+<h3><a href="#d-0c7b283d56044fa1">HananiTutteGenusThree.Planarization.spoke7Chunk10</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke7Chunk10 : checkRange 240 24 (fun v =&gt; decide (SpokeProps 7 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L899">Source · L899 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fb602c0fd7055216">
+<h3><a href="#d-fb602c0fd7055216">HananiTutteGenusThree.Planarization.spoke7Chunk11</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke7Chunk11 : checkRange 264 24 (fun v =&gt; decide (SpokeProps 7 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L900">Source · L900 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-691f2af74cafd837">
+<h3><a href="#d-691f2af74cafd837">HananiTutteGenusThree.Planarization.spoke7Chunk12</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke7Chunk12 : checkRange 288 18 (fun v =&gt; decide (SpokeProps 7 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L901">Source · L901 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-048db5b3d8e49fd9">
+<h3><a href="#d-048db5b3d8e49fd9">HananiTutteGenusThree.Planarization.spoke7_valid</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke7_valid (i : Nat) (hi : i&lt;306) : ((fun v =&gt; decide (SpokeProps 7 v))) i=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L903">Source · L903 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-14c890067437f353">
+<h3><a href="#d-14c890067437f353">HananiTutteGenusThree.Planarization.localColor7Chunk0</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor7Chunk0 : checkRange 0 32 (fun v =&gt; decide (LocalColorProps 7 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L954">Source · L954 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-87ddd2e33921f0ba">
+<h3><a href="#d-87ddd2e33921f0ba">HananiTutteGenusThree.Planarization.localColor7Chunk1</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor7Chunk1 : checkRange 32 32 (fun v =&gt; decide (LocalColorProps 7 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L955">Source · L955 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-347ceca17386c872">
+<h3><a href="#d-347ceca17386c872">HananiTutteGenusThree.Planarization.localColor7Chunk2</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor7Chunk2 : checkRange 64 32 (fun v =&gt; decide (LocalColorProps 7 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L956">Source · L956 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9187dab649f008d3">
+<h3><a href="#d-9187dab649f008d3">HananiTutteGenusThree.Planarization.localColor7Chunk3</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor7Chunk3 : checkRange 96 32 (fun v =&gt; decide (LocalColorProps 7 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L957">Source · L957 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-124b651ecd258b9f">
+<h3><a href="#d-124b651ecd258b9f">HananiTutteGenusThree.Planarization.localColor7Chunk4</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor7Chunk4 : checkRange 128 32 (fun v =&gt; decide (LocalColorProps 7 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L958">Source · L958 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3d6904820286b9f5">
+<h3><a href="#d-3d6904820286b9f5">HananiTutteGenusThree.Planarization.localColor7Chunk5</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor7Chunk5 : checkRange 160 32 (fun v =&gt; decide (LocalColorProps 7 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L959">Source · L959 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8a76a2cc5d006732">
+<h3><a href="#d-8a76a2cc5d006732">HananiTutteGenusThree.Planarization.localColor7Chunk6</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor7Chunk6 : checkRange 192 32 (fun v =&gt; decide (LocalColorProps 7 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L960">Source · L960 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6969d2aac99948a1">
+<h3><a href="#d-6969d2aac99948a1">HananiTutteGenusThree.Planarization.localColor7Chunk7</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor7Chunk7 : checkRange 224 32 (fun v =&gt; decide (LocalColorProps 7 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L961">Source · L961 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-51a5e8ef953e6e5a">
+<h3><a href="#d-51a5e8ef953e6e5a">HananiTutteGenusThree.Planarization.localColor7Chunk8</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor7Chunk8 : checkRange 256 32 (fun v =&gt; decide (LocalColorProps 7 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L962">Source · L962 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3e2f3678030c0d8c">
+<h3><a href="#d-3e2f3678030c0d8c">HananiTutteGenusThree.Planarization.localColor7Chunk9</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor7Chunk9 : checkRange 288 18 (fun v =&gt; decide (LocalColorProps 7 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L963">Source · L963 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-97b377fe3eef03b2">
+<h3><a href="#d-97b377fe3eef03b2">HananiTutteGenusThree.Planarization.localColor7_valid</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor7_valid (i : Nat) (hi : i&lt;306) : ((fun v =&gt; decide (LocalColorProps 7 v))) i=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L965">Source · L965 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3026649f18fe2a1e">
+<h3><a href="#d-3026649f18fe2a1e">HananiTutteGenusThree.Planarization.spoke8Chunk0</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke8Chunk0 : checkRange 0 24 (fun v =&gt; decide (SpokeProps 8 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1004">Source · L1004 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-16f0c8215d001261">
+<h3><a href="#d-16f0c8215d001261">HananiTutteGenusThree.Planarization.spoke8Chunk1</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke8Chunk1 : checkRange 24 24 (fun v =&gt; decide (SpokeProps 8 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1005">Source · L1005 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6fa1beefae07937c">
+<h3><a href="#d-6fa1beefae07937c">HananiTutteGenusThree.Planarization.spoke8Chunk2</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke8Chunk2 : checkRange 48 24 (fun v =&gt; decide (SpokeProps 8 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1006">Source · L1006 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6607128af3da2928">
+<h3><a href="#d-6607128af3da2928">HananiTutteGenusThree.Planarization.spoke8Chunk3</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke8Chunk3 : checkRange 72 24 (fun v =&gt; decide (SpokeProps 8 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1007">Source · L1007 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4a586a5f42ca872a">
+<h3><a href="#d-4a586a5f42ca872a">HananiTutteGenusThree.Planarization.spoke8Chunk4</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke8Chunk4 : checkRange 96 24 (fun v =&gt; decide (SpokeProps 8 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1008">Source · L1008 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b30d3d4c94669e9b">
+<h3><a href="#d-b30d3d4c94669e9b">HananiTutteGenusThree.Planarization.spoke8Chunk5</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke8Chunk5 : checkRange 120 24 (fun v =&gt; decide (SpokeProps 8 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1009">Source · L1009 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-311354987e0b3887">
+<h3><a href="#d-311354987e0b3887">HananiTutteGenusThree.Planarization.spoke8Chunk6</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke8Chunk6 : checkRange 144 24 (fun v =&gt; decide (SpokeProps 8 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1010">Source · L1010 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0b8993ac91c672c5">
+<h3><a href="#d-0b8993ac91c672c5">HananiTutteGenusThree.Planarization.spoke8Chunk7</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke8Chunk7 : checkRange 168 24 (fun v =&gt; decide (SpokeProps 8 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1011">Source · L1011 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-83ee087f46dc4e01">
+<h3><a href="#d-83ee087f46dc4e01">HananiTutteGenusThree.Planarization.spoke8Chunk8</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke8Chunk8 : checkRange 192 24 (fun v =&gt; decide (SpokeProps 8 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1012">Source · L1012 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d458c6dcf3084bba">
+<h3><a href="#d-d458c6dcf3084bba">HananiTutteGenusThree.Planarization.spoke8Chunk9</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke8Chunk9 : checkRange 216 24 (fun v =&gt; decide (SpokeProps 8 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1013">Source · L1013 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0ace2a0ffd68b384">
+<h3><a href="#d-0ace2a0ffd68b384">HananiTutteGenusThree.Planarization.spoke8Chunk10</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke8Chunk10 : checkRange 240 24 (fun v =&gt; decide (SpokeProps 8 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1014">Source · L1014 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5d3dbec065a1163a">
+<h3><a href="#d-5d3dbec065a1163a">HananiTutteGenusThree.Planarization.spoke8Chunk11</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke8Chunk11 : checkRange 264 24 (fun v =&gt; decide (SpokeProps 8 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1015">Source · L1015 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3fcdd1e429dc4b36">
+<h3><a href="#d-3fcdd1e429dc4b36">HananiTutteGenusThree.Planarization.spoke8Chunk12</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke8Chunk12 : checkRange 288 18 (fun v =&gt; decide (SpokeProps 8 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1016">Source · L1016 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fbfa736f334f4d63">
+<h3><a href="#d-fbfa736f334f4d63">HananiTutteGenusThree.Planarization.spoke8_valid</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke8_valid (i : Nat) (hi : i&lt;306) : ((fun v =&gt; decide (SpokeProps 8 v))) i=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1018">Source · L1018 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-782734c3ee0fbd28">
+<h3><a href="#d-782734c3ee0fbd28">HananiTutteGenusThree.Planarization.localColor8Chunk0</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor8Chunk0 : checkRange 0 32 (fun v =&gt; decide (LocalColorProps 8 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1069">Source · L1069 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-34d6c90e8ccb6dc2">
+<h3><a href="#d-34d6c90e8ccb6dc2">HananiTutteGenusThree.Planarization.localColor8Chunk1</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor8Chunk1 : checkRange 32 32 (fun v =&gt; decide (LocalColorProps 8 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1070">Source · L1070 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4ce7f63274bb1664">
+<h3><a href="#d-4ce7f63274bb1664">HananiTutteGenusThree.Planarization.localColor8Chunk2</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor8Chunk2 : checkRange 64 32 (fun v =&gt; decide (LocalColorProps 8 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1071">Source · L1071 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5b19e73cb339486f">
+<h3><a href="#d-5b19e73cb339486f">HananiTutteGenusThree.Planarization.localColor8Chunk3</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor8Chunk3 : checkRange 96 32 (fun v =&gt; decide (LocalColorProps 8 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1072">Source · L1072 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-704c03b94ba302c8">
+<h3><a href="#d-704c03b94ba302c8">HananiTutteGenusThree.Planarization.localColor8Chunk4</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor8Chunk4 : checkRange 128 32 (fun v =&gt; decide (LocalColorProps 8 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1073">Source · L1073 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d7f08e13d04954cd">
+<h3><a href="#d-d7f08e13d04954cd">HananiTutteGenusThree.Planarization.localColor8Chunk5</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor8Chunk5 : checkRange 160 32 (fun v =&gt; decide (LocalColorProps 8 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1074">Source · L1074 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7f8e8c64130f4ee9">
+<h3><a href="#d-7f8e8c64130f4ee9">HananiTutteGenusThree.Planarization.localColor8Chunk6</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor8Chunk6 : checkRange 192 32 (fun v =&gt; decide (LocalColorProps 8 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1075">Source · L1075 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-36316e84203c636f">
+<h3><a href="#d-36316e84203c636f">HananiTutteGenusThree.Planarization.localColor8Chunk7</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor8Chunk7 : checkRange 224 32 (fun v =&gt; decide (LocalColorProps 8 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1076">Source · L1076 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4c930f6177423fab">
+<h3><a href="#d-4c930f6177423fab">HananiTutteGenusThree.Planarization.localColor8Chunk8</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor8Chunk8 : checkRange 256 32 (fun v =&gt; decide (LocalColorProps 8 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1077">Source · L1077 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ab3c8e922984ae89">
+<h3><a href="#d-ab3c8e922984ae89">HananiTutteGenusThree.Planarization.localColor8Chunk9</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor8Chunk9 : checkRange 288 18 (fun v =&gt; decide (LocalColorProps 8 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1078">Source · L1078 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0aa5b87a0a8a43eb">
+<h3><a href="#d-0aa5b87a0a8a43eb">HananiTutteGenusThree.Planarization.localColor8_valid</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor8_valid (i : Nat) (hi : i&lt;306) : ((fun v =&gt; decide (LocalColorProps 8 v))) i=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1080">Source · L1080 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-26465edd732ee641">
+<h3><a href="#d-26465edd732ee641">HananiTutteGenusThree.Planarization.spoke9Chunk0</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke9Chunk0 : checkRange 0 24 (fun v =&gt; decide (SpokeProps 9 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1119">Source · L1119 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bdd8336c57a51e25">
+<h3><a href="#d-bdd8336c57a51e25">HananiTutteGenusThree.Planarization.spoke9Chunk1</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke9Chunk1 : checkRange 24 24 (fun v =&gt; decide (SpokeProps 9 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1120">Source · L1120 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c2de09b7fc7f6d88">
+<h3><a href="#d-c2de09b7fc7f6d88">HananiTutteGenusThree.Planarization.spoke9Chunk2</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke9Chunk2 : checkRange 48 24 (fun v =&gt; decide (SpokeProps 9 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1121">Source · L1121 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-76c149a51c6bf034">
+<h3><a href="#d-76c149a51c6bf034">HananiTutteGenusThree.Planarization.spoke9Chunk3</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke9Chunk3 : checkRange 72 24 (fun v =&gt; decide (SpokeProps 9 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1122">Source · L1122 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a19de75982dd8696">
+<h3><a href="#d-a19de75982dd8696">HananiTutteGenusThree.Planarization.spoke9Chunk4</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke9Chunk4 : checkRange 96 24 (fun v =&gt; decide (SpokeProps 9 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1123">Source · L1123 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4b70cf75c0683111">
+<h3><a href="#d-4b70cf75c0683111">HananiTutteGenusThree.Planarization.spoke9Chunk5</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke9Chunk5 : checkRange 120 24 (fun v =&gt; decide (SpokeProps 9 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1124">Source · L1124 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a82c5ad78df90a03">
+<h3><a href="#d-a82c5ad78df90a03">HananiTutteGenusThree.Planarization.spoke9Chunk6</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke9Chunk6 : checkRange 144 24 (fun v =&gt; decide (SpokeProps 9 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1125">Source · L1125 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0d22c4bf6638e5a5">
+<h3><a href="#d-0d22c4bf6638e5a5">HananiTutteGenusThree.Planarization.spoke9Chunk7</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke9Chunk7 : checkRange 168 24 (fun v =&gt; decide (SpokeProps 9 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1126">Source · L1126 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fcffb65075d330e3">
+<h3><a href="#d-fcffb65075d330e3">HananiTutteGenusThree.Planarization.spoke9Chunk8</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke9Chunk8 : checkRange 192 24 (fun v =&gt; decide (SpokeProps 9 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1127">Source · L1127 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-abaf94f7c655bba5">
+<h3><a href="#d-abaf94f7c655bba5">HananiTutteGenusThree.Planarization.spoke9Chunk9</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke9Chunk9 : checkRange 216 24 (fun v =&gt; decide (SpokeProps 9 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1128">Source · L1128 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e84383783dfa4e37">
+<h3><a href="#d-e84383783dfa4e37">HananiTutteGenusThree.Planarization.spoke9Chunk10</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke9Chunk10 : checkRange 240 24 (fun v =&gt; decide (SpokeProps 9 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1129">Source · L1129 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5ee05ea9c793db9b">
+<h3><a href="#d-5ee05ea9c793db9b">HananiTutteGenusThree.Planarization.spoke9Chunk11</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke9Chunk11 : checkRange 264 24 (fun v =&gt; decide (SpokeProps 9 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1130">Source · L1130 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5630b820e1ec1ac3">
+<h3><a href="#d-5630b820e1ec1ac3">HananiTutteGenusThree.Planarization.spoke9Chunk12</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke9Chunk12 : checkRange 288 18 (fun v =&gt; decide (SpokeProps 9 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1131">Source · L1131 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-98643ed63f8d53e6">
+<h3><a href="#d-98643ed63f8d53e6">HananiTutteGenusThree.Planarization.spoke9_valid</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke9_valid (i : Nat) (hi : i&lt;306) : ((fun v =&gt; decide (SpokeProps 9 v))) i=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1133">Source · L1133 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e8315abc16ffc380">
+<h3><a href="#d-e8315abc16ffc380">HananiTutteGenusThree.Planarization.localColor9Chunk0</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor9Chunk0 : checkRange 0 32 (fun v =&gt; decide (LocalColorProps 9 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1184">Source · L1184 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-644f37a28f3cff9f">
+<h3><a href="#d-644f37a28f3cff9f">HananiTutteGenusThree.Planarization.localColor9Chunk1</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor9Chunk1 : checkRange 32 32 (fun v =&gt; decide (LocalColorProps 9 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1185">Source · L1185 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-71dc1ab0722e152a">
+<h3><a href="#d-71dc1ab0722e152a">HananiTutteGenusThree.Planarization.localColor9Chunk2</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor9Chunk2 : checkRange 64 32 (fun v =&gt; decide (LocalColorProps 9 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1186">Source · L1186 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bab35ea63431c048">
+<h3><a href="#d-bab35ea63431c048">HananiTutteGenusThree.Planarization.localColor9Chunk3</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor9Chunk3 : checkRange 96 32 (fun v =&gt; decide (LocalColorProps 9 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1187">Source · L1187 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f4cde5051da69239">
+<h3><a href="#d-f4cde5051da69239">HananiTutteGenusThree.Planarization.localColor9Chunk4</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor9Chunk4 : checkRange 128 32 (fun v =&gt; decide (LocalColorProps 9 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1188">Source · L1188 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5057a8e09066f150">
+<h3><a href="#d-5057a8e09066f150">HananiTutteGenusThree.Planarization.localColor9Chunk5</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor9Chunk5 : checkRange 160 32 (fun v =&gt; decide (LocalColorProps 9 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1189">Source · L1189 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b4ccfcc1b578eb83">
+<h3><a href="#d-b4ccfcc1b578eb83">HananiTutteGenusThree.Planarization.localColor9Chunk6</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor9Chunk6 : checkRange 192 32 (fun v =&gt; decide (LocalColorProps 9 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1190">Source · L1190 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bdbc691d3d0ef634">
+<h3><a href="#d-bdbc691d3d0ef634">HananiTutteGenusThree.Planarization.localColor9Chunk7</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor9Chunk7 : checkRange 224 32 (fun v =&gt; decide (LocalColorProps 9 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1191">Source · L1191 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-197220ef4473cb3c">
+<h3><a href="#d-197220ef4473cb3c">HananiTutteGenusThree.Planarization.localColor9Chunk8</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor9Chunk8 : checkRange 256 32 (fun v =&gt; decide (LocalColorProps 9 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1192">Source · L1192 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f436e89a0b821cfb">
+<h3><a href="#d-f436e89a0b821cfb">HananiTutteGenusThree.Planarization.localColor9Chunk9</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor9Chunk9 : checkRange 288 18 (fun v =&gt; decide (LocalColorProps 9 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1193">Source · L1193 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0926631faefb7643">
+<h3><a href="#d-0926631faefb7643">HananiTutteGenusThree.Planarization.localColor9_valid</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor9_valid (i : Nat) (hi : i&lt;306) : ((fun v =&gt; decide (LocalColorProps 9 v))) i=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1195">Source · L1195 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b7c10688f47f402d">
+<h3><a href="#d-b7c10688f47f402d">HananiTutteGenusThree.Planarization.spoke10Chunk0</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke10Chunk0 : checkRange 0 24 (fun v =&gt; decide (SpokeProps 10 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1234">Source · L1234 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7d4f377471c425e9">
+<h3><a href="#d-7d4f377471c425e9">HananiTutteGenusThree.Planarization.spoke10Chunk1</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke10Chunk1 : checkRange 24 24 (fun v =&gt; decide (SpokeProps 10 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1235">Source · L1235 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7a5aa806b5750db7">
+<h3><a href="#d-7a5aa806b5750db7">HananiTutteGenusThree.Planarization.spoke10Chunk2</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke10Chunk2 : checkRange 48 24 (fun v =&gt; decide (SpokeProps 10 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1236">Source · L1236 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e061914a3f03ab26">
+<h3><a href="#d-e061914a3f03ab26">HananiTutteGenusThree.Planarization.spoke10Chunk3</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke10Chunk3 : checkRange 72 24 (fun v =&gt; decide (SpokeProps 10 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1237">Source · L1237 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fffb1b2ce32d43c7">
+<h3><a href="#d-fffb1b2ce32d43c7">HananiTutteGenusThree.Planarization.spoke10Chunk4</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke10Chunk4 : checkRange 96 24 (fun v =&gt; decide (SpokeProps 10 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1238">Source · L1238 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-503b11a4c0f6eaee">
+<h3><a href="#d-503b11a4c0f6eaee">HananiTutteGenusThree.Planarization.spoke10Chunk5</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke10Chunk5 : checkRange 120 24 (fun v =&gt; decide (SpokeProps 10 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1239">Source · L1239 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2b89a4c75526ae81">
+<h3><a href="#d-2b89a4c75526ae81">HananiTutteGenusThree.Planarization.spoke10Chunk6</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke10Chunk6 : checkRange 144 24 (fun v =&gt; decide (SpokeProps 10 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1240">Source · L1240 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-02a4c66864fccfca">
+<h3><a href="#d-02a4c66864fccfca">HananiTutteGenusThree.Planarization.spoke10Chunk7</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke10Chunk7 : checkRange 168 24 (fun v =&gt; decide (SpokeProps 10 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1241">Source · L1241 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-94a11f2389b89231">
+<h3><a href="#d-94a11f2389b89231">HananiTutteGenusThree.Planarization.spoke10Chunk8</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke10Chunk8 : checkRange 192 24 (fun v =&gt; decide (SpokeProps 10 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1242">Source · L1242 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3219f99bd336a7a2">
+<h3><a href="#d-3219f99bd336a7a2">HananiTutteGenusThree.Planarization.spoke10Chunk9</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke10Chunk9 : checkRange 216 24 (fun v =&gt; decide (SpokeProps 10 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1243">Source · L1243 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f321c5ddcc8718aa">
+<h3><a href="#d-f321c5ddcc8718aa">HananiTutteGenusThree.Planarization.spoke10Chunk10</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke10Chunk10 : checkRange 240 24 (fun v =&gt; decide (SpokeProps 10 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1244">Source · L1244 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bd40e47a36cc3d61">
+<h3><a href="#d-bd40e47a36cc3d61">HananiTutteGenusThree.Planarization.spoke10Chunk11</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke10Chunk11 : checkRange 264 24 (fun v =&gt; decide (SpokeProps 10 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1245">Source · L1245 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-398115c5628ebda6">
+<h3><a href="#d-398115c5628ebda6">HananiTutteGenusThree.Planarization.spoke10Chunk12</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke10Chunk12 : checkRange 288 18 (fun v =&gt; decide (SpokeProps 10 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1246">Source · L1246 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-52276809a3059c37">
+<h3><a href="#d-52276809a3059c37">HananiTutteGenusThree.Planarization.spoke10_valid</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke10_valid (i : Nat) (hi : i&lt;306) : ((fun v =&gt; decide (SpokeProps 10 v))) i=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1248">Source · L1248 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d5dd60a36c44acc9">
+<h3><a href="#d-d5dd60a36c44acc9">HananiTutteGenusThree.Planarization.localColor10Chunk0</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor10Chunk0 : checkRange 0 32 (fun v =&gt; decide (LocalColorProps 10 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1299">Source · L1299 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7196bcf8feafcac6">
+<h3><a href="#d-7196bcf8feafcac6">HananiTutteGenusThree.Planarization.localColor10Chunk1</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor10Chunk1 : checkRange 32 32 (fun v =&gt; decide (LocalColorProps 10 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1300">Source · L1300 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-853c5e16f6e646a0">
+<h3><a href="#d-853c5e16f6e646a0">HananiTutteGenusThree.Planarization.localColor10Chunk2</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor10Chunk2 : checkRange 64 32 (fun v =&gt; decide (LocalColorProps 10 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1301">Source · L1301 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b3b60a83076aae7b">
+<h3><a href="#d-b3b60a83076aae7b">HananiTutteGenusThree.Planarization.localColor10Chunk3</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor10Chunk3 : checkRange 96 32 (fun v =&gt; decide (LocalColorProps 10 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1302">Source · L1302 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f450616676617382">
+<h3><a href="#d-f450616676617382">HananiTutteGenusThree.Planarization.localColor10Chunk4</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor10Chunk4 : checkRange 128 32 (fun v =&gt; decide (LocalColorProps 10 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1303">Source · L1303 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-574218a791c13804">
+<h3><a href="#d-574218a791c13804">HananiTutteGenusThree.Planarization.localColor10Chunk5</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor10Chunk5 : checkRange 160 32 (fun v =&gt; decide (LocalColorProps 10 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1304">Source · L1304 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c88fe3ed46e79895">
+<h3><a href="#d-c88fe3ed46e79895">HananiTutteGenusThree.Planarization.localColor10Chunk6</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor10Chunk6 : checkRange 192 32 (fun v =&gt; decide (LocalColorProps 10 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1305">Source · L1305 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-07624485281230f8">
+<h3><a href="#d-07624485281230f8">HananiTutteGenusThree.Planarization.localColor10Chunk7</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor10Chunk7 : checkRange 224 32 (fun v =&gt; decide (LocalColorProps 10 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1306">Source · L1306 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2dc6daa41421127b">
+<h3><a href="#d-2dc6daa41421127b">HananiTutteGenusThree.Planarization.localColor10Chunk8</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor10Chunk8 : checkRange 256 32 (fun v =&gt; decide (LocalColorProps 10 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1307">Source · L1307 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cc68a75493a7bec9">
+<h3><a href="#d-cc68a75493a7bec9">HananiTutteGenusThree.Planarization.localColor10Chunk9</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor10Chunk9 : checkRange 288 18 (fun v =&gt; decide (LocalColorProps 10 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1308">Source · L1308 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-326916ae59c8bbc0">
+<h3><a href="#d-326916ae59c8bbc0">HananiTutteGenusThree.Planarization.localColor10_valid</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor10_valid (i : Nat) (hi : i&lt;306) : ((fun v =&gt; decide (LocalColorProps 10 v))) i=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1310">Source · L1310 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-634ff802b9e25894">
+<h3><a href="#d-634ff802b9e25894">HananiTutteGenusThree.Planarization.spoke11Chunk0</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke11Chunk0 : checkRange 0 24 (fun v =&gt; decide (SpokeProps 11 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1349">Source · L1349 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-36ad30d7f197402c">
+<h3><a href="#d-36ad30d7f197402c">HananiTutteGenusThree.Planarization.spoke11Chunk1</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke11Chunk1 : checkRange 24 24 (fun v =&gt; decide (SpokeProps 11 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1350">Source · L1350 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-df95fdb7c145d0e7">
+<h3><a href="#d-df95fdb7c145d0e7">HananiTutteGenusThree.Planarization.spoke11Chunk2</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke11Chunk2 : checkRange 48 24 (fun v =&gt; decide (SpokeProps 11 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1351">Source · L1351 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-919e1e857810d456">
+<h3><a href="#d-919e1e857810d456">HananiTutteGenusThree.Planarization.spoke11Chunk3</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke11Chunk3 : checkRange 72 24 (fun v =&gt; decide (SpokeProps 11 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1352">Source · L1352 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-966248edec020670">
+<h3><a href="#d-966248edec020670">HananiTutteGenusThree.Planarization.spoke11Chunk4</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke11Chunk4 : checkRange 96 24 (fun v =&gt; decide (SpokeProps 11 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1353">Source · L1353 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1e50063541e07d75">
+<h3><a href="#d-1e50063541e07d75">HananiTutteGenusThree.Planarization.spoke11Chunk5</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke11Chunk5 : checkRange 120 24 (fun v =&gt; decide (SpokeProps 11 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1354">Source · L1354 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-33b8c696abc95334">
+<h3><a href="#d-33b8c696abc95334">HananiTutteGenusThree.Planarization.spoke11Chunk6</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke11Chunk6 : checkRange 144 24 (fun v =&gt; decide (SpokeProps 11 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1355">Source · L1355 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-135cecee52b4bd10">
+<h3><a href="#d-135cecee52b4bd10">HananiTutteGenusThree.Planarization.spoke11Chunk7</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke11Chunk7 : checkRange 168 24 (fun v =&gt; decide (SpokeProps 11 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1356">Source · L1356 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e250f4e949bf2107">
+<h3><a href="#d-e250f4e949bf2107">HananiTutteGenusThree.Planarization.spoke11Chunk8</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke11Chunk8 : checkRange 192 24 (fun v =&gt; decide (SpokeProps 11 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1357">Source · L1357 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d3eb10c721b4d56a">
+<h3><a href="#d-d3eb10c721b4d56a">HananiTutteGenusThree.Planarization.spoke11Chunk9</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke11Chunk9 : checkRange 216 24 (fun v =&gt; decide (SpokeProps 11 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1358">Source · L1358 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cba3f1591e0001cb">
+<h3><a href="#d-cba3f1591e0001cb">HananiTutteGenusThree.Planarization.spoke11Chunk10</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke11Chunk10 : checkRange 240 24 (fun v =&gt; decide (SpokeProps 11 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1359">Source · L1359 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2344dba9c38c7967">
+<h3><a href="#d-2344dba9c38c7967">HananiTutteGenusThree.Planarization.spoke11Chunk11</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke11Chunk11 : checkRange 264 24 (fun v =&gt; decide (SpokeProps 11 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1360">Source · L1360 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bafde8a4d5a0cddf">
+<h3><a href="#d-bafde8a4d5a0cddf">HananiTutteGenusThree.Planarization.spoke11Chunk12</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke11Chunk12 : checkRange 288 18 (fun v =&gt; decide (SpokeProps 11 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1361">Source · L1361 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c00ff266cfa6bb68">
+<h3><a href="#d-c00ff266cfa6bb68">HananiTutteGenusThree.Planarization.spoke11_valid</a></h3>
+<pre class="source" tabindex="0"><code>theorem spoke11_valid (i : Nat) (hi : i&lt;306) : ((fun v =&gt; decide (SpokeProps 11 v))) i=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1363">Source · L1363 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-475f45bb7dc33bc0">
+<h3><a href="#d-475f45bb7dc33bc0">HananiTutteGenusThree.Planarization.localColor11Chunk0</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor11Chunk0 : checkRange 0 32 (fun v =&gt; decide (LocalColorProps 11 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1414">Source · L1414 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0a6b5ff8c40232fa">
+<h3><a href="#d-0a6b5ff8c40232fa">HananiTutteGenusThree.Planarization.localColor11Chunk1</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor11Chunk1 : checkRange 32 32 (fun v =&gt; decide (LocalColorProps 11 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1415">Source · L1415 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-57dbb14f68bb0ec4">
+<h3><a href="#d-57dbb14f68bb0ec4">HananiTutteGenusThree.Planarization.localColor11Chunk2</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor11Chunk2 : checkRange 64 32 (fun v =&gt; decide (LocalColorProps 11 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1416">Source · L1416 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b1198fb57be6e65b">
+<h3><a href="#d-b1198fb57be6e65b">HananiTutteGenusThree.Planarization.localColor11Chunk3</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor11Chunk3 : checkRange 96 32 (fun v =&gt; decide (LocalColorProps 11 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1417">Source · L1417 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-64d1d7f2d803e86c">
+<h3><a href="#d-64d1d7f2d803e86c">HananiTutteGenusThree.Planarization.localColor11Chunk4</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor11Chunk4 : checkRange 128 32 (fun v =&gt; decide (LocalColorProps 11 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1418">Source · L1418 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d1c765a35d3c79c7">
+<h3><a href="#d-d1c765a35d3c79c7">HananiTutteGenusThree.Planarization.localColor11Chunk5</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor11Chunk5 : checkRange 160 32 (fun v =&gt; decide (LocalColorProps 11 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1419">Source · L1419 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-374011b283515ec0">
+<h3><a href="#d-374011b283515ec0">HananiTutteGenusThree.Planarization.localColor11Chunk6</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor11Chunk6 : checkRange 192 32 (fun v =&gt; decide (LocalColorProps 11 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1420">Source · L1420 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6e732ecb713c5c92">
+<h3><a href="#d-6e732ecb713c5c92">HananiTutteGenusThree.Planarization.localColor11Chunk7</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor11Chunk7 : checkRange 224 32 (fun v =&gt; decide (LocalColorProps 11 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1421">Source · L1421 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-db89eddbcf77603f">
+<h3><a href="#d-db89eddbcf77603f">HananiTutteGenusThree.Planarization.localColor11Chunk8</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor11Chunk8 : checkRange 256 32 (fun v =&gt; decide (LocalColorProps 11 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1422">Source · L1422 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e8a84dca790e095f">
+<h3><a href="#d-e8a84dca790e095f">HananiTutteGenusThree.Planarization.localColor11Chunk9</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor11Chunk9 : checkRange 288 18 (fun v =&gt; decide (LocalColorProps 11 v))=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1423">Source · L1423 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fbcd275ec570e5df">
+<h3><a href="#d-fbcd275ec570e5df">HananiTutteGenusThree.Planarization.localColor11_valid</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColor11_valid (i : Nat) (hi : i&lt;306) : ((fun v =&gt; decide (LocalColorProps 11 v))) i=true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1425">Source · L1425 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-97e83e645a2ca1e9">
+<h3><a href="#d-97e83e645a2ca1e9">HananiTutteGenusThree.Planarization.spokeProps</a></h3>
+<pre class="source" tabindex="0"><code>theorem spokeProps (c v : Nat) (hc:c&lt;12) (hv:v&lt;306) : SpokeProps c v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1464">Source · L1464 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4c5b039c002ef972">
+<h3><a href="#d-4c5b039c002ef972">HananiTutteGenusThree.Planarization.localColorProps</a></h3>
+<pre class="source" tabindex="0"><code>theorem localColorProps (c v : Nat) (hc:c&lt;12) (hv:v&lt;306) : LocalColorProps c v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1513">Source · L1513 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-61a17e0d1193441e">
+<h3><a href="#d-61a17e0d1193441e">HananiTutteGenusThree.Planarization.crossingLocalProps</a></h3>
+<pre class="source" tabindex="0"><code>theorem crossingLocalProps (v : Nat) (hv:v&lt;306) : CrossingLocalProps v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/CrossingSpokes.lean#L1563">Source · L1563 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/hanani-tutte-genus-three/">A counterexample to the strong Hanani-Tutte theorem in orientable genus three</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/HananiTutteGenusThree.ColorPathChecks/">HananiTutteGenusThree.ColorPathChecks</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/HananiTutteGenusThree.CrossingGeometry/">HananiTutteGenusThree.CrossingGeometry</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/dadcb347569c9120c4c18c455a4e9fd93c72d5b7">dadcb34</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

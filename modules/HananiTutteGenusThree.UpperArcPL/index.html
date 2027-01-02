@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HananiTutteGenusThree.UpperArcPL · TopComb</title>
+<meta name="description" content="Lean module HananiTutteGenusThree.UpperArcPL of the formalization of Strong Hanani–Tutte in genus three, a package of new results. PL arcs near a vertex, and transversal crossings. For the PL arc along a simple dart walk, a point of the open star of …">
+<link rel="canonical" href="https://topcomb.org/modules/HananiTutteGenusThree.UpperArcPL/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="HananiTutteGenusThree.UpperArcPL">
+<meta property="og:description" content="Lean module HananiTutteGenusThree.UpperArcPL of the formalization of Strong Hanani–Tutte in genus three, a package of new results. PL arcs near a vertex, and transversal crossings. For the PL arc along a simple dart walk, a point of the open star of …">
+<meta property="og:url" content="https://topcomb.org/modules/HananiTutteGenusThree.UpperArcPL/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="HananiTutteGenusThree.UpperArcPL">
+<meta name="twitter:description" content="Lean module HananiTutteGenusThree.UpperArcPL of the formalization of Strong Hanani–Tutte in genus three, a package of new results. PL arcs near a vertex, and transversal crossings. For the PL arc along a simple dart walk, a point of the open star of …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/HananiTutteGenusThree/">HananiTutteGenusThree</a><span aria-hidden="true">/</span><span class="here" aria-current="page">UpperArcPL</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Strong Hanani–Tutte in genus three &nbsp; / &nbsp; Module</span>
+<h1>PL arcs near a vertex, and transversal crossings</h1>
+
+<p>For the PL arc along a simple dart walk, a point of the open star of an interior vertex of the walk lies on the arc exactly when its barycentric coordinates are supported on the vertex and the two ports used by the walk. At a vertex of degree four where two walks use alternating ports, the vertex-star chart therefore sends the two arcs to the two axes: the arcs cross transversally.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import HananiTutteGenusThree.UpperArcPL</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/UpperArcPL.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-320cfec15c6544f7">
+<h3><a href="#d-320cfec15c6544f7">HananiTutteGenusThree.Upper.WalkArcPL</a></h3>
+<p>A walk arc with its explicit PL coordinates.</p><pre class="source" tabindex="0"><code>structure WalkArcPL (w : DartWalk R) extends WalkArc R w where
+  coordEq : ∀ t : Icc (0:ℝ) ((4*w.r:Nat):ℝ), coord R.surface (g t) = arcCoord w.nodeF t.val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/UpperArcPL.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4427266a22eef38e">
+<h3><a href="#d-4427266a22eef38e">HananiTutteGenusThree.Upper.walkArcPL</a></h3>
+<pre class="source" tabindex="0"><code>noncomputable def walkArcPL (w : DartWalk R) (hs : w.Simple) : WalkArcPL R w :=
+  let h := exists_embedded_PL_arc w.nodeF R.surface (by have := w.r_pos; omega)
+    (w.nodeF_injective hs) (fun k hk =&gt; by
+      rw [w.vertexAt_nodeF hk.le,w.vertexAt_nodeF (by omega)]
+      exact w.node_edge hk)
+  { g := Classical.choose h
+    emb := (Classical.choose_spec h).1
+    integer := (Classical.choose_spec h).2.2.1
+    support := fun t =&gt; by
+      obtain ⟨k,hk,-,hs&#39;⟩ := (Classical.choose_spec h).2.2.2 t
+      exact ⟨k,hk,by rwa [w.vertexAt_nodeF hk.le,w.vertexAt_nodeF (by omega)] at hs&#39;⟩
+    coordEq := (Classical.choose_spec h).2.1 }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/UpperArcPL.lean#L34">Source · L34 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6cd0ee3b3bfcdcdd">
+<h3><a href="#d-6cd0ee3b3bfcdcdd">HananiTutteGenusThree.Upper.sum_two</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_two (K : PreAbstractSimplicialComplex Pt) (u : Poly K) {p q : Pt} (hpq : p ≠ q)
+    (h : u.val.val.support ⊆ {p,q}) : u.val.val p + u.val.val q = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/UpperArcPL.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d2fd53a1e2b6e8da">
+<h3><a href="#d-d2fd53a1e2b6e8da">HananiTutteGenusThree.Upper.node_at_vtx</a></h3>
+<pre class="source" tabindex="0"><code>theorem node_at_vtx (hs : w.Simple) {i j : Nat} (hi : i ≤ w.r) (hj : j ≤ 4*w.r)
+    (h : w.node j = .vertex (w.vtx i)) : j = 4*i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/UpperArcPL.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6e7511b42fb4d06e">
+<h3><a href="#d-6e7511b42fb4d06e">HananiTutteGenusThree.Upper.rev_ne_next</a></h3>
+<pre class="source" tabindex="0"><code>theorem rev_ne_next (hs : w.Simple) {i : Nat} (hi0 : 0 &lt; i) (hir : i &lt; w.r) :
+    R.rev (w.ds (i-1)) ≠ w.ds i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/UpperArcPL.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ca78867fe8d78436">
+<h3><a href="#d-ca78867fe8d78436">HananiTutteGenusThree.Upper.WalkArcPL.mem_range_iff</a></h3>
+<p>The trace of a PL walk arc in the open star of an interior vertex.</p><pre class="source" tabindex="0"><code>theorem WalkArcPL.mem_range_iff (A : WalkArcPL R w) (hs : w.Simple) {i : Nat} (hi0 : 0 &lt; i)
+    (hir : i &lt; w.r) (u : Poly R.surface) (hu : 0 &lt; u.val.val (.vertex (w.vtx i))) :
+    u ∈ range A.g ↔ ∀ z, z ∉ ({.vertex (w.vtx i),.l (R.rev (w.ds (i-1))),.l (w.ds i)} :
+      Finset Pt) → u.val.val z = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/UpperArcPL.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6dd3256ae0593b20">
+<h3><a href="#d-6dd3256ae0593b20">HananiTutteGenusThree.Upper.transversal_at_deg4</a></h3>
+<p>Transversal crossing at a vertex of degree four. If two simple walks pass through a vertex of degree four using alternating ports, their PL arcs cross transversally at the vertex centre.</p><pre class="source" tabindex="0"><code>theorem transversal_at_deg4 {x₀ : V} (S : Deg4 R x₀) {w w&#39; : DartWalk R} (A : WalkArcPL R w)
+    (A&#39; : WalkArcPL R w&#39;) (hs : w.Simple) (hs&#39; : w&#39;.Simple) {i j : Nat} (hi0 : 0 &lt; i)
+    (hir : i &lt; w.r) (hj0 : 0 &lt; j) (hjr : j &lt; w&#39;.r) (hx : w.vtx i = x₀) (hx&#39; : w&#39;.vtx j = x₀)
+    (h02 : ({.l (R.rev (w.ds (i-1))),.l (w.ds i)} : Finset Pt) = {S.lP 0,S.lP 2})
+    (h13 : ({.l (R.rev (w&#39;.ds (j-1))),.l (w&#39;.ds j)} : Finset Pt) = {S.lP 1,S.lP 3}) :
+    TransversalAt (range A.g) (range A&#39;.g) (vertexSite R x₀)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/UpperArcPL.lean#L219">Source · L219 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/hanani-tutte-genus-three/">A counterexample to the strong Hanani-Tutte theorem in orientable genus three</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/HananiTutteGenusThree.UpperStarChart/">HananiTutteGenusThree.UpperStarChart</a><a class="ref" href="../../modules/HananiTutteGenusThree.UpperTransversal/">HananiTutteGenusThree.UpperTransversal</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/HananiTutteGenusThree.CorollaryDrawingCopy/">HananiTutteGenusThree.CorollaryDrawingCopy</a><a class="ref" href="../../modules/HananiTutteGenusThree.UpperCrossing/">HananiTutteGenusThree.UpperCrossing</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/dadcb347569c9120c4c18c455a4e9fd93c72d5b7">dadcb34</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

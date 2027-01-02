@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SqueezedShellings.Tower · TopComb</title>
+<meta name="description" content="Lean module SqueezedShellings.Tower of the formalization of Relative squeezed balls and spheres (arXiv:2607.20717). Iterating the recursion. Notation 4.9 of arXiv:2607.20717.">
+<link rel="canonical" href="https://topcomb.org/modules/SqueezedShellings.Tower/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SqueezedShellings.Tower">
+<meta property="og:description" content="Lean module SqueezedShellings.Tower of the formalization of Relative squeezed balls and spheres (arXiv:2607.20717). Iterating the recursion. Notation 4.9 of arXiv:2607.20717.">
+<meta property="og:url" content="https://topcomb.org/modules/SqueezedShellings.Tower/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SqueezedShellings.Tower">
+<meta name="twitter:description" content="Lean module SqueezedShellings.Tower of the formalization of Relative squeezed balls and spheres (arXiv:2607.20717). Iterating the recursion. Notation 4.9 of arXiv:2607.20717.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/SqueezedShellings/">SqueezedShellings</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Tower</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2607.20717 &nbsp; / &nbsp; Module</span>
+<h1>Iterating the recursion</h1>
+
+<p>Notation 4.9 of arXiv:2607.20717. The length of the tuples is written as <code>t = s + j</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import SqueezedShellings.Tower</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.20717/SqueezedShellings/Tower.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-1b4b4f01b9a8d41c">
+<h3><a href="#d-1b4b4f01b9a8d41c">SqueezedShellings.towerTuple</a></h3>
+<p>The tuple of the set <code>F^j</code>: <code>F^0 = F</code> and <code>F^{j+1} = (F^j)'</code>, where the prime denotes the operation in Condition 4 of Definition 4.7.</p><pre class="source" tabindex="0"><code>def towerTuple : ∀ j : ℕ, (Fin (s + j) → ℕ) → Fin s → ℕ
+  | 0, a =&gt; a
+  | j + 1, a =&gt; towerTuple j (shiftTail (t := s + j) a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.20717/SqueezedShellings/Tower.lean#L27">Source · L27 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-29273fc4f29c7fd2">
+<h3><a href="#d-29273fc4f29c7fd2">SqueezedShellings.towerAntichain</a></h3>
+<p>The antichain <code>I^j</code> of <code>B^j = B(I^j) ∖ B(J^j)</code>: <code>I^0 = I</code>, and the step from <code>j</code> to <code>j + 1</code> replaces an antichain <code>I</code> by <code>φ_{k+1}(I({k, k + 1}))</code>, where <code>k</code> is the minimum of <code>F^j</code>.</p><pre class="source" tabindex="0"><code>noncomputable def towerAntichain : ∀ j : ℕ, Finset (Fin (s + j) → ℕ) → (Fin (s + j) → ℕ) →
+    Finset (Fin s → ℕ)
+  | 0, I, _ =&gt; I
+  | j + 1, I, a =&gt; towerAntichain j (next (t := s + j) (a 0) I) (shiftTail (t := s + j) a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.20717/SqueezedShellings/Tower.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fb71781e7f63dcde">
+<h3><a href="#d-fb71781e7f63dcde">SqueezedShellings.lastVtx_succ</a></h3>
+<p>The vertex <code>a_{2j}</code> is the second element of the pair with the number <code>j</code>.</p><pre class="source" tabindex="0"><code>theorem lastVtx_succ {a : Fin t → ℕ} (ha : IsSpaced a) (p : Fin t) :
+    lastVtx (p + 1) a = a p + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.20717/SqueezedShellings/Tower.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f164f39b64adca9a">
+<h3><a href="#d-f164f39b64adca9a">SqueezedShellings.lastVtx_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem lastVtx_zero (a : Fin t → ℕ) : lastVtx 0 a = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.20717/SqueezedShellings/Tower.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-77c4e898aff86931">
+<h3><a href="#d-77c4e898aff86931">SqueezedShellings.lastVtx_shiftTail</a></h3>
+<pre class="source" tabindex="0"><code>theorem lastVtx_shiftTail {j : ℕ} {a : Fin (s + j + 1) → ℕ} (ha : IsSpaced a)
+    (hs : IsSpaced (shiftTail a)) :
+    lastVtx (j + 1) a = lastVtx j (shiftTail a) + (a 0 + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.20717/SqueezedShellings/Tower.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5ae9de2afc454e1b">
+<h3><a href="#d-5ae9de2afc454e1b">SqueezedShellings.isAdmissible_shiftTail</a></h3>
+<pre class="source" tabindex="0"><code>theorem isAdmissible_shiftTail {a : Fin (t + 1) → ℕ} (ha : IsAdmissible a) :
+    IsAdmissible (shiftTail a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.20717/SqueezedShellings/Tower.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2ce25667e07c5a6e">
+<h3><a href="#d-2ce25667e07c5a6e">SqueezedShellings.towerTuple_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem towerTuple_eq (j : ℕ) {a : Fin (s + j) → ℕ} (ha : IsAdmissible a) :
+    towerTuple j a = fun q =&gt; tailFrom j a q - lastVtx j a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.20717/SqueezedShellings/Tower.lean#L72">Source · L72 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1b0cdfe55fe00d28">
+<h3><a href="#d-1b0cdfe55fe00d28">SqueezedShellings.mem_ideal_towerAntichain</a></h3>
+<p>The initial set of <code>I^j</code>.</p><pre class="source" tabindex="0"><code>theorem mem_ideal_towerAntichain (j : ℕ) {I : Finset (Fin (s + j) → ℕ)} {a : Fin (s + j) → ℕ}
+    (ha : IsAdmissible a) {c : Fin s → ℕ} : c ∈ ideal (towerAntichain j I a) ↔
+      IsAdmissible c ∧ glue j a (fun q =&gt; c q + lastVtx j a) ∈ ideal I</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.20717/SqueezedShellings/Tower.lean#L86">Source · L86 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-337a7502475b9729">
+<h3><a href="#d-337a7502475b9729">SqueezedShellings.eq_of_ideal_eq</a></h3>
+<p>Antichains of admissible tuples are determined by their initial sets.</p><pre class="source" tabindex="0"><code>theorem eq_of_ideal_eq {A B : Finset (Fin t → ℕ)}
+    (hA : IsAntichain (· ≤ ·) (A : Set (Fin t → ℕ)))
+    (hB : IsAntichain (· ≤ ·) (B : Set (Fin t → ℕ)))
+    (hA&#39; : ∀ a ∈ A, IsAdmissible a) (hB&#39; : ∀ b ∈ B, IsAdmissible b) (h : ideal A = ideal B) :
+    A = B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.20717/SqueezedShellings/Tower.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a7292282aeb6534a">
+<h3><a href="#d-a7292282aeb6534a">SqueezedShellings.isAdmissible_of_mem_phi</a></h3>
+<pre class="source" tabindex="0"><code>theorem isAdmissible_of_mem_phi {k : ℕ} {A : Finset (Fin t → ℕ)} (hA : ∀ a ∈ A, IsAdmissible a) :
+    ∀ a ∈ phi k A, IsAdmissible a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.20717/SqueezedShellings/Tower.lean#L130">Source · L130 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-95817a224c602b3d">
+<h3><a href="#d-95817a224c602b3d">SqueezedShellings.isAdmissible_of_mem_restrict</a></h3>
+<pre class="source" tabindex="0"><code>theorem isAdmissible_of_mem_restrict {M : Finset ℕ} {I : Finset (Fin t → ℕ)} :
+    ∀ c ∈ restrict s M I, IsAdmissible c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.20717/SqueezedShellings/Tower.lean#L142">Source · L142 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-65efc2b7ed434954">
+<h3><a href="#d-65efc2b7ed434954">SqueezedShellings.isAntichain_towerAntichain</a></h3>
+<pre class="source" tabindex="0"><code>theorem isAntichain_towerAntichain (j : ℕ) {I : Finset (Fin (s + j) → ℕ)} (a : Fin (s + j) → ℕ)
+    (hI : IsAntichain (· ≤ ·) (I : Set (Fin (s + j) → ℕ))) (hI&#39; : ∀ x ∈ I, IsAdmissible x) :
+    IsAntichain (· ≤ ·) (towerAntichain j I a : Set (Fin s → ℕ)) ∧
+      ∀ x ∈ towerAntichain j I a, IsAdmissible x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.20717/SqueezedShellings/Tower.lean#L145">Source · L145 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-440ac1d607d06c36">
+<h3><a href="#d-440ac1d607d06c36">SqueezedShellings.notation_4_9</a></h3>
+<p>The formulas in Notation 4.9. Let <code>I</code> be an antichain of <code>𝓕^{[1,n]}_{2t}</code> and let <code>F</code> be an element of <code>𝓕^{[1,n]}_{2t}</code>, <code>t = s + j</code>. Then <code>F^j = φ_{a_{2j}}(F_{[2j+1, 2t]})</code> and <code>I^j = φ_{a_{2j}}(I(F_{[1, 2j]}))</code>.</p><pre class="source" tabindex="0"><code>theorem notation_4_9 {n j : ℕ} {I : Finset (Fin (s + j) → ℕ)} {a : Fin (s + j) → ℕ}
+    (hI : I ⊆ family n (s + j)) (hanti : IsAntichain (· ≤ ·) (I : Set (Fin (s + j) → ℕ)))
+    (ha : a ∈ family n (s + j)) :
+    (towerTuple j a = fun q =&gt; tailFrom j a q - lastVtx j a) ∧
+      towerAntichain j I a = phi (lastVtx j a) (restrict s (pre j a) I)</code></pre>
+<div class="actions">
+<a href="../../results/2607.20717/d-440ac1d607d06c36/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.20717/SqueezedShellings/Tower.lean#L158">Source · L158 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.20717/Audit.lean#L2477">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/2607.20717/">Shellability of relative squeezed balls and spheres</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../papers/2607.20717/">Shellability of relative squeezed balls and spheres</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/SqueezedShellings.BallOrder/">SqueezedShellings.BallOrder</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/dadcb347569c9120c4c18c455a4e9fd93c72d5b7">dadcb34</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

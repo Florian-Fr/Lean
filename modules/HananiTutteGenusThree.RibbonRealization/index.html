@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HananiTutteGenusThree.RibbonRealization · TopComb</title>
+<meta name="description" content="Lean module HananiTutteGenusThree.RibbonRealization of the formalization of Strong Hanani–Tutte in genus three, a package of new results: its declarations, imports and the papers that use it.">
+<link rel="canonical" href="https://topcomb.org/modules/HananiTutteGenusThree.RibbonRealization/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="HananiTutteGenusThree.RibbonRealization">
+<meta property="og:description" content="Lean module HananiTutteGenusThree.RibbonRealization of the formalization of Strong Hanani–Tutte in genus three, a package of new results: its declarations, imports and the papers that use it.">
+<meta property="og:url" content="https://topcomb.org/modules/HananiTutteGenusThree.RibbonRealization/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="HananiTutteGenusThree.RibbonRealization">
+<meta name="twitter:description" content="Lean module HananiTutteGenusThree.RibbonRealization of the formalization of Strong Hanani–Tutte in genus three, a package of new results: its declarations, imports and the papers that use it.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/HananiTutteGenusThree/">HananiTutteGenusThree</a><span aria-hidden="true">/</span><span class="here" aria-current="page">RibbonRealization</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Strong Hanani–Tutte in genus three &nbsp; / &nbsp; Module</span>
+<h1>RibbonRealization</h1>
+
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import HananiTutteGenusThree.RibbonRealization</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-078e8d5e4e65a0c4">
+<h3><a href="#d-078e8d5e4e65a0c4">HananiTutteGenusThree.Ribbon.CycleCoordinates</a></h3>
+<p>Explicit cyclic coordinates on a permutation fibre of length at least two.</p><pre class="source" tabindex="0"><code>structure CycleCoordinates {U : Type*} (p : Equiv.Perm D) (u : D → U) (x : U) where
+  n : Nat
+  pos : Fin (n+2) → D
+  inj : Function.Injective pos
+  cover : ∀ d, u d = x ↔ ∃ i, pos i = d
+  succ : ∀ i, p (pos i) = pos (i+1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L21">Source · L21 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-884a63f16474fca3">
+<h3><a href="#d-884a63f16474fca3">HananiTutteGenusThree.Ribbon.RibbonData</a></h3>
+<p>A finite loopless rotation system, including explicit cyclic coordinates for each vertex and each face. Parallel edges are allowed; individual edges have exactly two darts.</p><pre class="source" tabindex="0"><code>structure RibbonData (D V E F : Type) [DecidableEq D] where
+  next : Equiv.Perm D
+  rev : Equiv.Perm D
+  vertex : D → V
+  edge : D → E
+  face : D → F
+  rev_rev : ∀ d, rev (rev d) = d
+  vertex_next : ∀ d, vertex (next d) = vertex d
+  vertex_rev_ne : ∀ d, vertex (rev d) ≠ vertex d
+  edge_fibre : ∀ d a, edge a = edge d ↔ a = d ∨ a = rev d
+  edge_surj : Function.Surjective edge
+  face_next_rev : ∀ d, face (next (rev d)) = face d
+  vertex_cycle : ∀ v, CycleCoordinates next vertex v
+  face_cycle : ∀ f, CycleCoordinates (rev.trans next) face f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L30">Source · L30 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-900f36ba119fa0e1">
+<h3><a href="#d-900f36ba119fa0e1">HananiTutteGenusThree.Ribbon.alternating_cycle</a></h3>
+<p>A subdivision cycle, obtained by alternating two disjoint copies of a cyclic index.</p><pre class="source" tabindex="0"><code>theorem alternating_cycle {n : Nat} (a b : Fin (n+2) → ι)
+    (ha : Function.Injective a) (hb : Function.Injective b)
+    (hab : ∀ i j, a i ≠ b j) (K : PreAbstractSimplicialComplex ι)
+    (hK : ∀ s, s ∈ K ↔ s.Nonempty ∧ ∃ i : Fin (n+2),
+      s ⊆ {a i,b i} ∨ s ⊆ {b i,a (i+1)}) : IsCycleComplex K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-07550b03279eaa28">
+<h3><a href="#d-07550b03279eaa28">HananiTutteGenusThree.Ribbon.RibbonData.rev_sq</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem rev_sq (d : D) : R.rev (R.rev d) = d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L136">Source · L136 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cb606c29cb8cd228">
+<h3><a href="#d-cb606c29cb8cd228">HananiTutteGenusThree.Ribbon.RibbonData.rev_ne</a></h3>
+<pre class="source" tabindex="0"><code>theorem rev_ne (d : D) : R.rev d ≠ d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L137">Source · L137 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-26b5597400d1e3ed">
+<h3><a href="#d-26b5597400d1e3ed">HananiTutteGenusThree.Ribbon.RibbonData.vertex_prev</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem vertex_prev (d : D) : R.vertex (R.next.symm d) = R.vertex d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L139">Source · L139 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-905edf1a538f3889">
+<h3><a href="#d-905edf1a538f3889">HananiTutteGenusThree.Ribbon.RibbonData.edge_rev</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem edge_rev (d : D) : R.edge (R.rev d) = R.edge d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L143">Source · L143 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2f54ef68d3d3b54f">
+<h3><a href="#d-2f54ef68d3d3b54f">HananiTutteGenusThree.Ribbon.RibbonData.next_ne</a></h3>
+<pre class="source" tabindex="0"><code>theorem next_ne (d : D) : R.next d ≠ d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L146">Source · L146 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7decff7877cde9d0">
+<h3><a href="#d-7decff7877cde9d0">HananiTutteGenusThree.Ribbon.RibbonData.prev_ne</a></h3>
+<pre class="source" tabindex="0"><code>theorem prev_ne (d : D) : R.next.symm d ≠ d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L170">Source · L170 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-66ba36af7faaa5cf">
+<h3><a href="#d-66ba36af7faaa5cf">HananiTutteGenusThree.Ribbon.RibbonData.prev_ne_rev</a></h3>
+<pre class="source" tabindex="0"><code>theorem prev_ne_rev (d : D) : R.next.symm d ≠ R.rev d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L175">Source · L175 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-580cd37dba242a78">
+<h3><a href="#d-580cd37dba242a78">HananiTutteGenusThree.Ribbon.RibbonData.next_ne_rev</a></h3>
+<pre class="source" tabindex="0"><code>theorem next_ne_rev (d : D) : R.next d ≠ R.rev d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L179">Source · L179 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-936930e355fcddb2">
+<h3><a href="#d-936930e355fcddb2">HananiTutteGenusThree.Ribbon.RibbonData.face_rev_prev</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem face_rev_prev (d : D) : R.face (R.rev (R.next.symm d)) = R.face d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L183">Source · L183 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-23af7b8169f0fbe8">
+<h3><a href="#d-23af7b8169f0fbe8">HananiTutteGenusThree.Ribbon.RibbonData.Point</a></h3>
+<p>Centers of vertex disks, edge strips, face disks, and the two ports for each dart.</p><pre class="source" tabindex="0"><code>inductive Point (D V E F : Type*) where</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L188">Source · L188 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dd97a36c654ee549">
+<h3><a href="#d-dd97a36c654ee549">HananiTutteGenusThree.Ribbon.RibbonData.triple</a></h3>
+<p>Each triangle is indexed by a dart and one of six roles. The triples are coherently oriented.</p><pre class="source" tabindex="0"><code>def triple (k : Fin 6) (d : D) : W × W × W :=
+  match k.val with
+  | 0 =&gt; (v (R.vertex d), L d, A d)
+  | 1 =&gt; (v (R.vertex d), A d, L (R.next d))
+  | 2 =&gt; (e (R.edge d), A d, L d)
+  | 3 =&gt; (e (R.edge d), L d, A (R.rev d))
+  | 4 =&gt; (f (R.face d), A (R.rev d), L d)
+  | _ =&gt; (f (R.face d), L (R.next (R.rev d)), A (R.rev d))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L204">Source · L204 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8bc0a7d3e7fbe567">
+<h3><a href="#d-8bc0a7d3e7fbe567">HananiTutteGenusThree.Ribbon.RibbonData.triangle</a></h3>
+<pre class="source" tabindex="0"><code>def triangle (k : Fin 6) (d : D) : Finset W :=
+  let (a,b,c) := R.triple k d
+  {a,b,c}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L213">Source · L213 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a71a0db87283c4d8">
+<h3><a href="#d-a71a0db87283c4d8">HananiTutteGenusThree.Ribbon.RibbonData.surface</a></h3>
+<pre class="source" tabindex="0"><code>def surface : PreAbstractSimplicialComplex W :=
+  TopComb.Nerve.generated {s | ∃ k : Fin 6, ∃ d, s = R.triangle k d}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L217">Source · L217 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-71ed0dfb9a8fd26c">
+<h3><a href="#d-71ed0dfb9a8fd26c">HananiTutteGenusThree.Ribbon.RibbonData.mem_surface</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_surface (s : Finset W) :
+    s ∈ R.surface ↔ s.Nonempty ∧ ∃ k : Fin 6, ∃ d, s ⊆ R.triangle k d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L220">Source · L220 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0c73df10f529c701">
+<h3><a href="#d-0c73df10f529c701">HananiTutteGenusThree.Ribbon.RibbonData.triangle_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem triangle_mem (k : Fin 6) (d : D) : R.triangle k d ∈ R.surface</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L230">Source · L230 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b16becb76e5e6449">
+<h3><a href="#d-b16becb76e5e6449">HananiTutteGenusThree.Ribbon.RibbonData.card_triangle</a></h3>
+<pre class="source" tabindex="0"><code>theorem card_triangle (k : Fin 6) (d : D) : (R.triangle k d).card = 3</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L235">Source · L235 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-61666b9bfb00b86d">
+<h3><a href="#d-61666b9bfb00b86d">HananiTutteGenusThree.Ribbon.RibbonData.link_iff</a></h3>
+<p>Link membership reduces to triangle incidence after deleting its chosen vertex.</p><pre class="source" tabindex="0"><code>theorem link_iff (x : W) (s : Finset W) :
+    s ∈ link R.surface {x} ↔ s.Nonempty ∧ ∃ k : Fin 6, ∃ d,
+      x ∈ R.triangle k d ∧ s ⊆ (R.triangle k d).erase x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L239">Source · L239 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e981d66e42eb1889">
+<h3><a href="#d-e981d66e42eb1889">HananiTutteGenusThree.Ribbon.RibbonData.link_vertex_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem link_vertex_iff (x : V) (s : Finset W) :
+    s ∈ link R.surface {v x} ↔ s.Nonempty ∧ ∃ d, R.vertex d = x ∧
+      (s ⊆ {L d,A d} ∨ s ⊆ {A d,L (R.next d)})</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L255">Source · L255 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ae62dfed9289c8b3">
+<h3><a href="#d-ae62dfed9289c8b3">HananiTutteGenusThree.Ribbon.RibbonData.link_edge_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem link_edge_iff (x : E) (s : Finset W) :
+    s ∈ link R.surface {e x} ↔ s.Nonempty ∧ ∃ d, R.edge d = x ∧
+      (s ⊆ {L d,A d} ∨ s ⊆ {A d,L (R.rev d)})</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L278">Source · L278 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2f937b90a40fa868">
+<h3><a href="#d-2f937b90a40fa868">HananiTutteGenusThree.Ribbon.RibbonData.link_face_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem link_face_iff (x : F) (s : Finset W) :
+    s ∈ link R.surface {f x} ↔ s.Nonempty ∧ ∃ d, R.face d = x ∧
+      (s ⊆ {L d,A (R.rev d)} ∨ s ⊆ {A (R.rev d),L (R.next (R.rev d))})</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L303">Source · L303 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b95d48f6160123a5">
+<h3><a href="#d-b95d48f6160123a5">HananiTutteGenusThree.Ribbon.RibbonData.vertex_link_cycle</a></h3>
+<pre class="source" tabindex="0"><code>theorem vertex_link_cycle (x : V) : IsCycleComplex (link R.surface {v x})</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L326">Source · L326 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-05c1099ae293c0ec">
+<h3><a href="#d-05c1099ae293c0ec">HananiTutteGenusThree.Ribbon.RibbonData.edge_cycle</a></h3>
+<p>Every edge has a cyclic two-dart fibre.</p><pre class="source" tabindex="0"><code>noncomputable def edge_cycle (x : E) : CycleCoordinates R.rev R.edge x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L340">Source · L340 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4b321a59169ba244">
+<h3><a href="#d-4b321a59169ba244">HananiTutteGenusThree.Ribbon.RibbonData.edge_link_cycle</a></h3>
+<pre class="source" tabindex="0"><code>theorem edge_link_cycle (x : E) : IsCycleComplex (link R.surface {e x})</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L360">Source · L360 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0d17f0f778f5f2e7">
+<h3><a href="#d-0d17f0f778f5f2e7">HananiTutteGenusThree.Ribbon.RibbonData.face_link_cycle</a></h3>
+<pre class="source" tabindex="0"><code>theorem face_link_cycle (x : F) : IsCycleComplex (link R.surface {f x})</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L373">Source · L373 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b80e0d69465e4af0">
+<h3><a href="#d-b80e0d69465e4af0">HananiTutteGenusThree.Ribbon.RibbonData.link_left_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem link_left_iff (d : D) (s : Finset W) :
+    s ∈ link R.surface {L d} ↔ s.Nonempty ∧
+      (s ⊆ {v (R.vertex d),A d} ∨
+       s ⊆ {A d,e (R.edge d)} ∨
+       s ⊆ {e (R.edge d),A (R.rev d)} ∨
+       s ⊆ {A (R.rev d),f (R.face d)} ∨
+       s ⊆ {f (R.face d),A (R.next.symm d)} ∨
+       s ⊆ {A (R.next.symm d),v (R.vertex d)})</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L390">Source · L390 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-36b1e7494057713e">
+<h3><a href="#d-36b1e7494057713e">HananiTutteGenusThree.Ribbon.RibbonData.left_link_cycle</a></h3>
+<pre class="source" tabindex="0"><code>theorem left_link_cycle (d : D) : IsCycleComplex (link R.surface {L d})</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L441">Source · L441 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6577f8542802cc10">
+<h3><a href="#d-6577f8542802cc10">HananiTutteGenusThree.Ribbon.RibbonData.link_right_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem link_right_iff (d : D) (s : Finset W) :
+    s ∈ link R.surface {A d} ↔ s.Nonempty ∧
+      (s ⊆ {v (R.vertex d),L d} ∨
+       s ⊆ {L d,e (R.edge d)} ∨
+       s ⊆ {e (R.edge d),L (R.rev d)} ∨
+       s ⊆ {L (R.rev d),f (R.face (R.rev d))} ∨
+       s ⊆ {f (R.face (R.rev d)),L (R.next d)} ∨
+       s ⊆ {L (R.next d),v (R.vertex d)})</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L467">Source · L467 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-67593b98d788677d">
+<h3><a href="#d-67593b98d788677d">HananiTutteGenusThree.Ribbon.RibbonData.right_link_cycle</a></h3>
+<pre class="source" tabindex="0"><code>theorem right_link_cycle (d : D) : IsCycleComplex (link R.surface {A d})</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L520">Source · L520 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c91688760996a7ff">
+<h3><a href="#d-c91688760996a7ff">HananiTutteGenusThree.Ribbon.RibbonData.isTriangulatedSurface</a></h3>
+<p>The ribbon construction is a triangulated closed surface, including all six types of links.</p><pre class="source" tabindex="0"><code>theorem isTriangulatedSurface : IsTriangulatedSurface R.surface</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L549">Source · L549 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f29a56c5cc7b3bf3">
+<h3><a href="#d-f29a56c5cc7b3bf3">HananiTutteGenusThree.Ribbon.RibbonData.triangleCenter</a></h3>
+<p>The three tags of a triangle uniquely determine its dart and role.</p><pre class="source" tabindex="0"><code>def triangleCenter (k : Fin 6) (d : D) : W := (R.triple k d).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L562">Source · L562 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a4940479379574e1">
+<h3><a href="#d-a4940479379574e1">HananiTutteGenusThree.Ribbon.RibbonData.triangleLeft</a></h3>
+<pre class="source" tabindex="0"><code>def triangleLeft (k : Fin 6) (d : D) : D :=
+  match k.val with
+  | 1 =&gt; R.next d
+  | 5 =&gt; R.next (R.rev d)
+  | _ =&gt; d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L564">Source · L564 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f529cae7a2878a79">
+<h3><a href="#d-f529cae7a2878a79">HananiTutteGenusThree.Ribbon.RibbonData.triangleRight</a></h3>
+<pre class="source" tabindex="0"><code>def triangleRight (k : Fin 6) (d : D) : D :=
+  if k.val &lt; 3 then d else R.rev d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L570">Source · L570 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5ca62d259277c7f6">
+<h3><a href="#d-5ca62d259277c7f6">HananiTutteGenusThree.Ribbon.RibbonData.triangle_tags</a></h3>
+<pre class="source" tabindex="0"><code>theorem triangle_tags (k : Fin 6) (d : D) :
+    R.triangle k d = {R.triangleCenter k d,L (R.triangleLeft k d),A (R.triangleRight k d)}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L573">Source · L573 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f64d9dd69ebec52f">
+<h3><a href="#d-f64d9dd69ebec52f">HananiTutteGenusThree.Ribbon.RibbonData.triangle_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem triangle_injective : Function.Injective (fun p : Fin 6 × D =&gt; R.triangle p.1 p.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L577">Source · L577 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d6b609a1959b9364">
+<h3><a href="#d-d6b609a1959b9364">HananiTutteGenusThree.Ribbon.RibbonData.singleton_mem_surface</a></h3>
+<pre class="source" tabindex="0"><code>theorem singleton_mem_surface (x : W) : ({x} : Finset W) ∈ R.surface</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L592">Source · L592 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8fa52c8d8e567031">
+<h3><a href="#d-8fa52c8d8e567031">HananiTutteGenusThree.Ribbon.RibbonData.faceCount_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem faceCount_zero : R.surface.faceCount 0 = Fintype.card W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L608">Source · L608 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6cf5d9d5b048076b">
+<h3><a href="#d-6cf5d9d5b048076b">HananiTutteGenusThree.Ribbon.RibbonData.faceCount_two</a></h3>
+<pre class="source" tabindex="0"><code>theorem faceCount_two : R.surface.faceCount 2 = 6 * Fintype.card D</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L625">Source · L625 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7c67d6906c0cc556">
+<h3><a href="#d-7c67d6906c0cc556">HananiTutteGenusThree.Ribbon.RibbonData.card_point</a></h3>
+<p>A direct count of the five disjoint families of vertices.</p><pre class="source" tabindex="0"><code>theorem card_point :
+    Fintype.card W = Fintype.card V + Fintype.card E + Fintype.card F + 2*Fintype.card D</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L644">Source · L644 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aba8ac85e7df59aa">
+<h3><a href="#d-aba8ac85e7df59aa">HananiTutteGenusThree.Ribbon.RibbonData.eulerChar_ribbon</a></h3>
+<p>The Euler characteristic of the capped ribbon surface.</p><pre class="source" tabindex="0"><code>theorem eulerChar_ribbon :
+    R.surface.eulerChar = (Fintype.card V : Int) + Fintype.card E + Fintype.card F - Fintype.card D</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L667">Source · L667 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aad9896d4f378a2a">
+<h3><a href="#d-aad9896d4f378a2a">HananiTutteGenusThree.Ribbon.RibbonData.graph_edge_path</a></h3>
+<p>The underlying graph connects two original vertices through their paired ports and edge center.</p><pre class="source" tabindex="0"><code>theorem graph_edge_path (d : D) :
+    Relation.ReflTransGen (fun a b : W =&gt; ({a,b} : Finset W) ∈ R.surface)
+      (v (R.vertex d)) (v (R.vertex (R.rev d)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L677">Source · L677 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1b15994dd61cdb93">
+<h3><a href="#d-1b15994dd61cdb93">HananiTutteGenusThree.Ribbon.RibbonData.to_vertex_path</a></h3>
+<pre class="source" tabindex="0"><code>theorem to_vertex_path (x : W) :
+    ∃ y : V, Relation.ReflTransGen (fun a b : W =&gt; ({a,b} : Finset W) ∈ R.surface) x (v y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L692">Source · L692 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9143106634459cf9">
+<h3><a href="#d-9143106634459cf9">HananiTutteGenusThree.Ribbon.RibbonData.connected_of_ribbon_connected</a></h3>
+<pre class="source" tabindex="0"><code>theorem connected_of_ribbon_connected [Nonempty V]
+    (h : ∀ x y : V, Relation.ReflTransGen
+      (fun a b =&gt; ∃ d, R.vertex d=a ∧ R.vertex (R.rev d)=b) x y) :
+    IsConnectedComplex R.surface</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L711">Source · L711 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b881eabb653e8fa0">
+<h3><a href="#d-b881eabb653e8fa0">HananiTutteGenusThree.Ribbon.RibbonData.cyclicTriple</a></h3>
+<p>A cyclic reindexing of an oriented triangle.</p><pre class="source" tabindex="0"><code>def cyclicTriple (k : Fin 6) (j : Fin 3) (d : D) : W × W × W :=
+  let (a,b,c) := R.triple k d
+  match j.val with
+  | 0 =&gt; (a,b,c)
+  | 1 =&gt; (b,c,a)
+  | _ =&gt; (c,a,b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L733">Source · L733 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b88dd8b6c1138fa5">
+<h3><a href="#d-b88dd8b6c1138fa5">HananiTutteGenusThree.Ribbon.RibbonData.directedPair</a></h3>
+<pre class="source" tabindex="0"><code>def directedPair (k : Fin 6) (j : Fin 3) (d : D) : W × W :=
+  ((R.cyclicTriple k j d).1,(R.cyclicTriple k j d).2.1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L740">Source · L740 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d7d7c6ce85060e89">
+<h3><a href="#d-d7d7c6ce85060e89">HananiTutteGenusThree.Ribbon.RibbonData.directedPair_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem directedPair_injective :
+    Function.Injective (fun p : Fin 6 × Fin 3 × D =&gt; R.directedPair p.1 p.2.1 p.2.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L743">Source · L743 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a8b580d60ab4dc5f">
+<h3><a href="#d-a8b580d60ab4dc5f">HananiTutteGenusThree.Ribbon.RibbonData.cyclicTriple_set</a></h3>
+<pre class="source" tabindex="0"><code>theorem cyclicTriple_set (k : Fin 6) (j : Fin 3) (d : D) :
+    { (R.cyclicTriple k j d).1, (R.cyclicTriple k j d).2.1, (R.cyclicTriple k j d).2.2 } =
+      R.triangle k d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L766">Source · L766 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b6fe5b03d042a86d">
+<h3><a href="#d-b6fe5b03d042a86d">HananiTutteGenusThree.Ribbon.RibbonData.oriented</a></h3>
+<pre class="source" tabindex="0"><code>def oriented (a b c : W) : Prop := ∃ k : Fin 6, ∃ j : Fin 3, ∃ d, R.cyclicTriple k j d = (a,b,c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L773">Source · L773 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b753fdfbd97bde08">
+<h3><a href="#d-b753fdfbd97bde08">HananiTutteGenusThree.Ribbon.RibbonData.oriented_triangle</a></h3>
+<pre class="source" tabindex="0"><code>theorem oriented_triangle {a b c : W} (h : R.oriented a b c) :
+    ({a,b,c} : Finset W) ∈ R.surface</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L775">Source · L775 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6918fdaea20e52b1">
+<h3><a href="#d-6918fdaea20e52b1">HananiTutteGenusThree.Ribbon.RibbonData.oriented_cycle</a></h3>
+<pre class="source" tabindex="0"><code>theorem oriented_cycle {a b c : W} (h : R.oriented a b c) : R.oriented b c a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L782">Source · L782 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-74762436d66198c8">
+<h3><a href="#d-74762436d66198c8">HananiTutteGenusThree.Ribbon.RibbonData.oriented_unique_third</a></h3>
+<pre class="source" tabindex="0"><code>theorem oriented_unique_third {a b c z : W}
+    (h1 : R.oriented a b c) (h2 : R.oriented a b z) : c=z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L796">Source · L796 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d35ae491a6360aea">
+<h3><a href="#d-d35ae491a6360aea">HananiTutteGenusThree.Ribbon.RibbonData.oriented_or_opposite</a></h3>
+<pre class="source" tabindex="0"><code>theorem oriented_or_opposite {a b c : W} (hK : ({a,b,c} : Finset W) ∈ R.surface)
+    (hab : a≠b) (hbc : b≠c) (hac : a≠c) : R.oriented a b c ∨ R.oriented b a c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L808">Source · L808 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b715e22db44b2e55">
+<h3><a href="#d-b715e22db44b2e55">HananiTutteGenusThree.Ribbon.RibbonData.oriented_not_swapped</a></h3>
+<pre class="source" tabindex="0"><code>theorem oriented_not_swapped {a b c : W} (hab : a≠b) (hbc : b≠c) (hac : a≠c)
+    (h1 : R.oriented a b c) (h2 : R.oriented b a c) : False</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L836">Source · L836 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d91c1b71a741a626">
+<h3><a href="#d-d91c1b71a741a626">HananiTutteGenusThree.Ribbon.RibbonData.isOrientable</a></h3>
+<p>The six oriented triangles per dart give a coherent orientation on the entire surface.</p><pre class="source" tabindex="0"><code>theorem isOrientable : IsOrientable R.surface</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L856">Source · L856 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e72f385c0f1ccb89">
+<h3><a href="#d-e72f385c0f1ccb89">HananiTutteGenusThree.Ribbon.RibbonData.nonempty_homeomorph_orientable_surface</a></h3>
+<p>A connected finite ribbon graph realizes an orientable closed surface of the genus determined by its Euler characteristic. This uses TopComb's actual surface classification.</p><pre class="source" tabindex="0"><code>theorem nonempty_homeomorph_orientable_surface [Nonempty V]
+    (hc : ∀ x y : V, Relation.ReflTransGen
+      (fun a b =&gt; ∃ d, R.vertex d=a ∧ R.vertex (R.rev d)=b) x y)
+    (g : Nat) (he : R.surface.eulerChar = 2-2*(g:Int)) :
+    Nonempty (TopComb.Nerve.Poly R.surface ≃ₜ WordSpace (SurfaceType.orientable g).word)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L875">Source · L875 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4f0899f51be00a06">
+<h3><a href="#d-4f0899f51be00a06">HananiTutteGenusThree.Ribbon.RibbonData.dartPath</a></h3>
+<p>The path representing one dart of the original multigraph in the ribbon triangulation.</p><pre class="source" tabindex="0"><code>def dartPath (d : D) : List W :=
+  [v (R.vertex d),L d,e (R.edge d),L (R.rev d),v (R.vertex (R.rev d))]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L891">Source · L891 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0dcc3674397c3998">
+<h3><a href="#d-0dcc3674397c3998">HananiTutteGenusThree.Ribbon.RibbonData.dartPath_nodup</a></h3>
+<pre class="source" tabindex="0"><code>theorem dartPath_nodup (d : D) : (R.dartPath d).Nodup</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L894">Source · L894 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-01f66271ac6a57db">
+<h3><a href="#d-01f66271ac6a57db">HananiTutteGenusThree.Ribbon.RibbonData.dartPath_rev</a></h3>
+<pre class="source" tabindex="0"><code>theorem dartPath_rev (d : D) : R.dartPath (R.rev d) = (R.dartPath d).reverse</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L897">Source · L897 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c7b88a283aa15566">
+<h3><a href="#d-c7b88a283aa15566">HananiTutteGenusThree.Ribbon.RibbonData.dartPath_intersect</a></h3>
+<p>Two different original edges have no common non-vertex point in their designated subdivided paths. Parallel edges are permitted.</p><pre class="source" tabindex="0"><code>theorem dartPath_intersect {d b : D} (h : R.edge d ≠ R.edge b)
+    {x : W} (hd : x ∈ R.dartPath d) (hb : x ∈ R.dartPath b) :
+    ∃ a : V, x=v a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L902">Source · L902 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e6321f74f1233e45">
+<h3><a href="#d-e6321f74f1233e45">HananiTutteGenusThree.Ribbon.RibbonData.dartPathComplex</a></h3>
+<pre class="source" tabindex="0"><code>def dartPathComplex (d : D) : PreAbstractSimplicialComplex W :=
+  TopComb.Nerve.generated {s |
+      s={v (R.vertex d),L d} ∨ s={L d,e (R.edge d)} ∨
+      s={e (R.edge d),L (R.rev d)} ∨ s={L (R.rev d),v (R.vertex (R.rev d))}}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L920">Source · L920 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8ed3e727c4cab5c2">
+<h3><a href="#d-8ed3e727c4cab5c2">HananiTutteGenusThree.Ribbon.RibbonData.dartPathComplex_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem dartPathComplex_le (d : D) : R.dartPathComplex d ≤ R.surface</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L925">Source · L925 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ba2fe68863553144">
+<h3><a href="#d-ba2fe68863553144">HananiTutteGenusThree.Ribbon.RibbonData.ribbonGraph</a></h3>
+<pre class="source" tabindex="0"><code>def ribbonGraph : PreAbstractSimplicialComplex W := ⨆ d : D, R.dartPathComplex d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L938">Source · L938 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ea8b7bf211821027">
+<h3><a href="#d-ea8b7bf211821027">HananiTutteGenusThree.Ribbon.RibbonData.ribbonGraph_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem ribbonGraph_le : R.ribbonGraph ≤ R.surface</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L940">Source · L940 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-959172332a934000">
+<h3><a href="#d-959172332a934000">HananiTutteGenusThree.Ribbon.RibbonData.graphInclusion</a></h3>
+<p>The subdivided graph embeds by the usual inclusion of a subcomplex in its realization.</p><pre class="source" tabindex="0"><code>noncomputable def graphInclusion :
+    C(TopComb.Nerve.Poly R.ribbonGraph,TopComb.Nerve.Poly R.surface) :=
+  TopComb.Nerve.polyInclusion R.ribbonGraph_le</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L944">Source · L944 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0a83c946ef08cc78">
+<h3><a href="#d-0a83c946ef08cc78">HananiTutteGenusThree.Ribbon.RibbonData.graphInclusion_closedEmbedding</a></h3>
+<pre class="source" tabindex="0"><code>theorem graphInclusion_closedEmbedding :
+    Topology.IsClosedEmbedding R.graphInclusion</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/hanani-tutte-genus-three/HananiTutteGenusThree/RibbonRealization.lean#L948">Source · L948 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/hanani-tutte-genus-three/">A counterexample to the strong Hanani-Tutte theorem in orientable genus three</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (6)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TriangulatedSurfaces.Basic/">TopComb.TriangulatedSurfaces.Basic</a><a class="ref" href="../../modules/TopComb.TriangulatedSurfaces.Numbers/">TopComb.TriangulatedSurfaces.Numbers</a><a class="ref" href="../../modules/TopComb.TriangulatedSurfaces.OrientationType/">TopComb.TriangulatedSurfaces.OrientationType</a><a class="ref" href="../../modules/TopComb.Nerve.Circular.Basic/">TopComb.Nerve.Circular.Basic</a><a class="ref" href="../../modules/TopComb.Nerve.Gluing/">TopComb.Nerve.Gluing</a><span class="ref muted">Mathlib.GroupTheory.Perm.Basic</span></details>
+<details><summary>Directly imported by (6)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/HananiTutteGenusThree.ConcreteRibbon/">HananiTutteGenusThree.ConcreteRibbon</a><a class="ref" href="../../modules/HananiTutteGenusThree.EmbeddingSurface/">HananiTutteGenusThree.EmbeddingSurface</a><a class="ref" href="../../modules/HananiTutteGenusThree.GridGraph/">HananiTutteGenusThree.GridGraph</a><a class="ref" href="../../modules/HananiTutteGenusThree.PLArc/">HananiTutteGenusThree.PLArc</a><a class="ref" href="../../modules/HananiTutteGenusThree.RotationSequence/">HananiTutteGenusThree.RotationSequence</a><a class="ref" href="../../modules/HananiTutteGenusThree.UpperCycles/">HananiTutteGenusThree.UpperCycles</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/dadcb347569c9120c4c18c455a4e9fd93c72d5b7">dadcb34</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

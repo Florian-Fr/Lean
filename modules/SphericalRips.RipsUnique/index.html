@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SphericalRips.RipsUnique · TopComb</title>
+<meta name="description" content="Lean module SphericalRips.RipsUnique of the formalization of Rips complexes of spheres beyond the simplex scale, a package of new results. Uniqueness of the critical pentagon configuration. Manuscript, Proposition prop:pentstress, paragraphs &#34;The …">
+<link rel="canonical" href="https://topcomb.org/modules/SphericalRips.RipsUnique/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SphericalRips.RipsUnique">
+<meta property="og:description" content="Lean module SphericalRips.RipsUnique of the formalization of Rips complexes of spheres beyond the simplex scale, a package of new results. Uniqueness of the critical pentagon configuration. Manuscript, Proposition prop:pentstress, paragraphs &#34;The …">
+<meta property="og:url" content="https://topcomb.org/modules/SphericalRips.RipsUnique/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SphericalRips.RipsUnique">
+<meta name="twitter:description" content="Lean module SphericalRips.RipsUnique of the formalization of Rips complexes of spheres beyond the simplex scale, a package of new results. Uniqueness of the critical pentagon configuration. Manuscript, Proposition prop:pentstress, paragraphs &#34;The …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/SphericalRips/">SphericalRips</a><span aria-hidden="true">/</span><span class="here" aria-current="page">RipsUnique</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Rips complexes of spheres beyond the simplex scale &nbsp; / &nbsp; Module</span>
+<h1>Uniqueness of the critical pentagon configuration</h1>
+
+<p>Manuscript, Proposition <code>prop:pentstress</code>, paragraphs "The cycle block" and "The value of α", and its closing sentence: once the graph of non-tight pairs of <code>d + 3</code> unit vectors in <code>ℝ^d</code> is a single five-cycle (all other pairs tight at <code>-α</code>) and the points carry a dependence <code>∑ pᵢ xᵢ = 0</code>, <code>∑ pᵢ = 1</code>, then * every cycle entry equals <code>g (1 + α) - α</code>, <code>g = (√5 - 1)/2</code> (<code>cycle_entries_golden</code>); * <code>α = α*_n = 1/(d - 3 + √5)</code> (<code>alpha_eq_critA</code>); * the Gram matrix is determined, and the configuration…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import SphericalRips.RipsUnique</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsUnique.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-9dc0eaaa840d5416">
+<h3><a href="#d-9dc0eaaa840d5416">SphericalRips.IsCycEdge</a></h3>
+<p><code>{i, j}</code> is an edge of the five-cycle <code>c 0, c 1, …, c 4</code>.</p><pre class="source" tabindex="0"><code>def IsCycEdge (c : Fin 5 → ι) (i j : ι) : Prop :=
+  ∃ t : Fin 5, (i = c t ∧ j = c (t + 1)) ∨ (i = c (t + 1) ∧ j = c t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsUnique.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4ec460d79af9220f">
+<h3><a href="#d-4ec460d79af9220f">SphericalRips.FiveCycleTight</a></h3>
+<p>The graph of non-tight pairs of <code>x</code> (pairs with inner product <code>&gt; -α</code>) is exactly the five-cycle <code>c</code>; every other pair of distinct labels is tight (<code>⟪xᵢ, xⱼ⟫ = -α</code>).</p><pre class="source" tabindex="0"><code>def FiveCycleTight {m : ℕ} (x : ι → Eu m) (α : ℝ) (c : Fin 5 → ι) : Prop :=
+  (∀ i j, i ≠ j → ¬ IsCycEdge c i j → ⟪x i, x j⟫ = -α) ∧
+    ∀ t, -α &lt; ⟪x (c t), x (c (t + 1))⟫</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsUnique.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-97e046f9e5c20fd2">
+<h3><a href="#d-97e046f9e5c20fd2">SphericalRips.isCycEdge_symm</a></h3>
+<pre class="source" tabindex="0"><code>theorem isCycEdge_symm {c : Fin 5 → ι} {i j : ι} (h : IsCycEdge c i j) : IsCycEdge c j i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsUnique.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1d53832163d103c8">
+<h3><a href="#d-1d53832163d103c8">SphericalRips.isCycEdge_mem_range</a></h3>
+<pre class="source" tabindex="0"><code>theorem isCycEdge_mem_range {c : Fin 5 → ι} {i j : ι} (h : IsCycEdge c i j) :
+    i ∈ Set.range c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsUnique.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-40eb867d8a8780aa">
+<h3><a href="#d-40eb867d8a8780aa">SphericalRips.isCycEdge_apply_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem isCycEdge_apply_iff {c : Fin 5 → ι} (hc : Function.Injective c) (t u : Fin 5) :
+    IsCycEdge c (c t) (c u) ↔ (u = t + 1 ∨ t = u + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsUnique.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-939b2d9b15ad9239">
+<h3><a href="#d-939b2d9b15ad9239">SphericalRips.aug</a></h3>
+<p>The augmented vector <code>(x, √α) ∈ ℝ^{m+1}</code>; its inner products are <code>⟪x, y⟫ + α</code>.</p><pre class="source" tabindex="0"><code>def aug (α : ℝ) (x : Eu m) : Eu (m + 1) := app x (√α)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsUnique.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-550aa463b2c6f510">
+<h3><a href="#d-550aa463b2c6f510">SphericalRips.inner_aug</a></h3>
+<pre class="source" tabindex="0"><code>theorem inner_aug {α : ℝ} (hα : 0 ≤ α) (x y : Eu m) :
+    ⟪aug α x, aug α y⟫ = ⟪x, y⟫ + α</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsUnique.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4601b591aa938374">
+<h3><a href="#d-4601b591aa938374">SphericalRips.FiveCycleTight.two</a></h3>
+<p>Two points two steps apart on the cycle are tight.</p><pre class="source" tabindex="0"><code>theorem FiveCycleTight.two {m : ℕ} {x : ι → Eu m} {α : ℝ} {c : Fin 5 → ι}
+    (h : FiveCycleTight x α c) (hc : Function.Injective c) (t : Fin 5) :
+    ⟪x (c t), x (c (t + 2))⟫ = -α</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsUnique.lean#L96">Source · L96 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fc1c674712760896">
+<h3><a href="#d-fc1c674712760896">SphericalRips.cycle_entries_golden</a></h3>
+<p>The cycle block (Proposition <code>prop:pentstress</code>): if <code>d + 3 = k + 5</code> unit vectors of <code>ℝ^{k+2}</code> have the five-cycle <code>c</code> as their graph of non-tight pairs, every cycle entry equals <code>g (1 + α) - α</code>, <code>g = (√5 - 1)/2</code>.</p><pre class="source" tabindex="0"><code>theorem cycle_entries_golden (hcard : Fintype.card ι = k + 5) (x : ι → Eu (k + 2))
+    (hx : IsUnit x) {α : ℝ} (hα : 0 &lt; α) {c : Fin 5 → ι} (hc : Function.Injective c)
+    (h : FiveCycleTight x α c) :
+    ∀ t, ⟪x (c t), x (c (t + 1))⟫ = goldG * (1 + α) - α</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsUnique.lean#L110">Source · L110 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-572a899432824656">
+<h3><a href="#d-572a899432824656">SphericalRips.inner_eq_of_fiveCycleTight</a></h3>
+<p>Reading off the Gram matrix from <code>FiveCycleTight</code> and the cycle entries.</p><pre class="source" tabindex="0"><code>theorem inner_eq_of_fiveCycleTight (hcard : Fintype.card ι = k + 5) (x : ι → Eu (k + 2))
+    (hx : IsUnit x) {α : ℝ} (hα : 0 &lt; α) {c : Fin 5 → ι} (hc : Function.Injective c)
+    (h : FiveCycleTight x α c) (i j : ι) :
+    ⟪x i, x j⟫ = (open Classical in
+      if i = j then 1 else if IsCycEdge c i j then goldG * (1 + α) - α else -α)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsUnique.lean#L168">Source · L168 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-72810168d76bc5ca">
+<h3><a href="#d-72810168d76bc5ca">SphericalRips.alpha_eq_critA</a></h3>
+<p>The value of <code>α</code> (Proposition <code>prop:pentstress</code>): with a dependence <code>∑ pᵢ xᵢ = 0</code>, <code>∑ pᵢ = 1</code>, the pair bound is <code>α = 1/(k - 1 + √5) = α*_{k+1}</code>.</p><pre class="source" tabindex="0"><code>theorem alpha_eq_critA (hcard : Fintype.card ι = k + 5) (x : ι → Eu (k + 2))
+    (hx : IsUnit x) {α : ℝ} (hα : 0 &lt; α) {c : Fin 5 → ι} (hc : Function.Injective c)
+    (h : FiveCycleTight x α c) (p : ι → ℝ) (hp1 : ∑ i, p i = 1)
+    (hp0 : ∑ i, p i • x i = 0) : α = critA k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsUnique.lean#L187">Source · L187 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3a9603fccdcc6d65">
+<h3><a href="#d-3a9603fccdcc6d65">SphericalRips.ringIdx</a></h3>
+<p>The five ring labels of <code>X^*</code> (the pentagon, lifted <code>k</code> times).</p><pre class="source" tabindex="0"><code>def ringIdx : (k : ℕ) → Fin 5 → Idx k
+  | 0 =&gt; id
+  | k + 1 =&gt; fun t =&gt; some (ringIdx k t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsUnique.lean#L278">Source · L278 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d3563b0226945884">
+<h3><a href="#d-d3563b0226945884">SphericalRips.ringIdx_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem ringIdx_injective : ∀ k, Function.Injective (ringIdx k)
+  | 0 =&gt; Function.injective_id
+  | k + 1 =&gt; fun _ _ e =&gt; ringIdx_injective k (Option.some_injective _ e)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsUnique.lean#L282">Source · L282 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-03e2e41b17823a42">
+<h3><a href="#d-03e2e41b17823a42">SphericalRips.inner_poly5</a></h3>
+<pre class="source" tabindex="0"><code>theorem inner_poly5 (i j : Fin 5) :
+    ⟪poly 5 i, poly 5 j⟫ =
+      if i = j then 1 else if (j = i + 1 ∨ i = j + 1) then c1 else c2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsUnique.lean#L286">Source · L286 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a7208eb5cf80b6d8">
+<h3><a href="#d-a7208eb5cf80b6d8">SphericalRips.c2_eq_neg_cos</a></h3>
+<pre class="source" tabindex="0"><code>theorem c2_eq_neg_cos : c2 = -cos (π / 5)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsUnique.lean#L296">Source · L296 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8e727340f294daac">
+<h3><a href="#d-8e727340f294daac">SphericalRips.pentagon_fiveCycleTight</a></h3>
+<pre class="source" tabindex="0"><code>theorem pentagon_fiveCycleTight : FiveCycleTight (poly 5) (critA 0) id</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsUnique.lean#L298">Source · L298 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-839ecc7db2a1ae62">
+<h3><a href="#d-839ecc7db2a1ae62">SphericalRips.lift_fiveCycleTight</a></h3>
+<p>The lift preserves the five-cycle structure.</p><pre class="source" tabindex="0"><code>theorem lift_fiveCycleTight {m : ℕ} {ι : Type*} {x : ι → Eu m} {a h : ℝ} {c : Fin 5 → ι}
+    (hx : FiveCycleTight x a c) (hrel : h * (1 + a) = a) (hh : h ^ 2 &lt; 1) :
+    FiveCycleTight (lift h x) h (fun t =&gt; some (c t))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsUnique.lean#L309">Source · L309 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8b2f6809e577ca08">
+<h3><a href="#d-8b2f6809e577ca08">SphericalRips.crit_fiveCycleTight</a></h3>
+<pre class="source" tabindex="0"><code>theorem crit_fiveCycleTight : ∀ k, FiveCycleTight (crit k) (critA k) (ringIdx k)
+  | 0 =&gt; pentagon_fiveCycleTight
+  | k + 1 =&gt; by
+    have h1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsUnique.lean#L331">Source · L331 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5984cd3e49f5a084">
+<h3><a href="#d-5984cd3e49f5a084">SphericalRips.exists_dep_of_posStressed</a></h3>
+<p>A positively stressed configuration carries a dependence with total weight one.</p><pre class="source" tabindex="0"><code>theorem exists_dep_of_posStressed {m : ℕ} {ι : Type*} [Fintype ι] {x : ι → Eu m} {a : ℝ}
+    (ha : 0 &lt; a) (hs : PosStressed x a) [Nonempty ι] :
+    ∃ p : ι → ℝ, (∀ i, 0 &lt; p i) ∧ ∑ i, p i = 1 ∧ ∑ i, p i • x i = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsUnique.lean#L339">Source · L339 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7c302dffa246d93e">
+<h3><a href="#d-7c302dffa246d93e">SphericalRips.crit_dep</a></h3>
+<pre class="source" tabindex="0"><code>theorem crit_dep (k : ℕ) :
+    ∃ p : Idx k → ℝ, (∀ i, 0 &lt; p i) ∧ ∑ i, p i = 1 ∧ ∑ i, p i • crit k i = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsUnique.lean#L353">Source · L353 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1ffeb9f277724d19">
+<h3><a href="#d-1ffeb9f277724d19">SphericalRips.exists_equiv_extend_fin5</a></h3>
+<p>Extending a matching of two injections of <code>Fin 5</code> to a bijection of finite types of equal size.</p><pre class="source" tabindex="0"><code>theorem exists_equiv_extend_fin5 {α β : Type*} [Fintype α] [Fintype β]
+    (hcard : Fintype.card α = Fintype.card β) (f : Fin 5 → α) (g : Fin 5 → β)
+    (hf : Function.Injective f) (hg : Function.Injective g) :
+    ∃ σ : α ≃ β, ∀ t, σ (f t) = g t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsUnique.lean#L365">Source · L365 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9bd19c7f20727941">
+<h3><a href="#d-9bd19c7f20727941">SphericalRips.isCycEdge_equiv</a></h3>
+<pre class="source" tabindex="0"><code>theorem isCycEdge_equiv {α β : Type*} (σ : α ≃ β) {f : Fin 5 → α} {g : Fin 5 → β}
+    (hσ : ∀ t, σ (f t) = g t) (a b : α) : IsCycEdge g (σ a) (σ b) ↔ IsCycEdge f a b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsUnique.lean#L383">Source · L383 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-885bcb3ccfbc638f">
+<h3><a href="#d-885bcb3ccfbc638f">SphericalRips.eq_crit_of_fiveCycleTight</a></h3>
+<p>Uniqueness of the critical configuration (Proposition <code>prop:pentstress</code>, final steps; equality case of Theorem <code>thm:pent</code>). Let <code>k + 5 = d + 3</code> unit vectors <code>x</code> of <code>ℝ^{k+2}</code>, with <code>α &gt; 0</code>, have the five-cycle <code>c</code> as their graph of non-tight pairs (every other pair at inner product <code>-α</code>), and let <code>∑ pᵢ xᵢ = 0</code> with <code>∑ pᵢ = 1</code>. Then <code>α = α*_{k+1}</code> (diameter <code>r*_{k+1}</code>), and <code>x</code> is the critical pentagon configuration <code>X^*_{k+2}</code> up to a linear isometry of <code>ℝ^{k+2}</code> and a relabelling.</p><pre class="source" tabindex="0"><code>theorem eq_crit_of_fiveCycleTight {k : ℕ} {ι : Type*} [Fintype ι]
+    (hcard : Fintype.card ι = k + 5) (x : ι → Eu (k + 2)) (hx : IsUnit x) {α : ℝ}
+    (hα : 0 &lt; α) {c : Fin 5 → ι} (hc : Function.Injective c) (h : FiveCycleTight x α c)
+    (hdep : ∃ p : ι → ℝ, ∑ i, p i = 1 ∧ ∑ i, p i • x i = 0) :
+    α = alphaStar (k + 1) ∧
+      ∃ σ : Idx k ≃ ι, ∃ T : Eu (k + 2) ≃ₗᵢ[ℝ] Eu (k + 2), ∀ i, T (crit k i) = x (σ i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsUnique.lean#L393">Source · L393 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-354d6cd8dd0fdea8">
+<h3><a href="#d-354d6cd8dd0fdea8">SphericalRips.crit_satisfies_fiveCycle</a></h3>
+<p>The hypotheses of <code>eq_crit_of_fiveCycleTight</code> are satisfied by <code>X^*</code> itself.</p><pre class="source" tabindex="0"><code>theorem crit_satisfies_fiveCycle (k : ℕ) :
+    Fintype.card (Idx k) = k + 5 ∧ IsUnit (crit k) ∧ 0 &lt; critA k ∧
+      Function.Injective (ringIdx k) ∧ FiveCycleTight (crit k) (critA k) (ringIdx k) ∧
+      ∃ p : Idx k → ℝ, ∑ i, p i = 1 ∧ ∑ i, p i • crit k i = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsUnique.lean#L415">Source · L415 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4daf626590c4c79d">
+<h3><a href="#d-4daf626590c4c79d">SphericalRips.crit_cycle_entries</a></h3>
+<p>The cycle entries of <code>X^*</code>: consecutive ring points have inner product <code>g (1 + α*) - α*</code>.</p><pre class="source" tabindex="0"><code>theorem crit_cycle_entries (k : ℕ) (t : Fin 5) :
+    ⟪crit k (ringIdx k t), crit k (ringIdx k (t + 1))⟫ = goldG * (1 + critA k) - critA k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsUnique.lean#L425">Source · L425 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/spherical-rips/">Vietoris-Rips complexes of spheres beyond the simplex scale</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/SphericalRips.RipsUniqueCycle/">SphericalRips.RipsUniqueCycle</a><a class="ref" href="../../modules/SphericalRips.RipsPentagon/">SphericalRips.RipsPentagon</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/SphericalRips.RipsGap/">SphericalRips.RipsGap</a><a class="ref" href="../../modules/SphericalRips.RipsUniqueStress/">SphericalRips.RipsUniqueStress</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/dadcb347569c9120c4c18c455a4e9fd93c72d5b7">dadcb34</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

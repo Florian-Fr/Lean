@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LatticePointBounds.SymmetricBound · TopComb</title>
+<meta name="description" content="Lean module LatticePointBounds.SymmetricBound of the formalization of Lattice points and successive minima (arXiv:2610.41125). The symmetric lower bound in dimension three. Remark 8.2 of arXiv:2610.41125.">
+<link rel="canonical" href="https://topcomb.org/modules/LatticePointBounds.SymmetricBound/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LatticePointBounds.SymmetricBound">
+<meta property="og:description" content="Lean module LatticePointBounds.SymmetricBound of the formalization of Lattice points and successive minima (arXiv:2610.41125). The symmetric lower bound in dimension three. Remark 8.2 of arXiv:2610.41125.">
+<meta property="og:url" content="https://topcomb.org/modules/LatticePointBounds.SymmetricBound/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LatticePointBounds.SymmetricBound">
+<meta name="twitter:description" content="Lean module LatticePointBounds.SymmetricBound of the formalization of Lattice points and successive minima (arXiv:2610.41125). The symmetric lower bound in dimension three. Remark 8.2 of arXiv:2610.41125.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/LatticePointBounds/">LatticePointBounds</a><span aria-hidden="true">/</span><span class="here" aria-current="page">SymmetricBound</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2610.41125 &nbsp; / &nbsp; Module</span>
+<h1>The symmetric lower bound in dimension three</h1>
+
+<p>Remark 8.2 of arXiv:2610.41125. The lattice <code>Λ</code> consists of the vectors in <code>ℤ³</code> with an even sum of the coordinates, and <code>K = [-2, 2]³</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import LatticePointBounds.SymmetricBound</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2610.41125/LatticePointBounds/SymmetricBound.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-34d772c4c322a5f6">
+<h3><a href="#d-34d772c4c322a5f6">LatticePointBounds.evenLattice</a></h3>
+<p>The lattice of the vectors in <code>ℤ³</code> with an even sum of the coordinates.</p><pre class="source" tabindex="0"><code>def evenLattice : Submodule ℤ (EuclideanSpace ℝ (Fin 3)) where
+  carrier := {x | ∃ z : Fin 3 → ℤ, (∀ i, x i = z i) ∧ Even (∑ i, z i)}
+  add_mem&#39; := by
+    rintro x y ⟨z, hz, hz&#39;⟩ ⟨w, hw, hw&#39;⟩
+    exact ⟨z + w, fun i =&gt; by simp [hz, hw], by simpa [sum_add_distrib] using hz&#39;.add hw&#39;⟩
+  zero_mem&#39; := ⟨0, fun i =&gt; by simp, by simp⟩
+  smul_mem&#39; := by
+    rintro c x ⟨z, hz, hz&#39;⟩
+    exact ⟨c • z, fun i =&gt; by simp [hz], by simpa [← mul_sum] using hz&#39;.mul_left c⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2610.41125/LatticePointBounds/SymmetricBound.lean#L33">Source · L33 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2610.41125/Audit.lean#L1200">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1868a097dcf1452e">
+<h3><a href="#d-1868a097dcf1452e">LatticePointBounds.mem_evenLattice</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_evenLattice {x : EuclideanSpace ℝ (Fin 3)} :
+    x ∈ evenLattice ↔ ∃ z : Fin 3 → ℤ, (∀ i, x i = z i) ∧ Even (∑ i, z i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2610.41125/LatticePointBounds/SymmetricBound.lean#L43">Source · L43 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2610.41125/Audit.lean#L1231">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6bcfd9cf39d29a55">
+<h3><a href="#d-6bcfd9cf39d29a55">LatticePointBounds.covolume_evenLattice</a></h3>
+<p>The determinant of the lattice is <code>2</code>.</p><pre class="source" tabindex="0"><code>theorem covolume_evenLattice : ZLattice.covolume evenLattice = 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2610.41125/LatticePointBounds/SymmetricBound.lean#L99">Source · L99 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2610.41125/Audit.lean#L1245">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5eb154c1c02b6e0b">
+<h3><a href="#d-5eb154c1c02b6e0b">LatticePointBounds.cube</a></h3>
+<p>The cube <code>[-c, c]³</code>.</p><pre class="source" tabindex="0"><code>def cube (c : ℝ) : Set (EuclideanSpace ℝ (Fin 3)) := {x | ∀ i, |x i| ≤ c}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2610.41125/LatticePointBounds/SymmetricBound.lean#L120">Source · L120 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2610.41125/Audit.lean#L1215">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-66b6c5fcce2f4864">
+<h3><a href="#d-66b6c5fcce2f4864">LatticePointBounds.cube_eq_preimage</a></h3>
+<pre class="source" tabindex="0"><code>theorem cube_eq_preimage (c : ℝ) :
+    cube c = WithLp.ofLp ⁻¹&#39; Set.univ.pi fun _ : Fin 3 =&gt; Set.Icc (-c) c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2610.41125/LatticePointBounds/SymmetricBound.lean#L122">Source · L122 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2e0a09497716a3fa">
+<h3><a href="#d-2e0a09497716a3fa">LatticePointBounds.isConvexBody_cube</a></h3>
+<pre class="source" tabindex="0"><code>theorem isConvexBody_cube {c : ℝ} (hc : 0 &lt; c) : IsConvexBody (cube c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2610.41125/LatticePointBounds/SymmetricBound.lean#L126">Source · L126 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9986d6fc97e1a58c">
+<h3><a href="#d-9986d6fc97e1a58c">LatticePointBounds.interior_cube</a></h3>
+<pre class="source" tabindex="0"><code>theorem interior_cube (c : ℝ) : interior (cube c) = {x | ∀ i, |x i| &lt; c}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2610.41125/LatticePointBounds/SymmetricBound.lean#L143">Source · L143 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e5830db5676e0d7a">
+<h3><a href="#d-e5830db5676e0d7a">LatticePointBounds.volume_cube</a></h3>
+<pre class="source" tabindex="0"><code>theorem volume_cube {c : ℝ} (hc : 0 &lt; c) : volume.real (cube c) = (2 * c) ^ 3</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2610.41125/LatticePointBounds/SymmetricBound.lean#L150">Source · L150 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9fbbb94cbf827b00">
+<h3><a href="#d-9fbbb94cbf827b00">LatticePointBounds.smul_cube</a></h3>
+<pre class="source" tabindex="0"><code>theorem smul_cube {c s : ℝ} (hs : 0 &lt; s) : s • cube c = cube (s * c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2610.41125/LatticePointBounds/SymmetricBound.lean#L158">Source · L158 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e96b1c222cfeb8c0">
+<h3><a href="#d-e96b1c222cfeb8c0">LatticePointBounds.neg_cube</a></h3>
+<pre class="source" tabindex="0"><code>theorem neg_cube (c : ℝ) : -cube c = cube c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2610.41125/LatticePointBounds/SymmetricBound.lean#L164">Source · L164 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-72165d91278319a3">
+<h3><a href="#d-72165d91278319a3">LatticePointBounds.succMin_cube</a></h3>
+<p>The successive minima of the cube <code>[-c, c]³</code> are <code>1 / c</code>.</p><pre class="source" tabindex="0"><code>theorem succMin_cube {c : ℝ} (hc : 0 &lt; c) {i : ℕ} (h1 : 1 ≤ i) (hi : i ≤ 3) :
+    succMin evenLattice (cube c) i = 1 / c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2610.41125/LatticePointBounds/SymmetricBound.lean#L168">Source · L168 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2610.41125/Audit.lean#L1260">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1042c38dd0a4fd68">
+<h3><a href="#d-1042c38dd0a4fd68">LatticePointBounds.ncard_inter_evenLattice</a></h3>
+<p>A set of points with the integer points <code>z</code>, <code>|z i| ≤ 1</code>, contains <code>13</code> points of the lattice.</p><pre class="source" tabindex="0"><code>theorem ncard_inter_evenLattice {T : Set (EuclideanSpace ℝ (Fin 3))}
+    (hT : ∀ (x : EuclideanSpace ℝ (Fin 3)) (z : Fin 3 → ℤ), (∀ i, x i = z i) →
+      (x ∈ T ↔ ∀ i, |z i| ≤ 1)) : (T ∩ evenLattice).ncard = 13</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2610.41125/LatticePointBounds/SymmetricBound.lean#L212">Source · L212 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-59acf4f4331e3233">
+<h3><a href="#d-59acf4f4331e3233">LatticePointBounds.remark_8_2_count</a></h3>
+<p>The count in Remark 8.2 of arXiv:2610.41125: the interior of <code>[-2, 2]³</code> has <code>13</code> lattice points.</p><pre class="source" tabindex="0"><code>theorem remark_8_2_count : (interior (cube 2) ∩ evenLattice).ncard = 13</code></pre>
+<div class="actions">
+<a href="../../results/2610.41125/d-59acf4f4331e3233/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2610.41125/LatticePointBounds/SymmetricBound.lean#L237">Source · L237 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2610.41125/Audit.lean#L1274">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-acfad525b274c1f6">
+<h3><a href="#d-acfad525b274c1f6">LatticePointBounds.remark_8_2_count_dilate</a></h3>
+<p>The count for the dilates in Remark 8.2 of arXiv:2610.41125: for <code>1 / 2 &lt; s &lt; 1</code> the body <code>s [-2, 2]³</code> has <code>13</code> lattice points.</p><pre class="source" tabindex="0"><code>theorem remark_8_2_count_dilate {s : ℝ} (h1 : 1 / 2 &lt; s) (h2 : s &lt; 1) :
+    (s • cube 2 ∩ evenLattice).ncard = 13</code></pre>
+<div class="actions">
+<a href="../../results/2610.41125/d-acfad525b274c1f6/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2610.41125/LatticePointBounds/SymmetricBound.lean#L246">Source · L246 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2610.41125/Audit.lean#L1289">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f45c85c1788b7270">
+<h3><a href="#d-f45c85c1788b7270">LatticePointBounds.remark_8_2</a></h3>
+<p>Remark 8.2 of arXiv:2610.41125 for <code>K = [-2, 2]³</code> and the lattice <code>Λ</code> of the vectors in <code>ℤ³</code> with an even sum of the coordinates: <code>det Λ = 2</code>, <code>vol K / det Λ = 32</code>, all successive minima are <code>1 / 2</code>, and <code>G(int K, Λ) = 13 &lt; 27 / 2 = vol K / det Λ * ∏ i, (1 - λ_i / 2)</code>.</p><pre class="source" tabindex="0"><code>theorem remark_8_2 : ZLattice.covolume evenLattice = 2 ∧
+    volume.real (cube 2) / ZLattice.covolume evenLattice = 32 ∧
+    (∀ i ∈ Icc 1 3, succMin evenLattice (cube 2) i = 1 / 2) ∧
+    (interior (cube 2) ∩ evenLattice).ncard = 13 ∧
+    volume.real (cube 2) / ZLattice.covolume evenLattice *
+      ∏ i ∈ Icc 1 3, (1 - succMin evenLattice (cube 2) i / 2) = 27 / 2</code></pre>
+<div class="actions">
+<a href="../../results/2610.41125/d-f45c85c1788b7270/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2610.41125/LatticePointBounds/SymmetricBound.lean#L266">Source · L266 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2610.41125/Audit.lean#L1310">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d7d1efab84963388">
+<h3><a href="#d-d7d1efab84963388">LatticePointBounds.not_symmetricBoundConjecture</a></h3>
+<p>The symmetric lower bound (1.5) of Conjecture 1.1 of arXiv:2610.41125 does not hold for <code>n = 3</code>.</p><pre class="source" tabindex="0"><code>theorem not_symmetricBoundConjecture : ¬ SymmetricBoundConjecture 3</code></pre>
+<div class="actions">
+<a href="../../results/2610.41125/d-d7d1efab84963388/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2610.41125/LatticePointBounds/SymmetricBound.lean#L282">Source · L282 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2610.41125/Audit.lean#L1324">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9e7ad2b7506ffa0d">
+<h3><a href="#d-9e7ad2b7506ffa0d">LatticePointBounds.remark_8_2_original</a></h3>
+<p>The version of Remark 8.2 of arXiv:2610.41125 with the lattice points of the body: for <code>1 / 2 &lt; s &lt; 1</code> the symmetric convex body <code>s K</code>, <code>K = [-2, 2]³</code>, has <code>13</code> lattice points and <code>λ_3 ≤ 2</code>, and the symmetric lower bound is equal to <code>32 (s - 1 / 4)³</code>. This is greater than <code>13</code> for all <code>s &lt; 1</code> close to <code>1</code>.</p><pre class="source" tabindex="0"><code>theorem remark_8_2_original :
+    (∀ s : ℝ, 1 / 2 &lt; s → s &lt; 1 → IsConvexBody (s • cube 2) ∧ s • cube 2 = -(s • cube 2) ∧
+      (s • cube 2 ∩ evenLattice).ncard = 13 ∧
+      succMin evenLattice (s • cube 2) 3 ≤ 2 ∧
+      volume.real (s • cube 2) / ZLattice.covolume evenLattice *
+        ∏ i ∈ Icc 1 3, (1 - succMin evenLattice (s • cube 2) i / 2) = 32 * (s - 1 / 4) ^ 3) ∧
+    ∃ s₀ &lt; 1, ∀ s, s₀ &lt; s → s &lt; 1 → 13 &lt; 32 * (s - 1 / 4 : ℝ) ^ 3</code></pre>
+<div class="actions">
+<a href="../../results/2610.41125/d-9e7ad2b7506ffa0d/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2610.41125/LatticePointBounds/SymmetricBound.lean#L293">Source · L293 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2610.41125/Audit.lean#L1349">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-dd9bed856291d0bc">
+<h3><a href="#d-dd9bed856291d0bc">LatticePointBounds.OriginalSymmetricBoundConjecture</a></h3>
+<p>The original version of the symmetric lower bound (1.5) in dimension <code>n</code>, with the number <code>G(K, Λ)</code> of the lattice points of the body (Remark 8.2 of arXiv:2610.41125, after U. Betke, M. Henk, J. M. Wills).</p><pre class="source" tabindex="0"><code>def OriginalSymmetricBoundConjecture (n : ℕ) : Prop :=
+  ∀ (K : Set (EuclideanSpace ℝ (Fin n))) (Λ : Submodule ℤ (EuclideanSpace ℝ (Fin n)))
+    [DiscreteTopology Λ] [IsZLattice ℝ Λ], IsConvexBody K → K = -K → succMin Λ K n ≤ 2 →
+      volume.real K / ZLattice.covolume Λ * ∏ i ∈ Icc 1 n, (1 - succMin Λ K i / 2) ≤
+        (K ∩ Λ).ncard</code></pre>
+<div class="actions">
+<a href="../../results/2610.41125/d-dd9bed856291d0bc/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2610.41125/LatticePointBounds/SymmetricBound.lean#L323">Source · L323 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2610.41125/Audit.lean#L1372">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8bc11dd36bc345f6">
+<h3><a href="#d-8bc11dd36bc345f6">LatticePointBounds.not_originalSymmetricBoundConjecture</a></h3>
+<p>The original version of the symmetric lower bound does not hold for <code>n = 3</code> (Remark 8.2 of arXiv:2610.41125).</p><pre class="source" tabindex="0"><code>theorem not_originalSymmetricBoundConjecture : ¬ OriginalSymmetricBoundConjecture 3</code></pre>
+<div class="actions">
+<a href="../../results/2610.41125/d-8bc11dd36bc345f6/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2610.41125/LatticePointBounds/SymmetricBound.lean#L331">Source · L331 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2610.41125/Audit.lean#L1387">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/2610.41125/">Bounds for lattice points in terms of volume and successive minima</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../papers/2610.41125/">Bounds for lattice points in terms of volume and successive minima</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/LatticePointBounds.MainTheorems/">LatticePointBounds.MainTheorems</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/dadcb347569c9120c4c18c455a4e9fd93c72d5b7">dadcb34</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

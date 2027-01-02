@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RipsApproximation.GraphSpaces · TopComb</title>
+<meta name="description" content="Lean module RipsApproximation.GraphSpaces of the formalization of Rips filtration approximation (arXiv:2607.06524). Graphs with the shortest path metric. * RipsApproximation.graphSpace: the vertex set of a connected graph with the shortest path …">
+<link rel="canonical" href="https://topcomb.org/modules/RipsApproximation.GraphSpaces/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RipsApproximation.GraphSpaces">
+<meta property="og:description" content="Lean module RipsApproximation.GraphSpaces of the formalization of Rips filtration approximation (arXiv:2607.06524). Graphs with the shortest path metric. * RipsApproximation.graphSpace: the vertex set of a connected graph with the shortest path …">
+<meta property="og:url" content="https://topcomb.org/modules/RipsApproximation.GraphSpaces/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RipsApproximation.GraphSpaces">
+<meta name="twitter:description" content="Lean module RipsApproximation.GraphSpaces of the formalization of Rips filtration approximation (arXiv:2607.06524). Graphs with the shortest path metric. * RipsApproximation.graphSpace: the vertex set of a connected graph with the shortest path …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/RipsApproximation/">RipsApproximation</a><span aria-hidden="true">/</span><span class="here" aria-current="page">GraphSpaces</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2607.06524 &nbsp; / &nbsp; Module</span>
+<h1>Graphs with the shortest path metric</h1>
+
+<p>* <code>RipsApproximation.graphSpace</code>: the vertex set of a connected graph with the shortest path metric. * <code>RipsApproximation.graphPower</code>, <code>RipsApproximation.cliqueComplex</code>: graph powers and clique complexes. * <code>RipsApproximation.graphComplex</code>: a graph as a simplicial complex of dimension at most one. * <code>RipsApproximation.lemma_2_1</code>: Lemma 2.1 of arXiv:2607.06524, <code>VR(V(G))_s = Cl(G^⌊s⌋)</code>. * <code>RipsApproximation.multipartiteSpace</code>: the metric space <code>Z_{p,m}</code> of the complete <code>p</code>-partite graph with <code>m</code>…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import RipsApproximation.GraphSpaces</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.06524/RipsApproximation/GraphSpaces.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-6275f41d3988dc29">
+<h3><a href="#d-6275f41d3988dc29">RipsApproximation.graphPower</a></h3>
+<p>The <code>j</code>-th power of a graph: distinct vertices are adjacent if their distance is at most <code>j</code>.</p><pre class="source" tabindex="0"><code>def graphPower {V : Type*} (G : SimpleGraph V) (j : ℕ) : SimpleGraph V where
+  Adj u v := u ≠ v ∧ G.edist u v ≤ j
+  symm.symm _ _ h := ⟨h.1.symm, G.edist_comm ▸ h.2⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.06524/RipsApproximation/GraphSpaces.lean#L27">Source · L27 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.06524/Audit.lean#L899">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c2f8a725b8cb2e70">
+<h3><a href="#d-c2f8a725b8cb2e70">RipsApproximation.cliqueComplex</a></h3>
+<p>The clique complex of a graph: the simplices are the nonempty finite cliques.</p><pre class="source" tabindex="0"><code>def cliqueComplex {V : Type*} (G : SimpleGraph V) : AbstractSimplicialComplex V where
+  faces := {σ | σ.Nonempty ∧ G.IsClique (σ : Set V)}
+  isRelLowerSet_faces _ h := ⟨h.1, fun _ hs hne =&gt; ⟨hne, h.2.subset (Finset.coe_subset.2 hs)⟩⟩
+  singleton_mem v := by simp</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.06524/RipsApproximation/GraphSpaces.lean#L32">Source · L32 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.06524/Audit.lean#L882">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b676e80c99fcb743">
+<h3><a href="#d-b676e80c99fcb743">RipsApproximation.graphComplex</a></h3>
+<p>A graph as a simplicial complex of dimension at most one: the simplices are the vertices and the edges.</p><pre class="source" tabindex="0"><code>def graphComplex {V : Type*} (G : SimpleGraph V) : AbstractSimplicialComplex V where
+  faces := {σ | σ.Nonempty ∧ σ.card ≤ 2 ∧ G.IsClique (σ : Set V)}
+  isRelLowerSet_faces _ h := ⟨h.1, fun _ hs hne =&gt;
+    ⟨hne, (Finset.card_le_card hs).trans h.2.1, h.2.2.subset (Finset.coe_subset.2 hs)⟩⟩
+  singleton_mem v := by simp</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.06524/RipsApproximation/GraphSpaces.lean#L39">Source · L39 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.06524/Audit.lean#L1219">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d72b4cd4bf4d1a75">
+<h3><a href="#d-d72b4cd4bf4d1a75">RipsApproximation.graphSpace</a></h3>
+<p>The vertex set of a connected finite graph with the shortest path metric.</p><pre class="source" tabindex="0"><code>noncomputable def graphSpace {V : Type} [Fintype V] (G : SimpleGraph V)
+    (hG : G.Connected) : FiniteMetricSpace where
+  carrier := V
+  metricSpace :=
+    { dist := fun u v =&gt; G.dist u v
+      dist_self := fun u =&gt; by simp
+      dist_comm := fun u v =&gt; by rw [G.dist_comm]
+      dist_triangle := fun u v w =&gt; by exact_mod_cast hG.dist_triangle
+      eq_of_dist_eq_zero := fun h =&gt; hG.dist_eq_zero_iff.1 (by exact_mod_cast h) }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.06524/RipsApproximation/GraphSpaces.lean#L46">Source · L46 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.06524/Audit.lean#L864">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1040a2a42663794b">
+<h3><a href="#d-1040a2a42663794b">RipsApproximation.dist_graphSpace</a></h3>
+<pre class="source" tabindex="0"><code>theorem dist_graphSpace (u v : V) :
+    dist (α := graphSpace G hG) u v = G.dist u v</code></pre>
+<div class="actions">
+<a href="../../results/2607.06524/d-1040a2a42663794b/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.06524/RipsApproximation/GraphSpaces.lean#L60">Source · L60 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.06524/Audit.lean#L1453">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1d49d2d7b27ffa53">
+<h3><a href="#d-1d49d2d7b27ffa53">RipsApproximation.card_graphSpace</a></h3>
+<pre class="source" tabindex="0"><code>theorem card_graphSpace : (graphSpace G hG).card = Fintype.card V</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.06524/RipsApproximation/GraphSpaces.lean#L63">Source · L63 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1fc02edf66d40dad">
+<h3><a href="#d-1fc02edf66d40dad">RipsApproximation.lemma_2_1</a></h3>
+<p>Lemma 2.1 of arXiv:2607.06524. Let <code>G</code> be a connected graph and <code>X</code> its vertex set with the shortest path metric. Then <code>VR(X)_s = Cl(G^⌊s⌋)</code> for every <code>s ≥ 0</code>. In particular <code>VR(X)_s = VR(X)_⌊s⌋</code> for every <code>s ≥ 0</code>, and <code>VR(X)_1 = Cl(G)</code>.</p><pre class="source" tabindex="0"><code>theorem lemma_2_1 :
+    (∀ s : ℝ≥0, ripsComplexAt (graphSpace G hG) s = cliqueComplex (graphPower G ⌊s⌋₊)) ∧
+      (∀ s : ℝ≥0, ripsComplexAt (graphSpace G hG) s = ripsComplexAt (graphSpace G hG) ⌊s⌋₊) ∧
+      ripsComplexAt (graphSpace G hG) 1 = cliqueComplex G</code></pre>
+<div class="actions">
+<a href="../../results/2607.06524/d-1fc02edf66d40dad/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.06524/RipsApproximation/GraphSpaces.lean#L68">Source · L68 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.06524/Audit.lean#L1437">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-66ed31245165d7be">
+<h3><a href="#d-66ed31245165d7be">RipsApproximation.dist_graphSpace_le_iff</a></h3>
+<p>For <code>1 ≤ s &lt; 2</code> two points have distance at most <code>s</code> if they are equal or adjacent.</p><pre class="source" tabindex="0"><code>theorem dist_graphSpace_le_iff {s : ℝ≥0} (h₁ : 1 ≤ s) (h₂ : s &lt; 2) (u v : V) :
+    dist (α := graphSpace G hG) u v ≤ s ↔ G.Adj u v ∨ u = v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.06524/RipsApproximation/GraphSpaces.lean#L90">Source · L90 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9e8af8313b95d6ab">
+<h3><a href="#d-9e8af8313b95d6ab">RipsApproximation.connected_completeEquipartiteGraph</a></h3>
+<pre class="source" tabindex="0"><code>theorem connected_completeEquipartiteGraph (n m : ℕ) :
+    (SimpleGraph.completeEquipartiteGraph (n + 2) (m + 1)).Connected</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.06524/RipsApproximation/GraphSpaces.lean#L101">Source · L101 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2cc9bad59c5d8e1e">
+<h3><a href="#d-2cc9bad59c5d8e1e">RipsApproximation.multipartiteSpace</a></h3>
+<p>The metric space <code>Z_{p,m}</code> with <code>p = n + 2</code> and <code>m + 1</code> in place of <code>m</code>: the vertex set of the complete <code>p</code>-partite graph with <code>m + 1</code> vertices in each part, with the shortest path metric.</p><pre class="source" tabindex="0"><code>noncomputable def multipartiteSpace (n m : ℕ) : FiniteMetricSpace :=
+  graphSpace (SimpleGraph.completeEquipartiteGraph (n + 2) (m + 1))
+    (connected_completeEquipartiteGraph n m)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.06524/RipsApproximation/GraphSpaces.lean#L115">Source · L115 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.06524/Audit.lean#L914">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5df272b0817d7fc5">
+<h3><a href="#d-5df272b0817d7fc5">RipsApproximation.card_multipartiteSpace</a></h3>
+<pre class="source" tabindex="0"><code>theorem card_multipartiteSpace (n m : ℕ) : (multipartiteSpace n m).card = (n + 2) * (m + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.06524/RipsApproximation/GraphSpaces.lean#L119">Source · L119 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-74e1591eff267596">
+<h3><a href="#d-74e1591eff267596">RipsApproximation.part</a></h3>
+<p>The part of a vertex.</p><pre class="source" tabindex="0"><code>def part (u : multipartiteSpace n m) : Fin (n + 2) := Prod.fst (α := Fin (n + 2)) u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.06524/RipsApproximation/GraphSpaces.lean#L126">Source · L126 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d40e1c1a76161b57">
+<h3><a href="#d-d40e1c1a76161b57">RipsApproximation.dist_multipartiteSpace_le_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem dist_multipartiteSpace_le_iff (h₁ : 1 ≤ s) (h₂ : s &lt; 2) (u v : multipartiteSpace n m) :
+    dist u v ≤ s ↔ (part u = part v → u = v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.06524/RipsApproximation/GraphSpaces.lean#L128">Source · L128 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-87ac9d95a1a49d3c">
+<h3><a href="#d-87ac9d95a1a49d3c">RipsApproximation.mem_ripsComplexAt_multipartiteSpace</a></h3>
+<p>The simplices of <code>VR(Z_{p,m})_s</code> for <code>1 ≤ s &lt; 2</code> are the nonempty sets with at most one vertex in each part.</p><pre class="source" tabindex="0"><code>theorem mem_ripsComplexAt_multipartiteSpace (h₁ : 1 ≤ s) (h₂ : s &lt; 2)
+    {σ : Finset (multipartiteSpace n m)} :
+    σ ∈ ripsComplexAt (multipartiteSpace n m) s ↔
+      σ.Nonempty ∧ Set.InjOn part (σ : Set (multipartiteSpace n m))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.06524/RipsApproximation/GraphSpaces.lean#L135">Source · L135 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5c31e0d4a59478e9">
+<h3><a href="#d-5c31e0d4a59478e9">RipsApproximation.mem_cechComplexAt_multipartiteSpace</a></h3>
+<p>The simplices of the intrinsic Čech complex of <code>Z_{p,m}</code> at a scale <code>1 ≤ s &lt; 2</code> are the nonempty sets with at most one vertex in one of the parts.</p><pre class="source" tabindex="0"><code>theorem mem_cechComplexAt_multipartiteSpace (h₁ : 1 ≤ s) (h₂ : s &lt; 2)
+    {σ : Finset (multipartiteSpace n m)} :
+    σ ∈ cechComplexAt (multipartiteSpace n m) s ↔
+      σ.Nonempty ∧ ∃ l, ∀ a ∈ σ, ∀ b ∈ σ, part a = l → part b = l → a = b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2607.06524/RipsApproximation/GraphSpaces.lean#L145">Source · L145 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/2607.06524/">Lower Bounds for Approximating the Vietoris–Rips Filtration</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../papers/2607.06524/">Lower Bounds for Approximating the Vietoris–Rips Filtration</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/RipsApproximation.Factorization/">RipsApproximation.Factorization</a><span class="ref muted">Mathlib.Combinatorics.SimpleGraph.CompleteMultipartite</span><span class="ref muted">Mathlib.Combinatorics.SimpleGraph.Metric</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/RipsApproximation.Exponential/">RipsApproximation.Exponential</a><a class="ref" href="../../modules/RipsApproximation.LargeGirth/">RipsApproximation.LargeGirth</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/dadcb347569c9120c4c18c455a4e9fd93c72d5b7">dadcb34</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

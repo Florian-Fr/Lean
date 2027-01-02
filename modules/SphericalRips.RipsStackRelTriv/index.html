@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SphericalRips.RipsStackRelTriv · TopComb</title>
+<meta name="description" content="Lean module SphericalRips.RipsStackRelTriv of the formalization of Rips complexes of spheres beyond the simplex scale, a package of new results. The stack bundle is trivial: D_s ≅ SO(3)/C₃ × (D³, S²). Manuscript, proof of prop:Y9hom (equation eq:stackrel).">
+<link rel="canonical" href="https://topcomb.org/modules/SphericalRips.RipsStackRelTriv/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SphericalRips.RipsStackRelTriv">
+<meta property="og:description" content="Lean module SphericalRips.RipsStackRelTriv of the formalization of Rips complexes of spheres beyond the simplex scale, a package of new results. The stack bundle is trivial: D_s ≅ SO(3)/C₃ × (D³, S²). Manuscript, proof of prop:Y9hom (equation eq:stackrel).">
+<meta property="og:url" content="https://topcomb.org/modules/SphericalRips.RipsStackRelTriv/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SphericalRips.RipsStackRelTriv">
+<meta name="twitter:description" content="Lean module SphericalRips.RipsStackRelTriv of the formalization of Rips complexes of spheres beyond the simplex scale, a package of new results. The stack bundle is trivial: D_s ≅ SO(3)/C₃ × (D³, S²). Manuscript, proof of prop:Y9hom (equation eq:stackrel).">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/SphericalRips/">SphericalRips</a><span aria-hidden="true">/</span><span class="here" aria-current="page">RipsStackRelTriv</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Rips complexes of spheres beyond the simplex scale &nbsp; / &nbsp; Module</span>
+<h1>The stack bundle is trivial: <code>D_s ≅ SO(3)/C₃ × (D³, S²)</code></h1>
+
+<p>Manuscript, proof of <code>prop:Y9hom</code> (equation <code>eq:stackrel</code>). The manuscript states only that the disk bundle <code>D_s</code> is orientable and uses the Thom isomorphism; this module proves more, that <code>D_s</code> is trivial. The stack <code>Σ</code> (Lemma <code>lem:stack</code>) has seven points and orientation-preserving symmetry group <code>G⁺_Σ ≅ C₃</code>, the rotations about the axis <code>z</code>. Its balancing polytope <code>P_s</code> has dimension <code>7 - 3 - 1 = 3</code> (<code>SphericalRips.S2Hom.finrank_plane_stack</code>), and the representation of <code>C₃</code> on the direction…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import SphericalRips.RipsStackRelTriv</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-fd45d6659c375caf">
+<h3><a href="#d-fd45d6659c375caf">SphericalRips.StackRel.rot_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem rot_injective (m : ℕ) : Function.Injective (rot m)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bf896e8fae9d4fbd">
+<h3><a href="#d-bf896e8fae9d4fbd">SphericalRips.StackRel.attGrpStackEquiv</a></h3>
+<p><code>G⁺_Σ</code> as a group of rotation matrices is the orientation-preserving symmetry group.</p><pre class="source" tabindex="0"><code>def attGrpStackEquiv : attGrp stack ≃ symmGroupPlus stack :=
+  Equiv.ofBijective (fun h ↦ ⟨rot 3 h, h.2⟩) ⟨fun a b hab ↦ Subtype.ext
+    (rot_injective 3 (congrArg Subtype.val hab)), fun L ↦ by
+      obtain ⟨g, hg⟩ := exists_rot_eq L.2.2
+      exact ⟨⟨g, show rot 3 g ∈ symmGroupPlus stack by rw [hg]; exact L.2⟩, Subtype.ext hg⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5b76a22f5c2bfbb9">
+<h3><a href="#d-5b76a22f5c2bfbb9">SphericalRips.StackRel.card_attGrp_stack</a></h3>
+<p><code>G⁺_Σ</code> has order three (<code>lem:stack</code>).</p><pre class="source" tabindex="0"><code>theorem card_attGrp_stack : Nat.card (attGrp stack) = 3</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L56">Source · L56 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/Audit.lean#L8822">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d1a054f300e84dbc">
+<h3><a href="#d-d1a054f300e84dbc">SphericalRips.StackRel.pow_three_attGrp</a></h3>
+<pre class="source" tabindex="0"><code>theorem pow_three_attGrp (h : attGrp stack) : (h : SOg 3) ^ 3 = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L60">Source · L60 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d5af674e982d5142">
+<h3><a href="#d-d5af674e982d5142">SphericalRips.StackRel.stack_apex</a></h3>
+<p>The apex <code>z</code> of <code>Σ</code>.</p><pre class="source" tabindex="0"><code>theorem stack_apex : stack (.inr (.inr ())) = zN</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-492c185886135ee8">
+<h3><a href="#d-492c185886135ee8">SphericalRips.StackRel.rot_zN</a></h3>
+<p>Every element of <code>G⁺_Σ</code> fixes the axis <code>z</code>.</p><pre class="source" tabindex="0"><code>theorem rot_zN (h : attGrp stack) : rot 3 h zN = zN</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e2b942b12e8c8a13">
+<h3><a href="#d-e2b942b12e8c8a13">SphericalRips.StackRel.norm_zN</a></h3>
+<pre class="source" tabindex="0"><code>theorem norm_zN : ‖zN‖ = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f0e1fedb050c15cd">
+<h3><a href="#d-f0e1fedb050c15cd">SphericalRips.StackRel.zS2</a></h3>
+<p>The axis <code>z</code> as a point of <code>S²</code>.</p><pre class="source" tabindex="0"><code>def zS2 : S2 := ⟨zN, by rw [mem_sphere_zero_iff_norm]; exact norm_zN⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-49f4bd2b4a576281">
+<h3><a href="#d-49f4bd2b4a576281">SphericalRips.StackRel.cS</a></h3>
+<p>A rotation carrying the pole <code>e₀</code> to the axis <code>z</code>.</p><pre class="source" tabindex="0"><code>def cS : SOg 3 := ModelHom.Bun.rotTo zS2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-df0e38ccfa7327b2">
+<h3><a href="#d-df0e38ccfa7327b2">SphericalRips.StackRel.coe_smul_S2</a></h3>
+<pre class="source" tabindex="0"><code>theorem coe_smul_S2 (g : SOg 3) (y : S2) : ((g • y : S2) : Eu 3) = rot 3 g (y : Eu 3)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b47a12fe6f73b6d6">
+<h3><a href="#d-b47a12fe6f73b6d6">SphericalRips.StackRel.rot_cS_pole</a></h3>
+<pre class="source" tabindex="0"><code>theorem rot_cS_pole : rot 3 cS (pole : Eu 3) = zN</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L85">Source · L85 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0b92b37f7daa0006">
+<h3><a href="#d-0b92b37f7daa0006">SphericalRips.StackRel.conj_mem_K</a></h3>
+<pre class="source" tabindex="0"><code>theorem conj_mem_K (h : attGrp stack) : cS⁻¹ * (h : SOg 3) * cS ∈ K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-508b8334f614aa63">
+<h3><a href="#d-508b8334f614aa63">SphericalRips.StackRel.conj_mem_C3G</a></h3>
+<pre class="source" tabindex="0"><code>theorem conj_mem_C3G (h : attGrp stack) : cS⁻¹ * (h : SOg 3) * cS ∈ C3G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L94">Source · L94 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4cfae6eb4fab9081">
+<h3><a href="#d-4cfae6eb4fab9081">SphericalRips.StackRel.conj_mem_iff</a></h3>
+<p><code>G⁺_Σ = c C₃ c⁻¹</code>: a rotation lies in <code>G⁺_Σ</code> iff its conjugate by <code>c</code> lies in <code>C₃</code>.</p><pre class="source" tabindex="0"><code>theorem conj_mem_iff (g : SOg 3) : g ∈ attGrp stack ↔ cS⁻¹ * g * cS ∈ C3G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L107">Source · L107 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/Audit.lean#L8810">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e0b5c62f7804f959">
+<h3><a href="#d-e0b5c62f7804f959">SphericalRips.StackRel.stackHt</a></h3>
+<p>The height <code>⟪Σₑ, z⟫</code> of a point of <code>Σ</code>.</p><pre class="source" tabindex="0"><code>def stackHt (e : StackIdx) : ℝ := ⟪stack e, zN⟫</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L124">Source · L124 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e0fe359a0466df54">
+<h3><a href="#d-e0fe359a0466df54">SphericalRips.StackRel.tCoef</a></h3>
+<p>The horizontal coefficient on the three layers (heights <code>h</code>, <code>-a₉</code>, <code>1</code>).</p><pre class="source" tabindex="0"><code>def tCoef (y : ℝ) : ℝ :=
+  if y = stackH then stackRv ^ 2 else if y = -aP 9 then -stackRu ^ 2 else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L127">Source · L127 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a5a9466a911bf5d9">
+<h3><a href="#d-a5a9466a911bf5d9">SphericalRips.StackRel.tShift</a></h3>
+<p>The vertical coefficient on the three layers.</p><pre class="source" tabindex="0"><code>def tShift (y : ℝ) : ℝ :=
+  if y = stackH then aP 9 + 1 else if y = -aP 9 then stackH - 1 else -(3 * (aP 9 + stackH))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L131">Source · L131 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4f072dda3ca64434">
+<h3><a href="#d-4f072dda3ca64434">SphericalRips.StackRel.tFun</a></h3>
+<p>The coordinates of the image of <code>x ∈ ℝ³</code> in <code>ℝ^Σ</code>.</p><pre class="source" tabindex="0"><code>def tFun (x : Eu 3) (e : StackIdx) : ℝ :=
+  tCoef (stackHt e) * (⟪x, stack e⟫ - stackHt e * ⟪x, zN⟫) + tShift (stackHt e) * ⟪x, zN⟫</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L135">Source · L135 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7af9eaa3380a9403">
+<h3><a href="#d-7af9eaa3380a9403">SphericalRips.StackRel.stackH_ne</a></h3>
+<pre class="source" tabindex="0"><code>theorem stackH_ne : stackH ≠ -aP 9</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L138">Source · L138 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a1ecaadd231d1dfb">
+<h3><a href="#d-a1ecaadd231d1dfb">SphericalRips.StackRel.one_ne_stackH</a></h3>
+<pre class="source" tabindex="0"><code>theorem one_ne_stackH : (1 : ℝ) ≠ stackH</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L140">Source · L140 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-25c81081ada59504">
+<h3><a href="#d-25c81081ada59504">SphericalRips.StackRel.one_ne_neg_a</a></h3>
+<pre class="source" tabindex="0"><code>theorem one_ne_neg_a : (1 : ℝ) ≠ -aP 9</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L142">Source · L142 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-92d04d8faece2283">
+<h3><a href="#d-92d04d8faece2283">SphericalRips.StackRel.tFun_inl</a></h3>
+<pre class="source" tabindex="0"><code>theorem tFun_inl (x : Eu 3) (i : Fin 3) :
+    tFun x (.inl i) = stackRv ^ 2 * (stackRu * ⟪x, triDir i⟫) + (aP 9 + 1) * ⟪x, zN⟫</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L144">Source · L144 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7ce44c75827839b2">
+<h3><a href="#d-7ce44c75827839b2">SphericalRips.StackRel.tFun_mid</a></h3>
+<pre class="source" tabindex="0"><code>theorem tFun_mid (x : Eu 3) (i : Fin 3) :
+    tFun x (.inr (.inl i)) = -stackRu ^ 2 * (stackRv * ⟪x, triDir i⟫) +
+      (stackH - 1) * ⟪x, zN⟫</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L151">Source · L151 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-883fc7276a9c3507">
+<h3><a href="#d-883fc7276a9c3507">SphericalRips.StackRel.tFun_apex</a></h3>
+<pre class="source" tabindex="0"><code>theorem tFun_apex (x : Eu 3) (u : Unit) :
+    tFun x (.inr (.inr u)) = -(3 * (aP 9 + stackH)) * ⟪x, zN⟫</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L159">Source · L159 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-397b49179953cec4">
+<h3><a href="#d-397b49179953cec4">SphericalRips.StackRel.tLin</a></h3>
+<p><code>ℝ³ → ℝ^Σ</code>.</p><pre class="source" tabindex="0"><code>def tLin : Eu 3 →ₗ[ℝ] (StackIdx → ℝ) where
+  toFun := tFun
+  map_add&#39; x y := by funext e; simp only [tFun, inner_add_left, Pi.add_apply]; ring
+  map_smul&#39; r x := by
+    funext e
+    simp only [tFun, real_inner_smul_left, Pi.smul_apply, smul_eq_mul, RingHom.id_apply]; ring</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L166">Source · L166 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-392431a77f74aa5c">
+<h3><a href="#d-392431a77f74aa5c">SphericalRips.StackRel.tri2_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem tri2_eq : triDir 2 = -triDir 0 - triDir 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L173">Source · L173 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-250868231bfc95ee">
+<h3><a href="#d-250868231bfc95ee">SphericalRips.StackRel.sum_stackIdx</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_stackIdx {M : Type*} [AddCommMonoid M] (f : StackIdx → M) :
+    ∑ e, f e = (f (.inl 0) + f (.inl 1) + f (.inl 2)) +
+      ((f (.inr (.inl 0)) + f (.inr (.inl 1)) + f (.inr (.inl 2))) + f (.inr (.inr ())))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L178">Source · L178 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ceeebbfebf19c65b">
+<h3><a href="#d-ceeebbfebf19c65b">SphericalRips.StackRel.tLin_mem</a></h3>
+<p>The image of <code>ℝ³</code> is the direction space of <code>P_s</code>.</p><pre class="source" tabindex="0"><code>theorem tLin_mem (x : Eu 3) : tLin x ∈ plane stack</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L185">Source · L185 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/Audit.lean#L8818">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a37d7ea37976cf05">
+<h3><a href="#d-a37d7ea37976cf05">SphericalRips.StackRel.tLin_rot</a></h3>
+<p>The map <code>ℝ³ → ℝ^Σ</code> is <code>G⁺_Σ</code>-equivariant.</p><pre class="source" tabindex="0"><code>theorem tLin_rot (h : attGrp stack) (x : Eu 3) :
+    tLin (rot 3 h x) = permL (attPerm attData_stack.inj h) (tLin x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L199">Source · L199 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-05e1a6ab6dd15cca">
+<h3><a href="#d-05e1a6ab6dd15cca">SphericalRips.StackRel.tLin_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem tLin_injective : Function.Injective tLin</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L214">Source · L214 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6a46cc3ac3a89d00">
+<h3><a href="#d-6a46cc3ac3a89d00">SphericalRips.StackRel.tPlane</a></h3>
+<p><code>ℝ³ → plane Σ</code>.</p><pre class="source" tabindex="0"><code>def tPlane : Eu 3 →ₗ[ℝ] plane stack := tLin.codRestrict (plane stack) tLin_mem</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L243">Source · L243 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-68e5bfa6578473f2">
+<h3><a href="#d-68e5bfa6578473f2">SphericalRips.StackRel.tEquiv</a></h3>
+<p>The <code>C₃</code>-equivariant isomorphism <code>ℝ³ ≅ plane Σ</code>.</p><pre class="source" tabindex="0"><code>def tEquiv : Eu 3 ≃ₗ[ℝ] plane stack :=
+  LinearMap.linearEquivOfInjective tPlane (fun _ _ h ↦ tLin_injective (congrArg Subtype.val h))
+    (by rw [finrank_euclideanSpace_fin, S2Hom.finrank_plane_stack])</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L246">Source · L246 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5628fbbb64e91d25">
+<h3><a href="#d-5628fbbb64e91d25">SphericalRips.StackRel.coe_tEquiv</a></h3>
+<pre class="source" tabindex="0"><code>theorem coe_tEquiv (x : Eu 3) : ((tEquiv x : plane stack) : StackIdx → ℝ) = tLin x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L250">Source · L250 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bf519b69f7d0567f">
+<h3><a href="#d-bf519b69f7d0567f">SphericalRips.StackRel.tEquiv_rot</a></h3>
+<pre class="source" tabindex="0"><code>theorem tEquiv_rot (h : attGrp stack) (x : Eu 3) :
+    tEquiv (rot 3 h x) = pRep attData_stack.inj h (tEquiv x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L252">Source · L252 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/Audit.lean#L8814">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cc7e3a42b18b75c6">
+<h3><a href="#d-cc7e3a42b18b75c6">SphericalRips.StackRel.tEquiv_symm_pRep</a></h3>
+<pre class="source" tabindex="0"><code>theorem tEquiv_symm_pRep (h : attGrp stack) (v : plane stack) :
+    tEquiv.symm (pRep attData_stack.inj h v) = rot 3 h (tEquiv.symm v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L257">Source · L257 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9619a4f9322e7b37">
+<h3><a href="#d-9619a4f9322e7b37">SphericalRips.StackRel.μs</a></h3>
+<p>The gauge of <code>P_s</code>.</p><pre class="source" tabindex="0"><code>abbrev μs : plane stack → ℝ := pGauge attData_stack.inj</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L265">Source · L265 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2e6dd257bc0f4cfc">
+<h3><a href="#d-2e6dd257bc0f4cfc">SphericalRips.StackRel.isDiskGauge_μs</a></h3>
+<pre class="source" tabindex="0"><code>theorem isDiskGauge_μs : IsDiskGauge μs</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L267">Source · L267 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a029b93f8f3dba49">
+<h3><a href="#d-a029b93f8f3dba49">SphericalRips.StackRel.nrm</a></h3>
+<p>The norm of <code>ℝ³</code>, as a disk gauge with disk <code>D³</code> and sphere <code>S²</code>.</p><pre class="source" tabindex="0"><code>abbrev nrm : Eu 3 → ℝ := fun w ↦ ‖w‖</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L270">Source · L270 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-831ae97670b08cee">
+<h3><a href="#d-831ae97670b08cee">SphericalRips.StackRel.isDiskGauge_nrm</a></h3>
+<pre class="source" tabindex="0"><code>theorem isDiskGauge_nrm : IsDiskGauge nrm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L272">Source · L272 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c56cfa77b4d8b7df">
+<h3><a href="#d-c56cfa77b4d8b7df">SphericalRips.StackRel.diskR</a></h3>
+<p>The radial rescaling <code>v ↦ (μ v / ‖S v‖) S v</code>.</p><pre class="source" tabindex="0"><code>def diskR (v : plane stack) : Eu 3 := (μs v / ‖tEquiv.symm v‖) • tEquiv.symm v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L278">Source · L278 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7b45485b57e2e7fd">
+<h3><a href="#d-7b45485b57e2e7fd">SphericalRips.StackRel.diskRinv</a></h3>
+<p>Its inverse <code>w ↦ (‖w‖ / μ (T w)) T w</code>.</p><pre class="source" tabindex="0"><code>def diskRinv (w : Eu 3) : plane stack := (‖w‖ / μs (tEquiv w)) • tEquiv w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L281">Source · L281 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-632367ae49eb4dd2">
+<h3><a href="#d-632367ae49eb4dd2">SphericalRips.StackRel.norm_diskR</a></h3>
+<pre class="source" tabindex="0"><code>theorem norm_diskR (v : plane stack) : ‖diskR v‖ = μs v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L283">Source · L283 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6594d1dcf918a597">
+<h3><a href="#d-6594d1dcf918a597">SphericalRips.StackRel.diskR_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem diskR_zero : diskR 0 = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L290">Source · L290 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4690b371cb825cb7">
+<h3><a href="#d-4690b371cb825cb7">SphericalRips.StackRel.continuous_diskR</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_diskR : Continuous diskR</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L292">Source · L292 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c2fddc403d743008">
+<h3><a href="#d-c2fddc403d743008">SphericalRips.StackRel.diskR_pRep</a></h3>
+<pre class="source" tabindex="0"><code>theorem diskR_pRep (h : attGrp stack) (v : plane stack) :
+    diskR (pRep attData_stack.inj h v) = rot 3 h (diskR v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L307">Source · L307 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bb41e38287a7092d">
+<h3><a href="#d-bb41e38287a7092d">SphericalRips.StackRel.diskR_diskRinv</a></h3>
+<pre class="source" tabindex="0"><code>theorem diskR_diskRinv (w : Eu 3) : diskR (diskRinv w) = w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L312">Source · L312 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-019ed5432f91691b">
+<h3><a href="#d-019ed5432f91691b">SphericalRips.StackRel.diskRinv_diskR</a></h3>
+<pre class="source" tabindex="0"><code>theorem diskRinv_diskR (v : plane stack) : diskRinv (diskR v) = v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L324">Source · L324 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-caaa71d700182a43">
+<h3><a href="#d-caaa71d700182a43">SphericalRips.StackRel.diskR_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem diskR_injective : Function.Injective diskR</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L336">Source · L336 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-696d99019bc042aa">
+<h3><a href="#d-696d99019bc042aa">SphericalRips.StackRel.Ds</a></h3>
+<p>The stack bundle <code>D_s</code>.</p><pre class="source" tabindex="0"><code>abbrev Ds : Type := DStar attData_stack.inj</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L342">Source · L342 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-83869d260c3bf6fd">
+<h3><a href="#d-83869d260c3bf6fd">SphericalRips.StackRel.Triv</a></h3>
+<p>The trivial bundle <code>SO(3)/C₃ × D³</code>.</p><pre class="source" tabindex="0"><code>abbrev Triv : Type := Aq × Disk nrm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L345">Source · L345 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f1f89618a4fb8bfe">
+<h3><a href="#d-f1f89618a4fb8bfe">SphericalRips.StackRel.trivPre</a></h3>
+<p>The map on representatives, <code>(g, v) ↦ (g c C₃, g · diskR v)</code>.</p><pre class="source" tabindex="0"><code>def trivPre (p : SOg 3 × Disk μs) : Triv :=
+  ((QuotientGroup.mk (p.1 * cS : SO3) : Aq), ⟨rot 3 p.1 (diskR p.2.1), by
+    change ‖rot 3 p.1 (diskR p.2.1)‖ ≤ 1
+    rw [norm_rot, norm_diskR]; exact p.2.2⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L348">Source · L348 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-30fb5c9a90ceadf7">
+<h3><a href="#d-30fb5c9a90ceadf7">SphericalRips.StackRel.continuous_trivPre</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_trivPre : Continuous trivPre</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L353">Source · L353 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4190d1ffc2c4ff63">
+<h3><a href="#d-4190d1ffc2c4ff63">SphericalRips.StackRel.trivPre_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem trivPre_smul (h : attGrp stack) (p : SOg 3 × Disk μs) :
+    trivPre (((p.1 * ((h : SOg 3))⁻¹, linMap (pRep attData_stack.inj h)
+      (pGauge_pRep attData_stack.inj h) p.2)) : SOg 3 × Disk μs) = trivPre p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L361">Source · L361 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-34b7e68513897fb6">
+<h3><a href="#d-34b7e68513897fb6">SphericalRips.StackRel.triv</a></h3>
+<p>The trivialization <code>D_s → SO(3)/C₃ × D³</code>, <code>[g, v] ↦ (g c C₃, g · diskR v)</code>.</p><pre class="source" tabindex="0"><code>def triv : Ds → Triv :=
+  Quotient.lift (fun p : AttTot (attGrp stack) (pRep attData_stack.inj)
+      (pGauge_pRep attData_stack.inj) ↦ trivPre p) fun p q hpq ↦ by
+    obtain ⟨h, rfl⟩ := (MulAction.orbitRel_apply).1 hpq
+    exact trivPre_smul h q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L376">Source · L376 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cfbe7fde6f0a3d9d">
+<h3><a href="#d-cfbe7fde6f0a3d9d">SphericalRips.StackRel.triv_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem triv_mk (p : SOg 3 × Disk μs) :
+    triv (attMk (attGrp stack) (pRep attData_stack.inj) (pGauge_pRep attData_stack.inj) p) =
+      trivPre p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L382">Source · L382 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-14fde89aa20deef2">
+<h3><a href="#d-14fde89aa20deef2">SphericalRips.StackRel.continuous_triv</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_triv : Continuous triv</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L386">Source · L386 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-97e53e09e28c90d4">
+<h3><a href="#d-97e53e09e28c90d4">SphericalRips.StackRel.triv_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem triv_injective : Function.Injective triv</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L389">Source · L389 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-934379ccc6cc9a1c">
+<h3><a href="#d-934379ccc6cc9a1c">SphericalRips.StackRel.triv_surjective</a></h3>
+<pre class="source" tabindex="0"><code>theorem triv_surjective : Function.Surjective triv</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L417">Source · L417 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d12807bd899dde5e">
+<h3><a href="#d-d12807bd899dde5e">SphericalRips.StackRel.stackHomeo</a></h3>
+<p>The stack bundle is trivial: <code>D_s ≃ₜ SO(3)/C₃ × D³</code>.</p><pre class="source" tabindex="0"><code>def stackHomeo : Ds ≃ₜ Triv :=
+  have := S2Hom.compactSpace_dStar attData_stack
+  Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective triv ⟨triv_injective,
+    triv_surjective⟩) continuous_triv</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L432">Source · L432 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/Audit.lean#L8802">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a7430571a8b3f620">
+<h3><a href="#d-a7430571a8b3f620">SphericalRips.StackRel.stackHomeo_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem stackHomeo_apply (y : Ds) : stackHomeo y = triv y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L437">Source · L437 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3ac28da28e5d0362">
+<h3><a href="#d-3ac28da28e5d0362">SphericalRips.StackRel.mem_sStar_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_sStar_iff (y : Ds) : y ∈ SStar attData_stack.inj ↔ nrm (stackHomeo y).2.1 = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L439">Source · L439 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-844acb9855fda99c">
+<h3><a href="#d-844acb9855fda99c">SphericalRips.StackRel.stackPairIso</a></h3>
+<p>The pair <code>(D_s, S_s)</code> is the product <code>SO(3)/C₃ × (D³, S²)</code>.</p><pre class="source" tabindex="0"><code>def stackPairIso : attPair (attGrp stack) (pRep attData_stack.inj)
+    (pGauge_pRep attData_stack.inj) ≅ diskPair Aq nrm :=
+  TopPair.ofSubsetIso stackHomeo mem_sStar_iff</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsStackRelTriv.lean#L447">Source · L447 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/Audit.lean#L8806">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/spherical-rips/">Vietoris-Rips complexes of spheres beyond the simplex scale</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/SphericalRips.RipsS2HomNine/">SphericalRips.RipsS2HomNine</a><a class="ref" href="../../modules/SphericalRips.RipsStackRelGroup/">SphericalRips.RipsStackRelGroup</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/SphericalRips.RipsStackRelMain/">SphericalRips.RipsStackRelMain</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/dadcb347569c9120c4c18c455a4e9fd93c72d5b7">dadcb34</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

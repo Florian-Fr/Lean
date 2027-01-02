@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SphericalRips.RipsJoinDecGlue · TopComb</title>
+<meta name="description" content="Lean module SphericalRips.RipsJoinDecGlue of the formalization of Rips complexes of spheres beyond the simplex scale, a package of new results. Gluing along an open cover with a given partition of unity, and the pieces of a join. Topological tools …">
+<link rel="canonical" href="https://topcomb.org/modules/SphericalRips.RipsJoinDecGlue/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SphericalRips.RipsJoinDecGlue">
+<meta property="og:description" content="Lean module SphericalRips.RipsJoinDecGlue of the formalization of Rips complexes of spheres beyond the simplex scale, a package of new results. Gluing along an open cover with a given partition of unity, and the pieces of a join. Topological tools …">
+<meta property="og:url" content="https://topcomb.org/modules/SphericalRips.RipsJoinDecGlue/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SphericalRips.RipsJoinDecGlue">
+<meta name="twitter:description" content="Lean module SphericalRips.RipsJoinDecGlue of the formalization of Rips complexes of spheres beyond the simplex scale, a package of new results. Gluing along an open cover with a given partition of unity, and the pieces of a join. Topological tools …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/SphericalRips/">SphericalRips</a><span aria-hidden="true">/</span><span class="here" aria-current="page">RipsJoinDecGlue</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Rips complexes of spheres beyond the simplex scale &nbsp; / &nbsp; Module</span>
+<h1>Gluing along an open cover with a given partition of unity, and the pieces of a join</h1>
+
+<p>Topological tools for Theorem <code>thm:join</code> of the manuscript.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import SphericalRips.RipsJoinDecGlue</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsJoinDecGlue.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-192d4d170794a2b6">
+<h3><a href="#d-192d4d170794a2b6">SphericalRips.JoinDec.simplexPt</a></h3>
+<p>The point of the simplex on a finite index type with given coordinates.</p><pre class="source" tabindex="0"><code>def simplexPt {ι : Type*} [Fintype ι] (t : ι → ℝ) (h0 : ∀ i, 0 ≤ t i) (h1 : ∑ i, t i = 1) :
+    (⊤ : AbstractSimplicialComplex ι).Realization :=
+  realizationMk (Finsupp.equivFunOnFinite.symm t) (Finsupp.equivFunOnFinite.symm t).support
+    (Finset.nonempty_iff_ne_empty.2 fun h =&gt; by
+      have h2 : t = 0 := by simpa using h
+      simp [h2] at h1) h0 (by rw [Finsupp.sum_fintype _ _ fun _ =&gt; rfl]; exact h1) subset_rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsJoinDecGlue.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f7c5dd977535436d">
+<h3><a href="#d-f7c5dd977535436d">SphericalRips.JoinDec.exists_homotopyEquiv_coverProj_of_partition</a></h3>
+<p>The projection lemma with a given partition of unity. The projection from the cylinder of a finite cover to the space is a homotopy equivalence as soon as the cover has a subordinate partition of unity (no normality is needed).</p><pre class="source" tabindex="0"><code>theorem exists_homotopyEquiv_coverProj_of_partition {ι : Type*} [Fintype ι] {U : ι → Set X}
+    (ρ : ι → C(X, ℝ)) (hρ0 : ∀ i x, 0 ≤ ρ i x) (hρ1 : ∀ x, ∑ i, ρ i x = 1)
+    (hρU : ∀ x i, ρ i x ≠ 0 → x ∈ U i) :
+    ∃ e : coverCylinder U ≃ₕ X, e.toFun = coverProj U</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsJoinDecGlue.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-851b2667827b419c">
+<h3><a href="#d-851b2667827b419c">SphericalRips.JoinDec.exists_homotopyEquiv_of_cover_of_partition</a></h3>
+<p>The gluing lemma for finite covers with given partitions of unity.</p><pre class="source" tabindex="0"><code>theorem exists_homotopyEquiv_of_cover_of_partition {ι : Type*} [Fintype ι] {f : C(X, Y)}
+    {U : ι → Set X} {V : ι → Set Y}
+    (ρ : ι → C(X, ℝ)) (hρ0 : ∀ i x, 0 ≤ ρ i x) (hρ1 : ∀ x, ∑ i, ρ i x = 1)
+    (hρU : ∀ x i, ρ i x ≠ 0 → x ∈ U i)
+    (τ : ι → C(Y, ℝ)) (hτ0 : ∀ i y, 0 ≤ τ i y) (hτ1 : ∀ y, ∑ i, τ i y = 1)
+    (hτV : ∀ y i, τ i y ≠ 0 → y ∈ V i)
+    (hf : ∀ J : Finset ι, J.Nonempty → IsHomotopyEquivOn f (⋂ i ∈ J, U i) (⋂ i ∈ J, V i)) :
+    ∃ e : X ≃ₕ Y, e.toFun = f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsJoinDecGlue.lean#L97">Source · L97 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6052200620f9fe48">
+<h3><a href="#d-6052200620f9fe48">SphericalRips.JoinDec.pairPartition</a></h3>
+<p>The two-element partition of unity <code>(1 - φ, φ)</code>.</p><pre class="source" tabindex="0"><code>def pairPartition (φ : C(X, ℝ)) (b : Bool) : C(X, ℝ) :=
+  bif b then ⟨fun x =&gt; 1 - φ x, by fun_prop⟩ else φ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsJoinDecGlue.lean#L133">Source · L133 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dbf4890be9db27e9">
+<h3><a href="#d-dbf4890be9db27e9">SphericalRips.JoinDec.exists_homotopyEquiv_of_union_of_partition</a></h3>
+<p>The gluing lemma for two sets with a given partition of unity. Let <code>X = A ∪ B</code> and <code>Y = C ∪ D</code>, with functions <code>φ : X → [0, 1]</code> and <code>ψ : Y → [0, 1]</code> such that <code>φ &lt; 1</code> only on <code>A</code>, <code>φ &gt; 0</code> only on <code>B</code>, and likewise for <code>ψ</code>, <code>C</code>, <code>D</code>. If <code>f : X → Y</code> restricts to homotopy equivalences <code>A → C</code>, <code>B → D</code> and <code>A ∩ B → C ∩ D</code>, then <code>f</code> is a homotopy equivalence.</p><pre class="source" tabindex="0"><code>theorem exists_homotopyEquiv_of_union_of_partition {f : C(X, Y)} {A B : Set X} {C D : Set Y}
+    (φ : C(X, ℝ)) (hφ0 : ∀ x, 0 ≤ φ x) (hφ1 : ∀ x, φ x ≤ 1) (hφA : ∀ x, φ x ≠ 1 → x ∈ A)
+    (hφB : ∀ x, φ x ≠ 0 → x ∈ B)
+    (ψ : C(Y, ℝ)) (hψ0 : ∀ y, 0 ≤ ψ y) (hψ1 : ∀ y, ψ y ≤ 1) (hψC : ∀ y, ψ y ≠ 1 → y ∈ C)
+    (hψD : ∀ y, ψ y ≠ 0 → y ∈ D)
+    (hA : IsHomotopyEquivOn f A C) (hB : IsHomotopyEquivOn f B D)
+    (hI : IsHomotopyEquivOn f (A ∩ B) (C ∩ D)) : ∃ e : X ≃ₕ Y, e.toFun = f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsJoinDecGlue.lean#L140">Source · L140 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-096c773019c5fb48">
+<h3><a href="#d-096c773019c5fb48">SphericalRips.JoinDec.param_homX_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem param_homX_mem (y₀ : Y) (q : I × (nearX : Set (QuotientJoin X Y))) :
+    (homX (X := X) y₀ q : QuotientJoin X Y) ∈ (nearX : Set (QuotientJoin X Y))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsJoinDecGlue.lean#L183">Source · L183 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fff968f69efd1261">
+<h3><a href="#d-fff968f69efd1261">SphericalRips.JoinDec.param_homY_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem param_homY_mem (x₀ : X) (q : I × (nearY : Set (QuotientJoin X Y))) :
+    (homY (Y := Y) x₀ q : QuotientJoin X Y) ∈ (nearY : Set (QuotientJoin X Y))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsJoinDecGlue.lean#L199">Source · L199 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c3fbd9799283e973">
+<h3><a href="#d-c3fbd9799283e973">SphericalRips.JoinDec.inXNear</a></h3>
+<p>The inclusion <code>x ↦ [x, y₀, 1]</code> into <code>{t &gt; 0}</code>.</p><pre class="source" tabindex="0"><code>def inXNear (y₀ : Y) : C(X, (nearX : Set (QuotientJoin X Y))) :=
+  ⟨fun x =&gt; ⟨mk (x, y₀, 1), show (0 : ℝ) &lt; 1 from one_pos⟩, by fun_prop⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsJoinDecGlue.lean#L216">Source · L216 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-292cf13a9f725782">
+<h3><a href="#d-292cf13a9f725782">SphericalRips.JoinDec.inYNear</a></h3>
+<p>The inclusion <code>y ↦ [x₀, y, 0]</code> into <code>{t &lt; 1}</code>.</p><pre class="source" tabindex="0"><code>def inYNear (x₀ : X) : C(Y, (nearY : Set (QuotientJoin X Y))) :=
+  ⟨fun y =&gt; ⟨mk (x₀, y, 0), show (0 : ℝ) &lt; 1 from one_pos⟩, by fun_prop⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsJoinDecGlue.lean#L220">Source · L220 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-00fce3b95eb9b3dc">
+<h3><a href="#d-00fce3b95eb9b3dc">SphericalRips.JoinDec.homXNear</a></h3>
+<p>The deformation of <code>{t &gt; 0}</code> onto <code>X</code>, inside <code>{t &gt; 0}</code>.</p><pre class="source" tabindex="0"><code>def homXNear (y₀ : Y) : (ContinuousMap.id (nearX : Set (QuotientJoin X Y))).Homotopy
+    ((inXNear y₀).comp toX) where
+  toFun q := ⟨homX y₀ q, param_homX_mem y₀ q⟩
+  continuous_toFun := (homX y₀).continuous.subtype_mk _
+  map_zero_left z := Subtype.ext ((homX y₀).apply_zero z)
+  map_one_left z := Subtype.ext ((homX y₀).apply_one z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsJoinDecGlue.lean#L224">Source · L224 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-59ed9135e2f407ec">
+<h3><a href="#d-59ed9135e2f407ec">SphericalRips.JoinDec.homYNear</a></h3>
+<p>The deformation of <code>{t &lt; 1}</code> onto <code>Y</code>, inside <code>{t &lt; 1}</code>.</p><pre class="source" tabindex="0"><code>def homYNear (x₀ : X) : (ContinuousMap.id (nearY : Set (QuotientJoin X Y))).Homotopy
+    ((inYNear x₀).comp toY) where
+  toFun q := ⟨homY x₀ q, param_homY_mem x₀ q⟩
+  continuous_toFun := (homY x₀).continuous.subtype_mk _
+  map_zero_left z := Subtype.ext ((homY x₀).apply_zero z)
+  map_one_left z := Subtype.ext ((homY x₀).apply_one z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsJoinDecGlue.lean#L232">Source · L232 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b0fee80f555c250c">
+<h3><a href="#d-b0fee80f555c250c">SphericalRips.JoinDec.nearXEquiv</a></h3>
+<p><code>{t &gt; 0} ≃ X</code> through <code>[x, y, t] ↦ x</code>.</p><pre class="source" tabindex="0"><code>def nearXEquiv (y₀ : Y) : (nearX : Set (QuotientJoin X Y)) ≃ₕ X where
+  toFun := toX
+  invFun := inXNear y₀
+  left_inv := by
+    exact ContinuousMap.Homotopic.symm ⟨homXNear y₀⟩
+  right_inv := by
+    have h : toX.comp (inXNear (X := X) y₀) = ContinuousMap.id X := by
+      ext x
+      exact toX_mk (x, y₀, 1) _
+    rw [h]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsJoinDecGlue.lean#L240">Source · L240 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bebe34c2a0a30125">
+<h3><a href="#d-bebe34c2a0a30125">SphericalRips.JoinDec.nearYEquiv</a></h3>
+<p><code>{t &lt; 1} ≃ Y</code> through <code>[x, y, t] ↦ y</code>.</p><pre class="source" tabindex="0"><code>def nearYEquiv (x₀ : X) : (nearY : Set (QuotientJoin X Y)) ≃ₕ Y where
+  toFun := toY
+  invFun := inYNear x₀
+  left_inv := by
+    exact ContinuousMap.Homotopic.symm ⟨homYNear x₀⟩
+  right_inv := by
+    have h : toY.comp (inYNear (Y := Y) x₀) = ContinuousMap.id Y := by
+      ext y
+      exact toY_mk (x₀, y, 0) _
+    rw [h]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsJoinDecGlue.lean#L252">Source · L252 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0a92382d213c4695">
+<h3><a href="#d-0a92382d213c4695">SphericalRips.JoinDec.nearProdEquiv</a></h3>
+<p><code>{0 &lt; t &lt; 1} ≃ X × Y</code> through <code>[x, y, t] ↦ (x, y)</code>.</p><pre class="source" tabindex="0"><code>def nearProdEquiv : (nearY ∩ nearX : Set (QuotientJoin X Y)) ≃ₕ X × Y where
+  toFun := toProd
+  invFun := mid
+  left_inv := ContinuousMap.Homotopic.symm ⟨homProd⟩
+  right_inv := by
+    have h : (toProd (X := X) (Y := Y)).comp mid = ContinuousMap.id (X × Y) :=
+      ContinuousMap.ext fun q =&gt; toProd_mid q
+    rw [h]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsJoinDecGlue.lean#L264">Source · L264 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-70d017ff70f492b6">
+<h3><a href="#d-70d017ff70f492b6">SphericalRips.JoinDec.continuousAt_mk_of_param_zero</a></h3>
+<p>At a point of parameter <code>0</code>, a map into the join is continuous when its second coordinate and its parameter are; the first coordinate is arbitrary if <code>X</code> is compact.</p><pre class="source" tabindex="0"><code>theorem continuousAt_mk_of_param_zero [CompactSpace X] {a : P → X} {b : P → Y} {c : P → I}
+    {p₀ : P} (hb : ContinuousAt b p₀) (hc : ContinuousAt c p₀) (h0 : c p₀ = 0) :
+    ContinuousAt (fun p =&gt; (mk (a p, b p, c p) : QuotientJoin X Y)) p₀</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsJoinDecGlue.lean#L279">Source · L279 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c6bc96e2b22a04ec">
+<h3><a href="#d-c6bc96e2b22a04ec">SphericalRips.JoinDec.continuousAt_mk_of_param_one</a></h3>
+<p>At a point of parameter <code>1</code>, a map into the join is continuous when its first coordinate and its parameter are and its second coordinate takes values in a compact set.</p><pre class="source" tabindex="0"><code>theorem continuousAt_mk_of_param_one {a : P → X} {b : P → Y} {c : P → I} {p₀ : P} {K : Set Y}
+    (hK : IsCompact K) (hbK : ∀ p, b p ∈ K) (ha : ContinuousAt a p₀) (hc : ContinuousAt c p₀)
+    (h1 : c p₀ = 1) :
+    ContinuousAt (fun p =&gt; (mk (a p, b p, c p) : QuotientJoin X Y)) p₀</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/new-results/spherical-rips/SphericalRips/RipsJoinDecGlue.lean#L299">Source · L299 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/spherical-rips/">Vietoris-Rips complexes of spheres beyond the simplex scale</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Nerve.OpenGluing/">TopComb.Nerve.OpenGluing</a><a class="ref" href="../../modules/TopComb.Spaces.QuotientJoinTopology/">TopComb.Spaces.QuotientJoinTopology</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/SphericalRips.RipsJoinDecTilt/">SphericalRips.RipsJoinDecTilt</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/dadcb347569c9120c4c18c455a4e9fd93c72d5b7">dadcb34</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

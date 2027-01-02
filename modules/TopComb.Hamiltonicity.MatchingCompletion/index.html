@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Hamiltonicity.MatchingCompletion · TopComb</title>
+<meta name="description" content="Lean module TopComb.Hamiltonicity.MatchingCompletion of TopComb. Completing a perfect matching to a connected union of two matchings. Let G be a graph with a partition of its vertices into blocks, and let σ be a perfect matching of the complete …">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.Hamiltonicity.MatchingCompletion/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Hamiltonicity.MatchingCompletion">
+<meta property="og:description" content="Lean module TopComb.Hamiltonicity.MatchingCompletion of TopComb. Completing a perfect matching to a connected union of two matchings. Let G be a graph with a partition of its vertices into blocks, and let σ be a perfect matching of the complete …">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.Hamiltonicity.MatchingCompletion/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Hamiltonicity.MatchingCompletion">
+<meta name="twitter:description" content="Lean module TopComb.Hamiltonicity.MatchingCompletion of TopComb. Completing a perfect matching to a connected union of two matchings. Let G be a graph with a partition of its vertices into blocks, and let σ be a perfect matching of the complete …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">MatchingCompletion</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Completing a perfect matching to a connected union of two matchings</h1>
+<div class="chips"><a href="../../topics/discrete-geometry/" class="method">Discrete and computational geometry</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 1 paper · 0 books ↓</a></p><p>Let <code>G</code> be a graph with a partition of its vertices into blocks, and let <code>σ</code> be a perfect matching of the complete graph on the vertices, as an involution without fixed points. If <code>σ</code> connects the blocks, then there is a perfect matching <code>τ</code> of <code>G</code> inside the blocks such that <code>σ</code> and <code>τ</code> together connect all vertices. The blocks are splittable sets: an edge of <code>G</code> is splittable, and a set of even size is splittable if for any two different elements it has a partition into two splittable sets…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Hamiltonicity.MatchingCompletion</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/Hamiltonicity/MatchingCompletion.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 8 of the 8 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-34a672d00ea9aaa8">
+<h3><a href="#d-34a672d00ea9aaa8">TopComb.Hamiltonicity.IsSplittable</a></h3>
+<p>Splittable sets of vertices of a graph. The two ends of an edge are splittable. A set <code>S</code> of even size is splittable if for any two different elements <code>x</code>, <code>y</code> it is the disjoint union of two splittable sets <code>L x y</code> and <code>S \ L x y</code> with <code>x</code> in the first and <code>y</code> in the second.</p><pre class="source" tabindex="0"><code>inductive IsSplittable (G : SimpleGraph V) : Finset V → Prop
+  | edge {a b : V} (h : G.Adj a b) : IsSplittable G {a, b}
+  | split {S : Finset V} (L : V → V → Finset V) (even : Even #S)
+      (subset : ∀ x ∈ S, ∀ y ∈ S, x ≠ y → L x y ⊆ S)
+      (left : ∀ x ∈ S, ∀ y ∈ S, x ≠ y → x ∈ L x y)
+      (right : ∀ x ∈ S, ∀ y ∈ S, x ≠ y → y ∉ L x y)
+      (split_left : ∀ x ∈ S, ∀ y ∈ S, x ≠ y → IsSplittable G (L x y))
+      (split_right : ∀ x ∈ S, ∀ y ∈ S, x ≠ y → IsSplittable G (S \ L x y)) : IsSplittable G S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/Hamiltonicity/MatchingCompletion.lean#L47">Source · L47 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/Audit/HamiltonCycles.lean#L43">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f59ac8cc2f23862b">
+<h3><a href="#d-f59ac8cc2f23862b">TopComb.Hamiltonicity.IsSplittable.even</a></h3>
+<p>Splittable sets have an even number of elements.</p><pre class="source" tabindex="0"><code>theorem IsSplittable.even (h : IsSplittable G S) : Even #S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/Hamiltonicity/MatchingCompletion.lean#L57">Source · L57 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/Audit/HamiltonCycles.lean#L59">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 paper</summary>
+<p><a href="../../papers/2609.19938/">Hamiltonian face lattices</a></p></details></section>
+<section class="declaration" data-item id="d-1e0e15d32c69ad13">
+<h3><a href="#d-1e0e15d32c69ad13">TopComb.Hamiltonicity.IsSplittable.of_forall</a></h3>
+<p>A set of even size is splittable if any two different elements of it can be separated by a partition into two splittable sets.</p><pre class="source" tabindex="0"><code>theorem IsSplittable.of_forall (even : Even #S) (h : ∀ x ∈ S, ∀ y ∈ S, x ≠ y → ∃ L ⊆ S, x ∈ L ∧
+    y ∉ L ∧ IsSplittable G L ∧ IsSplittable G (S \ L)) : IsSplittable G S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/Hamiltonicity/MatchingCompletion.lean#L64">Source · L64 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 paper</summary>
+<p><a href="../../papers/2609.19938/">Hamiltonian face lattices</a></p></details></section>
+<section class="declaration" data-item id="d-656bf9a8f8bb6971">
+<h3><a href="#d-656bf9a8f8bb6971">TopComb.Hamiltonicity.IsSplittable.map</a></h3>
+<p>Splittable sets are mapped to splittable sets by injective maps that preserve the edges.</p><pre class="source" tabindex="0"><code>theorem IsSplittable.map {W : Type*} [DecidableEq W] {H : SimpleGraph W} (h : IsSplittable G S)
+    (f : V ↪ W) (hf : ∀ a ∈ S, ∀ b ∈ S, G.Adj a b → H.Adj (f a) (f b)) :
+    IsSplittable H (S.map f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/Hamiltonicity/MatchingCompletion.lean#L79">Source · L79 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 paper</summary>
+<p><a href="../../papers/2609.19938/">Hamiltonian face lattices</a></p></details></section>
+<section class="declaration" data-item id="d-0fa9e48106aed4cf">
+<h3><a href="#d-0fa9e48106aed4cf">TopComb.Hamiltonicity.even_card_of_involution</a></h3>
+<p>A finite set that is invariant under an involution without fixed points in it has an even number of elements.</p><pre class="source" tabindex="0"><code>theorem even_card_of_involution {τ : V → V} (hτ : Function.Involutive τ) {C : Finset V}
+    (hC : ∀ v ∈ C, τ v ∈ C) (hne : ∀ v ∈ C, τ v ≠ v) : Even #C</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/Hamiltonicity/MatchingCompletion.lean#L101">Source · L101 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 paper</summary>
+<p><a href="../../papers/2609.19938/">Hamiltonian face lattices</a></p></details></section>
+<section class="declaration" data-item id="d-804556aff23e4b25">
+<h3><a href="#d-804556aff23e4b25">TopComb.Hamiltonicity.IsClosedUnder</a></h3>
+<p>The set <code>C</code> is a union of classes of the equivalence relation <code>r</code>.</p><pre class="source" tabindex="0"><code>def IsClosedUnder (r : Setoid V) (C : Finset V) : Prop := ∀ a b, r a b → (a ∈ C ↔ b ∈ C)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/Hamiltonicity/MatchingCompletion.lean#L110">Source · L110 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a95119c4db8908eb">
+<h3><a href="#d-a95119c4db8908eb">TopComb.Hamiltonicity.joinRel</a></h3>
+<p>The equivalence relation with the classes that are generated by <code>r</code> and by a further relation.</p><pre class="source" tabindex="0"><code>def joinRel (r : Setoid V) (R : V → V → Prop) : Setoid V :=
+  Relation.EqvGen.setoid fun a b =&gt; r a b ∨ R a b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/Hamiltonicity/MatchingCompletion.lean#L114">Source · L114 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-081c0c293aef9b4a">
+<h3><a href="#d-081c0c293aef9b4a">TopComb.Hamiltonicity.isClosedUnder_joinRel</a></h3>
+<pre class="source" tabindex="0"><code>theorem isClosedUnder_joinRel {r : Setoid V} {R : V → V → Prop} {C : Finset V} :
+    IsClosedUnder (joinRel r R) C ↔ IsClosedUnder r C ∧ ∀ a b, R a b → (a ∈ C ↔ b ∈ C)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/Hamiltonicity/MatchingCompletion.lean#L118">Source · L118 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 paper</summary>
+<p><a href="../../papers/2609.19938/">Hamiltonian face lattices</a></p></details></section>
+<section class="declaration" data-item id="d-b0c42685ff527986">
+<h3><a href="#d-b0c42685ff527986">TopComb.Hamiltonicity.subset_or_disjoint_iff</a></h3>
+<p>The set <code>S</code> lies in one class: every set in question contains <code>S</code> or is disjoint from it.</p><pre class="source" tabindex="0"><code>theorem subset_or_disjoint_iff {C : Finset V} :
+    (∀ a b, a ∈ S ∧ b ∈ S → (a ∈ C ↔ b ∈ C)) ↔ S ⊆ C ∨ Disjoint S C</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/Hamiltonicity/MatchingCompletion.lean#L129">Source · L129 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 paper</summary>
+<p><a href="../../papers/2609.19938/">Hamiltonian face lattices</a></p></details></section>
+<section class="declaration" data-item id="d-1048c83e14ceb066">
+<h3><a href="#d-1048c83e14ceb066">TopComb.Hamiltonicity.IsSplittable.exists_matching</a></h3>
+<p>Completion inside one block. Let <code>S</code> be splittable and let <code>r</code> be an equivalence relation on the vertices such that every union of classes of <code>r</code> has an even number of elements in <code>S</code>. Then there is a perfect matching <code>τ</code> of <code>S</code> by edges of <code>G</code> such that <code>r</code> and <code>τ</code> together connect all elements of <code>S</code>. If <code>S</code> is not an edge, let <code>x ∈ S</code> and let <code>C</code> be the class of <code>x</code>. The set <code>S ∩ C</code> has an even number of elements and contains <code>x</code>, so it contains some <code>y ≠ x</code>. Let <code>S</code> be the disjoint union of the splittable sets <code>L ∋ x</code> and <code>R ∋ y</code>. One completes first in <code>L</code>, where <code>R</code> is regarded as one class, and then in <code>R</code>. All elements of <code>L</code> are connected, and all elements of <code>R</code> are connected, and <code>x</code> and <code>y</code> are in the class <code>C</code>.</p><pre class="source" tabindex="0"><code>theorem IsSplittable.exists_matching [Fintype V] (hS : IsSplittable G S) (r : Setoid V)
+    (hr : ∀ C, IsClosedUnder r C → Even #(S ∩ C)) :
+    ∃ τ : V → V, Function.Involutive τ ∧ (∀ v ∈ S, G.Adj v (τ v) ∧ τ v ∈ S) ∧
+      (∀ v, v ∉ S → τ v = v) ∧
+        ∀ C, IsClosedUnder r C → (∀ v ∈ C, τ v ∈ C) → S ⊆ C ∨ Disjoint S C</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/Hamiltonicity/MatchingCompletion.lean#L152">Source · L152 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 paper</summary>
+<p><a href="../../papers/2609.19938/">Hamiltonian face lattices</a></p></details></section>
+<section class="declaration" data-item id="d-4d51f32bda21ad93">
+<h3><a href="#d-4d51f32bda21ad93">TopComb.Hamiltonicity.exists_matching_of_blocks</a></h3>
+<p>Completion of a perfect matching. Let the vertices of a graph <code>G</code> be the disjoint union of the splittable sets <code>B i</code>, and let <code>σ</code> be an involution of the vertices without fixed points, whose pairs need not be edges of <code>G</code>. If <code>σ</code> connects the sets <code>B i</code>, then there is a perfect matching <code>τ</code> of <code>G</code> with edges inside the sets <code>B i</code> such that <code>σ</code> and <code>τ</code> connect all vertices. The sets <code>B i</code> are treated one after the other. Let <code>S</code> be one of them and let <code>C</code> be closed under <code>σ</code>, under the matchings in the sets that are treated already, and under the connection of the other sets. Then <code>C</code> has an even number of elements because of <code>σ</code>, and an even number of elements in each of the sets <code>B i ≠ S</code>. So <code>S ∩ C</code> has an even number of elements.</p><pre class="source" tabindex="0"><code>theorem exists_matching_of_blocks [Fintype V] {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {B : ι → Finset V} (hB : ∀ i, IsSplittable G (B i))
+    (hdisj : Pairwise fun i j =&gt; Disjoint (B i) (B j)) (hcover : ∀ v, ∃ i, v ∈ B i) {σ : V → V}
+    (hσ : Function.Involutive σ) (hne : ∀ v, σ v ≠ v)
+    (hcon : ∀ C : Finset V, (∀ v ∈ C, σ v ∈ C) → (∀ i, B i ⊆ C ∨ Disjoint (B i) C) →
+      C = ∅ ∨ C = univ) :
+    ∃ τ : V → V, Function.Involutive τ ∧ (∀ v, G.Adj v (τ v)) ∧
+      (∀ i, ∀ v ∈ B i, τ v ∈ B i) ∧
+        ∀ C : Finset V, (∀ v ∈ C, σ v ∈ C) → (∀ v ∈ C, τ v ∈ C) → C = ∅ ∨ C = univ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/Hamiltonicity/MatchingCompletion.lean#L262">Source · L262 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/Audit/HamiltonCycles.lean#L86">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 paper</summary>
+<p><a href="../../papers/2609.19938/">Hamiltonian face lattices</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Papers (1)</h3>
+<a href="../../papers/2609.19938/">The face lattice of any simplicial polytope is Hamiltonian</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (6)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Algebra.BigOperators.Ring.Finset</span><span class="ref muted">Mathlib.Algebra.CharP.Two</span><span class="ref muted">Mathlib.Algebra.Ring.Parity</span><span class="ref muted">Mathlib.Combinatorics.SimpleGraph.Basic</span><span class="ref muted">Mathlib.Order.Setoid.Basic</span><span class="ref muted">Mathlib.Data.ZMod.Basic</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Hamiltonicity.Cubes/">TopComb.Hamiltonicity.Cubes</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/dadcb347569c9120c4c18c455a4e9fd93c72d5b7">dadcb34</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

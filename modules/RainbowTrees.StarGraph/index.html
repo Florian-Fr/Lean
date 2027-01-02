@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RainbowTrees.StarGraph · TopComb</title>
+<meta name="description" content="Lean module RainbowTrees.StarGraph of the formalization of Rainbow partitions of trees (arXiv:2609.38628). The star graph of a triangular cactus. * starGraph G: the edges of every triangle of G are replaced by edges from a center, the triangle …">
+<link rel="canonical" href="https://topcomb.org/modules/RainbowTrees.StarGraph/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RainbowTrees.StarGraph">
+<meta property="og:description" content="Lean module RainbowTrees.StarGraph of the formalization of Rainbow partitions of trees (arXiv:2609.38628). The star graph of a triangular cactus. * starGraph G: the edges of every triangle of G are replaced by edges from a center, the triangle …">
+<meta property="og:url" content="https://topcomb.org/modules/RainbowTrees.StarGraph/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RainbowTrees.StarGraph">
+<meta name="twitter:description" content="Lean module RainbowTrees.StarGraph of the formalization of Rainbow partitions of trees (arXiv:2609.38628). The star graph of a triangular cactus. * starGraph G: the edges of every triangle of G are replaced by edges from a center, the triangle …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/RainbowTrees/">RainbowTrees</a><span aria-hidden="true">/</span><span class="here" aria-current="page">StarGraph</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2609.38628 &nbsp; / &nbsp; Module</span>
+<h1>The star graph of a triangular cactus</h1>
+
+<p>* <code>starGraph G</code>: the edges of every triangle of <code>G</code> are replaced by edges from a center, the triangle itself, to its three vertices. * <code>isTree_starGraph</code>: if <code>G</code> is connected without cycles of length at least four, then <code>starGraph G</code> is a tree. It is connected, and it has at most as many edges as <code>G</code>; for a spanning tree <code>S</code> of <code>G</code> every edge outside <code>S</code> is the only such edge of a triangle, so that <code>G</code> has at most <code>|V| - 1 + q</code> edges, where <code>q</code> is the number of triangles.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import RainbowTrees.StarGraph</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2609.38628/RainbowTrees/StarGraph.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-3ee1cd973edbe22b">
+<h3><a href="#d-3ee1cd973edbe22b">RainbowTrees.Triangles</a></h3>
+<p>The triangles of a graph.</p><pre class="source" tabindex="0"><code>abbrev Triangles (G : SimpleGraph V) : Type _ := {t : Finset V // G.IsNClique 3 t}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2609.38628/RainbowTrees/StarGraph.lean#L32">Source · L32 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a0cb98c26cb410bf">
+<h3><a href="#d-a0cb98c26cb410bf">RainbowTrees.StarVertex</a></h3>
+<p>The vertices of the star graph of <code>G</code>: the vertices and the triangles of <code>G</code>.</p><pre class="source" tabindex="0"><code>inductive StarVertex (G : SimpleGraph V) : Type _
+   
+  | inl (x : V) : StarVertex G
+   
+  | inr (t : Triangles G) : StarVertex G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2609.38628/RainbowTrees/StarGraph.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-994e1beae8a51aeb">
+<h3><a href="#d-994e1beae8a51aeb">RainbowTrees.starVertexEquiv</a></h3>
+<p>The vertices of the star graph are the disjoint union of the vertices and the triangles.</p><pre class="source" tabindex="0"><code>def starVertexEquiv (G : SimpleGraph V) : V ⊕ Triangles G ≃ StarVertex G where
+  toFun := Sum.elim .inl .inr
+  invFun
+    | .inl x =&gt; .inl x
+    | .inr t =&gt; .inr t
+  left_inv a := by rcases a with x | t &lt;;&gt; rfl
+  right_inv a := by rcases a with x | t &lt;;&gt; rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2609.38628/RainbowTrees/StarGraph.lean#L42">Source · L42 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9aa2c4189b016117">
+<h3><a href="#d-9aa2c4189b016117">RainbowTrees.StarVertex.inl_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem StarVertex.inl_injective : Function.Injective (StarVertex.inl (G := G))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2609.38628/RainbowTrees/StarGraph.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8dfe2649304ad147">
+<h3><a href="#d-8dfe2649304ad147">RainbowTrees.InTriangle</a></h3>
+<p>Two vertices of a common triangle.</p><pre class="source" tabindex="0"><code>def InTriangle (G : SimpleGraph V) (x y : V) : Prop := ∃ t : Triangles G, x ∈ t.1 ∧ y ∈ t.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2609.38628/RainbowTrees/StarGraph.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1c5ed2a70634b82c">
+<h3><a href="#d-1c5ed2a70634b82c">RainbowTrees.starGraph</a></h3>
+<p>The star graph (proof of Lemma 7.3 of arXiv:2609.38628): the vertices are the vertices and the triangles of <code>G</code>. Two vertices of <code>G</code> are adjacent if they are adjacent in <code>G</code> and do not belong to a common triangle, and a triangle is adjacent to its three vertices.</p><pre class="source" tabindex="0"><code>def starGraph (G : SimpleGraph V) : SimpleGraph (StarVertex G) where
+  Adj
+    | .inl x, .inl y =&gt; G.Adj x y ∧ ¬ InTriangle G x y
+    | .inl x, .inr t =&gt; x ∈ t.1
+    | .inr t, .inl x =&gt; x ∈ t.1
+    | .inr _, .inr _ =&gt; False
+  symm := ⟨by
+    rintro (x | s) (y | t) h
+    exacts [⟨h.1.symm, fun ⟨t, h1, h2⟩ =&gt; h.2 ⟨t, h2, h1⟩⟩, h, h, h]⟩
+  loopless := ⟨by
+    rintro (x | s) h
+    exacts [h.1.ne rfl, h]⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2609.38628/RainbowTrees/StarGraph.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1bad155d48cf83ce">
+<h3><a href="#d-1bad155d48cf83ce">RainbowTrees.starGraph_inl_inl</a></h3>
+<pre class="source" tabindex="0"><code>theorem starGraph_inl_inl {x y : V} :
+    (starGraph G).Adj (.inl x) (.inl y) ↔ G.Adj x y ∧ ¬ InTriangle G x y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2609.38628/RainbowTrees/StarGraph.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4a02fd63f8670c62">
+<h3><a href="#d-4a02fd63f8670c62">RainbowTrees.starGraph_inl_inr</a></h3>
+<pre class="source" tabindex="0"><code>theorem starGraph_inl_inr {x : V} {t : Triangles G} :
+    (starGraph G).Adj (.inl x) (.inr t) ↔ x ∈ t.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2609.38628/RainbowTrees/StarGraph.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5a1c278395a53701">
+<h3><a href="#d-5a1c278395a53701">RainbowTrees.starGraph_inr_inl</a></h3>
+<pre class="source" tabindex="0"><code>theorem starGraph_inr_inl {x : V} {t : Triangles G} :
+    (starGraph G).Adj (.inr t) (.inl x) ↔ x ∈ t.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2609.38628/RainbowTrees/StarGraph.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-54a1f1d7d6e2c796">
+<h3><a href="#d-54a1f1d7d6e2c796">RainbowTrees.Triangles.exists_third</a></h3>
+<p>The vertices of a triangle with two given vertices.</p><pre class="source" tabindex="0"><code>theorem Triangles.exists_third (t : Triangles G) {x y : V} (hx : x ∈ t.1) (hy : y ∈ t.1)
+    (hxy : x ≠ y) : ∃ z ∈ t.1, z ≠ x ∧ z ≠ y ∧ G.Adj x z ∧ G.Adj z y ∧ t.1 = {x, y, z}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2609.38628/RainbowTrees/StarGraph.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3ba38b4b5f326ec4">
+<h3><a href="#d-3ba38b4b5f326ec4">RainbowTrees.Triangles.eq_of_mem</a></h3>
+<p>Without cycles of length four, different triangles have at most one common vertex.</p><pre class="source" tabindex="0"><code>theorem Triangles.eq_of_mem (h : ¬ HasLongCycle G) {s t : Triangles G} {x y : V} (hxy : x ≠ y)
+    (hxs : x ∈ s.1) (hys : y ∈ s.1) (hxt : x ∈ t.1) (hyt : y ∈ t.1) : s = t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2609.38628/RainbowTrees/StarGraph.lean#L95">Source · L95 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-19c1842164bbe005">
+<h3><a href="#d-19c1842164bbe005">RainbowTrees.connected_starGraph</a></h3>
+<p>The star graph of a connected graph is connected.</p><pre class="source" tabindex="0"><code>theorem connected_starGraph (hG : G.Connected) : (starGraph G).Connected</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2609.38628/RainbowTrees/StarGraph.lean#L105">Source · L105 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-566feb5d39d06466">
+<h3><a href="#d-566feb5d39d06466">RainbowTrees.card_edges_starGraph_le</a></h3>
+<p>The star graph has at most as many edges as the graph: the edge from a triangle to its vertex <code>x</code> corresponds to the edge of the triangle opposite to <code>x</code>.</p><pre class="source" tabindex="0"><code>theorem card_edges_starGraph_le (h : ¬ HasLongCycle G) :
+    #(starGraph G).edgeFinset ≤ #G.edgeFinset</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2609.38628/RainbowTrees/StarGraph.lean#L129">Source · L129 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e2b5b0e1ca9bac1f">
+<h3><a href="#d-e2b5b0e1ca9bac1f">RainbowTrees.card_edges_le</a></h3>
+<p>A connected graph with <code>q</code> triangles and without cycles of length at least four has at most <code>|V| - 1 + q</code> edges.</p><pre class="source" tabindex="0"><code>theorem card_edges_le (hG : G.Connected) (h : ¬ HasLongCycle G) :
+    #G.edgeFinset + 1 ≤ Fintype.card V + Fintype.card (Triangles G)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2609.38628/RainbowTrees/StarGraph.lean#L177">Source · L177 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aa19579ecc2281e2">
+<h3><a href="#d-aa19579ecc2281e2">RainbowTrees.isTree_starGraph</a></h3>
+<p>The star graph of a triangular cactus is a tree (proof of Lemma 7.3 of arXiv:2609.38628).</p><pre class="source" tabindex="0"><code>theorem isTree_starGraph (hG : G.Connected) (h : ¬ HasLongCycle G) : (starGraph G).IsTree</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2609.38628/RainbowTrees/StarGraph.lean#L214">Source · L214 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/2609.38628/">A rainbow partition theorem for trees and connected maximin share allocations of chores</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/RainbowTrees.Cacti/">RainbowTrees.Cacti</a><span class="ref muted">Mathlib.Combinatorics.SimpleGraph.Clique</span><span class="ref muted">Mathlib.Combinatorics.Enumerative.DoubleCounting</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/RainbowTrees.Characterization/">RainbowTrees.Characterization</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/dadcb347569c9120c4c18c455a4e9fd93c72d5b7">dadcb34</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

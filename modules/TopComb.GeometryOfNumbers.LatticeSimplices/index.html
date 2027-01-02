@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.GeometryOfNumbers.LatticeSimplices · TopComb</title>
+<meta name="description" content="Lean module TopComb.GeometryOfNumbers.LatticeSimplices of TopComb. Unimodular lattice simplices and shaking. A multiple m of a unimodular simplex in ℝ^n with integer vertices is described by its n + 1 vertices v_q and by the integral affine …">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.GeometryOfNumbers.LatticeSimplices/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.GeometryOfNumbers.LatticeSimplices">
+<meta property="og:description" content="Lean module TopComb.GeometryOfNumbers.LatticeSimplices of TopComb. Unimodular lattice simplices and shaking. A multiple m of a unimodular simplex in ℝ^n with integer vertices is described by its n + 1 vertices v_q and by the integral affine …">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.GeometryOfNumbers.LatticeSimplices/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.GeometryOfNumbers.LatticeSimplices">
+<meta name="twitter:description" content="Lean module TopComb.GeometryOfNumbers.LatticeSimplices of TopComb. Unimodular lattice simplices and shaking. A multiple m of a unimodular simplex in ℝ^n with integer vertices is described by its n + 1 vertices v_q and by the integral affine …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">LatticeSimplices</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Unimodular lattice simplices and shaking</h1>
+<div class="chips"><a href="../../topics/convexity/" class="method">Convex geometry and Gale duality</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 1 paper · 0 books ↓</a></p><p>A multiple <code>m</code> of a unimodular simplex in <code>ℝ^n</code> with integer vertices is described by its <code>n + 1</code> vertices <code>v_q</code> and by the integral affine functions <code>ℓ_q</code> with <code>ℓ_q (v_q) = m</code> and <code>ℓ_q (v_p) = 0</code> for <code>p ≠ q</code>. This description does not distinguish a vertex.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.GeometryOfNumbers.LatticeSimplices</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/GeometryOfNumbers/LatticeSimplices.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 8 of the 8 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-388a7808db17ad4a">
+<h3><a href="#d-388a7808db17ad4a">TopComb.GeometryOfNumbers.LatticeSimplex</a></h3>
+<p>A multiple <code>m</code> of a unimodular lattice simplex in <code>ℝ^ι</code> with the vertices <code>vertex q</code>, <code>q ∈ κ</code>, and the integral affine functions <code>x ↦ ∑ i, coef q i * x i + const q</code> that take the value <code>m</code> at the vertex <code>q</code> and the value <code>0</code> at the other vertices.</p><pre class="source" tabindex="0"><code>structure LatticeSimplex (κ ι : Type*) [Fintype κ] [Fintype ι] [DecidableEq κ] [DecidableEq ι]
+    (m : ℕ) where
+   
+  vertex : κ → ι → ℤ
+   
+  coef : κ → ι → ℤ
+   
+  const : κ → ℤ
+  sum_coef : ∀ i, ∑ q, coef q i = 0
+  sum_const : ∑ q, const q = m
+  sum_coef_mul : ∀ i k, ∑ q, coef q i * vertex q k = if i = k then (m : ℤ) else 0
+  sum_const_mul : ∀ k, ∑ q, const q * vertex q k = 0
+  eval_vertex : ∀ q p, ∑ i, coef q i * vertex p i + const q = if q = p then (m : ℤ) else 0
+  dvd_sub : ∀ q p k, (m : ℤ) ∣ vertex q k - vertex p k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/GeometryOfNumbers/LatticeSimplices.lean#L34">Source · L34 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/Audit/LatticePointsSuccessiveMinima.lean#L1418">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-00d48ffe32e9be27">
+<h3><a href="#d-00d48ffe32e9be27">TopComb.GeometryOfNumbers.LatticeSimplex.height</a></h3>
+<p>The affine function of the vertex <code>q</code>.</p><pre class="source" tabindex="0"><code>def height (q : κ) (x : ι → ℝ) : ℝ := ∑ i, (D.coef q i : ℝ) * x i + D.const q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/GeometryOfNumbers/LatticeSimplices.lean#L55">Source · L55 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/Audit/LatticePointsSuccessiveMinima.lean#L1440">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4f7330e88c98ba37">
+<h3><a href="#d-4f7330e88c98ba37">TopComb.GeometryOfNumbers.LatticeSimplex.carrier</a></h3>
+<p>The simplex: the points at which all affine functions are nonnegative.</p><pre class="source" tabindex="0"><code>def carrier : Set (ι → ℝ) := {x | ∀ q, 0 ≤ D.height q x}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/GeometryOfNumbers/LatticeSimplices.lean#L58">Source · L58 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/Audit/LatticePointsSuccessiveMinima.lean#L1462">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4ff7eb1632c23bc3">
+<h3><a href="#d-4ff7eb1632c23bc3">TopComb.GeometryOfNumbers.LatticeSimplex.realVertex</a></h3>
+<p>The vertices as real vectors.</p><pre class="source" tabindex="0"><code>def realVertex (q : κ) : ι → ℝ := fun i =&gt; D.vertex q i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/GeometryOfNumbers/LatticeSimplices.lean#L61">Source · L61 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/Audit/LatticePointsSuccessiveMinima.lean#L1484">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f938ca7cebfbad6e">
+<h3><a href="#d-f938ca7cebfbad6e">TopComb.GeometryOfNumbers.LatticeSimplex.height_realVertex</a></h3>
+<pre class="source" tabindex="0"><code>theorem height_realVertex (q p : κ) :
+    D.height q (D.realVertex p) = if q = p then (m : ℝ) else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/GeometryOfNumbers/LatticeSimplices.lean#L63">Source · L63 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 paper</summary>
+<p><a href="../../papers/2610.41125/">Lattice points and successive minima</a></p></details></section>
+<section class="declaration" data-item id="d-fda1ca1c8cd02e95">
+<h3><a href="#d-fda1ca1c8cd02e95">TopComb.GeometryOfNumbers.LatticeSimplex.realVertex_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem realVertex_mem (q : κ) : D.realVertex q ∈ D.carrier</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/GeometryOfNumbers/LatticeSimplices.lean#L68">Source · L68 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 paper</summary>
+<p><a href="../../papers/2610.41125/">Lattice points and successive minima</a></p></details></section>
+<section class="declaration" data-item id="d-202ce98af0c6fa89">
+<h3><a href="#d-202ce98af0c6fa89">TopComb.GeometryOfNumbers.LatticeSimplex.sum_height</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_height (x : ι → ℝ) : ∑ q, D.height q x = m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/GeometryOfNumbers/LatticeSimplices.lean#L71">Source · L71 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 paper</summary>
+<p><a href="../../papers/2610.41125/">Lattice points and successive minima</a></p></details></section>
+<section class="declaration" data-item id="d-3b4bff98b0c00fdf">
+<h3><a href="#d-3b4bff98b0c00fdf">TopComb.GeometryOfNumbers.LatticeSimplex.sum_height_mul</a></h3>
+<p>The barycentric coordinates of a point are the values of the affine functions, divided by <code>m</code>.</p><pre class="source" tabindex="0"><code>theorem sum_height_mul (x : ι → ℝ) (k : ι) :
+    ∑ q, D.height q x * D.realVertex q k = m * x k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/GeometryOfNumbers/LatticeSimplices.lean#L84">Source · L84 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 paper</summary>
+<p><a href="../../papers/2610.41125/">Lattice points and successive minima</a></p></details></section>
+<section class="declaration" data-item id="d-2d6e96c3b108dff3">
+<h3><a href="#d-2d6e96c3b108dff3">TopComb.GeometryOfNumbers.LatticeSimplex.eq_sum_vertex</a></h3>
+<pre class="source" tabindex="0"><code>theorem eq_sum_vertex (hm : 0 &lt; m) (x : ι → ℝ) :
+    x = ∑ q, (D.height q x / m) • D.realVertex q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/GeometryOfNumbers/LatticeSimplices.lean#L102">Source · L102 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 paper</summary>
+<p><a href="../../papers/2610.41125/">Lattice points and successive minima</a></p></details></section>
+<section class="declaration" data-item id="d-b156dd50b226e915">
+<h3><a href="#d-b156dd50b226e915">TopComb.GeometryOfNumbers.LatticeSimplex.carrier_subset</a></h3>
+<p>A convex set that contains the vertices contains the simplex.</p><pre class="source" tabindex="0"><code>theorem carrier_subset (hm : 0 &lt; m) {K : Set (ι → ℝ)} (hK : Convex ℝ K)
+    (h : ∀ q, D.realVertex q ∈ K) : D.carrier ⊆ K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/GeometryOfNumbers/LatticeSimplices.lean#L113">Source · L113 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 paper</summary>
+<p><a href="../../papers/2610.41125/">Lattice points and successive minima</a></p></details></section>
+<section class="declaration" data-item id="d-773a5c1f5eb5493b">
+<h3><a href="#d-773a5c1f5eb5493b">TopComb.GeometryOfNumbers.LatticeSimplex.height_update</a></h3>
+<pre class="source" tabindex="0"><code>theorem height_update (q : κ) (x : ι → ℝ) (i : ι) (t : ℝ) :
+    D.height q (update x i t) = D.height q x + D.coef q i * (t - x i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/GeometryOfNumbers/LatticeSimplices.lean#L120">Source · L120 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 paper</summary>
+<p><a href="../../papers/2610.41125/">Lattice points and successive minima</a></p></details></section>
+<section class="declaration" data-item id="d-1d1e36eaa1df2ebf">
+<h3><a href="#d-1d1e36eaa1df2ebf">TopComb.GeometryOfNumbers.LatticeSimplex.exists_direction</a></h3>
+<p>The direction of a down-closed simplex. If the simplex is down-closed in the direction <code>i</code>, then there are two vertices <code>v_r</code> and <code>v_s</code> such that the coefficient of <code>x i</code> in the affine functions is <code>1</code> for <code>r</code>, <code>-1</code> for <code>s</code> and <code>0</code> otherwise, and all vertices except <code>v_r</code> have the <code>i</code>-th coordinate <code>0</code>.</p><pre class="source" tabindex="0"><code>theorem exists_direction (hm : 0 &lt; m) {i : ι} (h : IsDownClosed i D.carrier) :
+    ∃ r s, r ≠ s ∧ D.coef r i = 1 ∧ D.coef s i = -1 ∧ (∀ q, q ≠ r → q ≠ s → D.coef q i = 0) ∧
+      (∀ q, q ≠ r → D.vertex q i = 0) ∧ D.vertex r i = m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/GeometryOfNumbers/LatticeSimplices.lean#L133">Source · L133 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 paper</summary>
+<p><a href="../../papers/2610.41125/">Lattice points and successive minima</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Papers (1)</h3>
+<a href="../../papers/2610.41125/">Bounds for lattice points in terms of volume and successive minima</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Analysis.Convex.Combination</span><a class="ref" href="../../modules/TopComb.GeometryOfNumbers.ShakingIntegerPoints/">TopComb.GeometryOfNumbers.ShakingIntegerPoints</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.GeometryOfNumbers.ShakingLatticeSimplices/">TopComb.GeometryOfNumbers.ShakingLatticeSimplices</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/dadcb347569c9120c4c18c455a4e9fd93c72d5b7">dadcb34</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

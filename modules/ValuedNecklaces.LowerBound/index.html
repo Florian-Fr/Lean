@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ValuedNecklaces.LowerBound · TopComb</title>
+<meta name="description" content="Lean module ValuedNecklaces.LowerBound of the formalization of Necklaces with valued beads (arXiv:2612.09956). The lower bound for the number of cuts. Theorem 1.4 = 3.3 and Remark 3.4 of arXiv:2612.09956.">
+<link rel="canonical" href="https://topcomb.org/modules/ValuedNecklaces.LowerBound/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ValuedNecklaces.LowerBound">
+<meta property="og:description" content="Lean module ValuedNecklaces.LowerBound of the formalization of Necklaces with valued beads (arXiv:2612.09956). The lower bound for the number of cuts. Theorem 1.4 = 3.3 and Remark 3.4 of arXiv:2612.09956.">
+<meta property="og:url" content="https://topcomb.org/modules/ValuedNecklaces.LowerBound/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ValuedNecklaces.LowerBound">
+<meta name="twitter:description" content="Lean module ValuedNecklaces.LowerBound of the formalization of Necklaces with valued beads (arXiv:2612.09956). The lower bound for the number of cuts. Theorem 1.4 = 3.3 and Remark 3.4 of arXiv:2612.09956.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/ValuedNecklaces/">ValuedNecklaces</a><span aria-hidden="true">/</span><span class="here" aria-current="page">LowerBound</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2612.09956 &nbsp; / &nbsp; Module</span>
+<h1>The lower bound for the number of cuts</h1>
+
+<p>Theorem 1.4 = 3.3 and Remark 3.4 of arXiv:2612.09956. The necklace <code>N_{t,k,m}</code> consists of a block of <code>t</code> beads of the color <code>c</code> for each of the first <code>k - 1</code> colors, followed by a block of <code>t * m</code> beads of the last color, the last <code>m</code> of which have the value <code>1</code>; all other beads have the value <code>0</code>. If <code>m &gt; (t - 1) * c</code>, then every fair splitting among <code>t</code> thieves that is envy-free up to <code>c</code> beads has at least <code>(t - 1) * (k + 1)</code> cuts.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import ValuedNecklaces.LowerBound</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/LowerBound.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-97cbc96b3832fcfd">
+<h3><a href="#d-97cbc96b3832fcfd">ValuedNecklaces.topValue</a></h3>
+<p>The sum of the <code>c</code> largest values of elements of a finite set (Remark 3.4 of arXiv:2612.09956), for nonnegative values: the largest value of a subset with at most <code>c</code> elements.</p><pre class="source" tabindex="0"><code>def topValue (v : X → ℝ) (c : ℕ) (B : Finset X) : ℝ :=
+  (B.powerset.filter fun S =&gt; #S ≤ c).sup&#39; ⟨∅, by simp⟩ fun S =&gt; ∑ x ∈ S, v x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/LowerBound.lean#L32">Source · L32 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/Audit.lean#L310">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-21c502cee3884d0b">
+<h3><a href="#d-21c502cee3884d0b">ValuedNecklaces.IsEFc</a></h3>
+<p>Envy-freeness up to <code>c</code> elements (Remark 3.4 of arXiv:2612.09956).</p><pre class="source" tabindex="0"><code>def IsEFc (v : X → ℝ) (c : ℕ) (B : ι → Finset X) : Prop :=
+  ∀ i j, ∑ x ∈ B j, v x - topValue v c (B j) ≤ ∑ x ∈ B i, v x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/LowerBound.lean#L36">Source · L36 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/Audit.lean#L327">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f69b03eb680379f1">
+<h3><a href="#d-f69b03eb680379f1">ValuedNecklaces.topValue_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem topValue_le {c : ℕ} {B : Finset X} (h : ∀ x ∈ B, v x ≤ 1) : topValue v c B ≤ c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/LowerBound.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-127b222d687b4296">
+<h3><a href="#d-127b222d687b4296">ValuedNecklaces.topValue_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem topValue_one (hv : 0 ≤ v) (B : Finset X) : topValue v 1 B = maxValue v B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/LowerBound.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1c8ce3222c2404f3">
+<h3><a href="#d-1c8ce3222c2404f3">ValuedNecklaces.isEFc_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem isEFc_one (hv : 0 ≤ v) (B : ι → Finset X) : IsEFc v 1 B ↔ IsEF1 v B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/LowerBound.lean#L57">Source · L57 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/Audit.lean#L343">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d57796a7e9e4657d">
+<h3><a href="#d-d57796a7e9e4657d">ValuedNecklaces.lowerColor</a></h3>
+<p>The colors of the necklace <code>N_{t,k,m}</code> (Remark 3.4 of arXiv:2612.09956) with <code>t (k - 1) + t m</code> beads: blocks of <code>t</code> beads of each of the first <code>k - 1</code> colors, and <code>t m</code> beads of the last color.</p><pre class="source" tabindex="0"><code>def lowerColor (t k m : ℕ) (hk : 1 ≤ k) (i : Fin (t * (k - 1) + t * m)) : Fin k :=
+  ⟨min (i / t) (k - 1), by omega⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/LowerBound.lean#L69">Source · L69 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/Audit.lean#L358">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8ac29d15411d548b">
+<h3><a href="#d-8ac29d15411d548b">ValuedNecklaces.lowerValue</a></h3>
+<p>The values of the beads of the necklace <code>N_{t,k,m}</code>: the last <code>m</code> beads have the value <code>1</code>, and the other ones have the value <code>0</code>.</p><pre class="source" tabindex="0"><code>def lowerValue (t k m : ℕ) (i : Fin (t * (k - 1) + t * m)) : ℝ :=
+  if t * (k - 1) + t * m ≤ i + m then 1 else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/LowerBound.lean#L74">Source · L74 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/Audit.lean#L373">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fad54007176bd637">
+<h3><a href="#d-fad54007176bd637">ValuedNecklaces.lowerSegment</a></h3>
+<p>The <code>k + 1</code> segments of the necklace: the blocks of the first <code>k - 1</code> colors, the beads of the last color and value <code>0</code>, and the beads of value <code>1</code>.</p><pre class="source" tabindex="0"><code>def lowerSegment (t k m : ℕ) (i : Fin (t * (k - 1) + t * m)) : Fin (k + 1) :=
+  if t * (k - 1) + t * m ≤ i + m then ⟨k, by omega⟩ else ⟨min (i / t) (k - 1), by omega⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/LowerBound.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4da2391392618891">
+<h3><a href="#d-4da2391392618891">ValuedNecklaces.lowerValue_nonneg</a></h3>
+<pre class="source" tabindex="0"><code>theorem lowerValue_nonneg : 0 ≤ lowerValue t k m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/LowerBound.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e86af1b32325c766">
+<h3><a href="#d-e86af1b32325c766">ValuedNecklaces.lowerValue_eq_zero_or_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem lowerValue_eq_zero_or_one (i : Fin (t * (k - 1) + t * m)) :
+    lowerValue t k m i = 0 ∨ lowerValue t k m i = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/LowerBound.lean#L85">Source · L85 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-06689f37563fcd8b">
+<h3><a href="#d-06689f37563fcd8b">ValuedNecklaces.card_lowerColor</a></h3>
+<p>The number of beads of each color.</p><pre class="source" tabindex="0"><code>theorem card_lowerColor (ht : 0 &lt; t) (hk : 1 ≤ k) (c : Fin k) :
+    #{i | lowerColor t k m hk i = c} = if (c : ℕ) &lt; k - 1 then t else t * m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/LowerBound.lean#L90">Source · L90 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/Audit.lean#L389">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2b3c4f4ddee6837d">
+<h3><a href="#d-2b3c4f4ddee6837d">ValuedNecklaces.sum_lowerValue</a></h3>
+<p>The sum of the values of all beads.</p><pre class="source" tabindex="0"><code>theorem sum_lowerValue (ht : 0 &lt; t) : ∑ i, lowerValue t k m i = m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/LowerBound.lean#L128">Source · L128 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-32aab513fc1791cf">
+<h3><a href="#d-32aab513fc1791cf">ValuedNecklaces.monotone_lowerSegment</a></h3>
+<p>The segments are consecutive.</p><pre class="source" tabindex="0"><code>theorem monotone_lowerSegment : Monotone (lowerSegment t k m)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/LowerBound.lean#L144">Source · L144 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4c1a012bd9fdedb0">
+<h3><a href="#d-4c1a012bd9fdedb0">ValuedNecklaces.remark_3_4</a></h3>
+<p>Remark 3.4 of arXiv:2612.09956: if <code>m &gt; (t - 1) c</code>, then every fair splitting of the necklace <code>N_{t,k,m}</code> among <code>t</code> thieves that is envy-free up to <code>c</code> beads has at least <code>(t - 1) (k + 1)</code> cuts.</p><pre class="source" tabindex="0"><code>theorem remark_3_4 (ht : 2 ≤ t) (hk : 1 ≤ k) {c : ℕ} (hm : (t - 1) * c &lt; m)
+    (p : Fin (t * (k - 1) + t * m) → Fin t) (hfair : IsFair (lowerColor t k m hk) p)
+    (hEF : IsEFc (lowerValue t k m) c (bundle p)) : (t - 1) * (k + 1) ≤ numCuts p</code></pre>
+<div class="actions">
+<a href="../../results/2612.09956/d-4c1a012bd9fdedb0/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/LowerBound.lean#L154">Source · L154 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/Audit.lean#L448">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5f07bfe1eb92d7e9">
+<h3><a href="#d-5f07bfe1eb92d7e9">ValuedNecklaces.theorem_3_3</a></h3>
+<p>Theorem 3.3 of arXiv:2612.09956: let <code>t ≥ 2</code> and <code>k ≥ 1</code>. Every splitting of the necklace <code>N_{t,k}</code> among <code>t</code> thieves that is fair and envy-free up to one bead has at least <code>(t - 1) (k + 1)</code> cuts. The necklace consists of a block of <code>t</code> beads of each of the first <code>k - 1</code> colors and a block of <code>t ^ 2</code> beads of the last color, and the last <code>t</code> beads have the value <code>1</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_3_3 (ht : 2 ≤ t) (hk : 1 ≤ k) (p : Fin (t * (k - 1) + t * t) → Fin t)
+    (hfair : IsFair (lowerColor t k t hk) p) (hEF : IsEF1 (lowerValue t k t) (bundle p)) :
+    (t - 1) * (k + 1) ≤ numCuts p</code></pre>
+<div class="actions">
+<a href="../../results/2612.09956/d-5f07bfe1eb92d7e9/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/LowerBound.lean#L260">Source · L260 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/Audit.lean#L429">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fd6fa9d611db7158">
+<h3><a href="#d-fd6fa9d611db7158">ValuedNecklaces.theorem_1_4</a></h3>
+<p>Theorem 1.4 of arXiv:2612.09956: for all <code>t ≥ 2</code> and <code>k ≥ 1</code> there are a necklace with <code>k</code> colors, each of which occurs and has a number of beads divisible by <code>t</code>, and values <code>0</code> and <code>1</code> of its beads such that every splitting among <code>t</code> thieves that is fair and envy-free up to one bead has at least <code>(t - 1) (k + 1)</code> cuts.</p><pre class="source" tabindex="0"><code>theorem theorem_1_4 (ht : 2 ≤ t) (hk : 1 ≤ k) :
+    ∃ (n : ℕ) (b : Fin n → Fin k) (v : Fin n → ℝ),
+      (∀ c, 0 &lt; #{i | b i = c} ∧ t ∣ #{i | b i = c}) ∧ (∀ i, v i = 0 ∨ v i = 1) ∧
+      ∀ p : Fin n → Fin t, IsFair b p → IsEF1 v (bundle p) → (t - 1) * (k + 1) ≤ numCuts p</code></pre>
+<div class="actions">
+<a href="../../results/2612.09956/d-fd6fa9d611db7158/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/ValuedNecklaces/LowerBound.lean#L269">Source · L269 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/papers/2612.09956/Audit.lean#L410">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/2612.09956/">Fair splitting of necklaces with valued beads</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../papers/2612.09956/">Fair splitting of necklaces with valued beads</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/ValuedNecklaces.Defs/">ValuedNecklaces.Defs</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/dadcb347569c9120c4c18c455a4e9fd93c72d5b7">dadcb34</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

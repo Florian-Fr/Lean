@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.PersistenceModules.FreePresentations · TopComb</title>
+<meta name="description" content="Lean module TopComb.PersistenceModules.FreePresentations of TopComb. Free presentations and Betti numbers of persistence modules. A persistence module over a preorder P is a functor M : P ⥤ ModuleCat k.">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.PersistenceModules.FreePresentations/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.PersistenceModules.FreePresentations">
+<meta property="og:description" content="Lean module TopComb.PersistenceModules.FreePresentations of TopComb. Free presentations and Betti numbers of persistence modules. A persistence module over a preorder P is a functor M : P ⥤ ModuleCat k.">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.PersistenceModules.FreePresentations/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.PersistenceModules.FreePresentations">
+<meta name="twitter:description" content="Lean module TopComb.PersistenceModules.FreePresentations of TopComb. Free presentations and Betti numbers of persistence modules. A persistence module over a preorder P is a functor M : P ⥤ ModuleCat k.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">FreePresentations</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Free presentations and Betti numbers of persistence modules</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 1 paper · 0 books ↓</a></p><p>A persistence module over a preorder <code>P</code> is a functor <code>M : P ⥤ ModuleCat k</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.PersistenceModules.FreePresentations</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/PersistenceModules/FreePresentations.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 8 of the 14 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-291ca25a73d39d61">
+<h3><a href="#d-291ca25a73d39d61">TopComb.PersistenceModules.birthInclusion</a></h3>
+<p>The inclusion of the generators that are born at or before <code>v</code> in those that are born at or before <code>w</code>, for <code>v ≤ w</code>.</p><pre class="source" tabindex="0"><code>def birthInclusion {ι : Type} (b : ι → P) {v w : P} (h : v ≤ w) (i : {i // b i ≤ v}) :
+    {i // b i ≤ w} := ⟨i.1, i.2.trans h⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/PersistenceModules/FreePresentations.lean#L44">Source · L44 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/Audit/PersistenceBettiNumbers.lean#L25">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-546618205fa4bc91">
+<h3><a href="#d-546618205fa4bc91">TopComb.PersistenceModules.freeModule</a></h3>
+<p>The free persistence module with births <code>b : ι → P</code>. Its value at <code>v</code> is the vector space with basis the indices <code>i</code> with <code>b i ≤ v</code>, and the structure maps are the inclusions of bases.</p><pre class="source" tabindex="0"><code>def freeModule {ι : Type} (b : ι → P) : P ⥤ ModuleCat.{u} k where
+  obj v := ModuleCat.of k ({i // b i ≤ v} →₀ k)
+  map h := ModuleCat.ofHom (Finsupp.lmapDomain k k (birthInclusion b (leOfHom h)))
+  map_id v := by
+    ext : 1
+    exact Finsupp.lmapDomain_id k k
+  map_comp f g := by
+    ext : 1
+    exact Finsupp.lmapDomain_comp k k (birthInclusion b (leOfHom f)) (birthInclusion b (leOfHom g))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/PersistenceModules/FreePresentations.lean#L49">Source · L49 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/Audit/PersistenceBettiNumbers.lean#L46">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d4513541146b9348">
+<h3><a href="#d-d4513541146b9348">TopComb.PersistenceModules.freeModule_map_single</a></h3>
+<pre class="source" tabindex="0"><code>theorem freeModule_map_single {ι : Type} (b : ι → P) {v w : P} (h : v ⟶ w) (i : {i // b i ≤ v})
+    (a : k) : ((freeModule k b).map h).hom (Finsupp.single i a : {i // b i ≤ v} →₀ k) =
+      (Finsupp.single (birthInclusion b (leOfHom h) i) a : {i // b i ≤ w} →₀ k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/PersistenceModules/FreePresentations.lean#L61">Source · L61 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/Audit/PersistenceBettiNumbers.lean#L520">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c08305d90ca62e2b">
+<h3><a href="#d-c08305d90ca62e2b">TopComb.PersistenceModules.birthEquiv</a></h3>
+<p>The bijection of the generators in <code>freeModuleRestrictIso</code>.</p><pre class="source" tabindex="0"><code>def birthEquiv {ι ι&#39; : Type} {b : ι → P} {b&#39; : ι&#39; → Q} (f : Q →o P) (g : ι&#39; → ι)
+    (hg : Function.Injective g) (h : ∀ i q, b&#39; i ≤ q ↔ b (g i) ≤ f q)
+    (h&#39; : ∀ i q, b i ≤ f q → i ∈ Set.range g) (q : Q) : {i // b&#39; i ≤ q} ≃ {i // b i ≤ f q} :=
+  Equiv.ofBijective (fun i =&gt; ⟨g i.1, (h _ _).1 i.2⟩)
+    ⟨fun _ _ hij =&gt; Subtype.ext (hg (congrArg Subtype.val hij)), fun i =&gt; by
+      obtain ⟨j, hj⟩ := h&#39; i.1 q i.2
+      exact ⟨⟨j, (h _ _).2 (hj ▸ i.2)⟩, Subtype.ext hj⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/PersistenceModules/FreePresentations.lean#L67">Source · L67 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/Audit/PersistenceBettiNumbers.lean#L155">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0bab85305c9cf947">
+<h3><a href="#d-0bab85305c9cf947">TopComb.PersistenceModules.freeModuleRestrictIso</a></h3>
+<p>The restriction of a free module along a monotone map <code>f : Q → P</code> is free, if the indices of the summands that do not vanish on <code>Q</code> are given by an injective map <code>g : ι' → ι</code> and the restriction of the summand of <code>g i</code> has the birth <code>b' i</code>.</p><pre class="source" tabindex="0"><code>def freeModuleRestrictIso {ι ι&#39; : Type} {b : ι → P} {b&#39; : ι&#39; → Q} (f : Q →o P) (g : ι&#39; → ι)
+    (hg : Function.Injective g) (h : ∀ i q, b&#39; i ≤ q ↔ b (g i) ≤ f q)
+    (h&#39; : ∀ i q, b i ≤ f q → i ∈ Set.range g) :
+    freeModule k b&#39; ≅ f.monotone.functor ⋙ freeModule k b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/PersistenceModules/FreePresentations.lean#L78">Source · L78 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/Audit/PersistenceBettiNumbers.lean#L190">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-80f1d766efaca17b">
+<h3><a href="#d-80f1d766efaca17b">TopComb.PersistenceModules.FreePresentation</a></h3>
+<p>A presentation of a persistence module <code>M</code> by free modules: a map <code>d : F₁ → F₀</code> of free modules, with generators indexed by <code>ι₁</code> and <code>ι₀</code>, and a surjective map <code>F₀ → M</code> whose kernel is the range of <code>d</code>, so that <code>M</code> is the cokernel of <code>d</code>.</p><pre class="source" tabindex="0"><code>structure FreePresentation (M : P ⥤ ModuleCat.{u} k) (ι₁ ι₀ : Type) where
+   
+  births₁ : ι₁ → P
+   
+  births₀ : ι₀ → P
+   
+  d : freeModule k births₁ ⟶ freeModule k births₀
+   
+  π : freeModule k births₀ ⟶ M
+  surjective (v : P) : Function.Surjective (π.app v).hom
+  exact (v : P) : Function.Exact (d.app v).hom (π.app v).hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/PersistenceModules/FreePresentations.lean#L101">Source · L101 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/Audit/PersistenceBettiNumbers.lean#L82">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-45b4b29991383553">
+<h3><a href="#d-45b4b29991383553">TopComb.PersistenceModules.FreePresentation.restrict</a></h3>
+<p>The restriction of a presentation along a monotone map.</p><pre class="source" tabindex="0"><code>def FreePresentation.restrict {ι₁ ι₀ ι₁&#39; ι₀&#39; : Type} (p : FreePresentation M ι₁ ι₀) (f : Q →o P)
+    {b₁ : ι₁&#39; → Q} {b₀ : ι₀&#39; → Q} (g₁ : ι₁&#39; → ι₁) (g₀ : ι₀&#39; → ι₀)
+    (hg₁ : Function.Injective g₁) (hg₀ : Function.Injective g₀)
+    (h₁ : ∀ i q, b₁ i ≤ q ↔ p.births₁ (g₁ i) ≤ f q) (h₀ : ∀ i q, b₀ i ≤ q ↔ p.births₀ (g₀ i) ≤ f q)
+    (h₁&#39; : ∀ i q, p.births₁ i ≤ f q → i ∈ Set.range g₁)
+    (h₀&#39; : ∀ i q, p.births₀ i ≤ f q → i ∈ Set.range g₀) :
+    FreePresentation (f.monotone.functor ⋙ M) ι₁&#39; ι₀&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/PersistenceModules/FreePresentations.lean#L116">Source · L116 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/Audit/PersistenceBettiNumbers.lean#L284">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-01d6fd7c8819e2e6">
+<h3><a href="#d-01d6fd7c8819e2e6">TopComb.PersistenceModules.FreePresentation.reindex</a></h3>
+<p>A presentation with the generators and the relations indexed by other types.</p><pre class="source" tabindex="0"><code>def FreePresentation.reindex {ι₁ ι₀ ι₁&#39; ι₀&#39; : Type} (p : FreePresentation M ι₁ ι₀) (e₁ : ι₁&#39; ≃ ι₁)
+    (e₀ : ι₀&#39; ≃ ι₀) : FreePresentation M ι₁&#39; ι₀&#39; :=
+  p.restrict OrderHom.id (b₁ := p.births₁ ∘ e₁) (b₀ := p.births₀ ∘ e₀) e₁ e₀ e₁.injective
+    e₀.injective (fun _ _ =&gt; Iff.rfl) (fun _ _ =&gt; Iff.rfl) (fun i _ _ =&gt; e₁.surjective i)
+    fun i _ _ =&gt; e₀.surjective i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/PersistenceModules/FreePresentations.lean#L146">Source · L146 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-178215af216bd61e">
+<h3><a href="#d-178215af216bd61e">TopComb.PersistenceModules.FreePresentation.ofIso</a></h3>
+<p>A presentation of an isomorphic module.</p><pre class="source" tabindex="0"><code>def FreePresentation.ofIso {ι₁ ι₀ : Type} (p : FreePresentation M ι₁ ι₀) (e : M ≅ N) :
+    FreePresentation N ι₁ ι₀ where
+  births₁ := p.births₁
+  births₀ := p.births₀
+  d := p.d
+  π := p.π ≫ e.hom
+  surjective v := ((e.app v).toLinearEquiv.surjective).comp (p.surjective v)
+  exact v y := by
+    rw [← p.exact v y]
+    exact (e.app v).toLinearEquiv.map_eq_zero_iff</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/PersistenceModules/FreePresentations.lean#L153">Source · L153 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-671107c229f3eb52">
+<h3><a href="#d-671107c229f3eb52">TopComb.PersistenceModules.FreePresentation.free</a></h3>
+<p>The presentation of a free module without relations.</p><pre class="source" tabindex="0"><code>def FreePresentation.free {ι : Type} (b : ι → P) :
+    FreePresentation (freeModule k b) Empty ι where
+  births₁ := Empty.elim
+  births₀ := b
+  d := { app := fun v =&gt; 0 }
+  π := 𝟙 _
+  surjective _ y := ⟨y, rfl⟩
+  exact v y := by
+    refine ⟨fun h =&gt; ⟨0, h.symm⟩, ?_⟩
+    rintro ⟨x, rfl⟩
+    rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/PersistenceModules/FreePresentations.lean#L165">Source · L165 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-448384f6478c29a4">
+<h3><a href="#d-448384f6478c29a4">TopComb.PersistenceModules.IsFinitelyPresented</a></h3>
+<p>A persistence module is finitely presented if it has a presentation with finitely many generators and finitely many relations.</p><pre class="source" tabindex="0"><code>def IsFinitelyPresented : Prop := ∃ m n : ℕ, Nonempty (FreePresentation M (Fin m) (Fin n))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/PersistenceModules/FreePresentations.lean#L180">Source · L180 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/Audit/PersistenceBettiNumbers.lean#L301">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e7de1d0544674b66">
+<h3><a href="#d-e7de1d0544674b66">TopComb.PersistenceModules.FreePresentation.isFinitelyPresented</a></h3>
+<pre class="source" tabindex="0"><code>theorem FreePresentation.isFinitelyPresented {ι₁ ι₀ : Type} [Finite ι₁] [Finite ι₀]
+    (p : FreePresentation M ι₁ ι₀) : IsFinitelyPresented M</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/PersistenceModules/FreePresentations.lean#L182">Source · L182 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 paper</summary>
+<p><a href="../../papers/2607.06524/">Rips filtration approximation</a></p></details></section>
+<section class="declaration" data-item id="d-fe9ac5b26e5315c4">
+<h3><a href="#d-fe9ac5b26e5315c4">TopComb.PersistenceModules.IsFinitelyPresented.of_iso</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsFinitelyPresented.of_iso (h : IsFinitelyPresented M) (e : M ≅ N) :
+    IsFinitelyPresented N</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/PersistenceModules/FreePresentations.lean#L186">Source · L186 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/Audit/PersistenceBettiNumbers.lean#L560">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-223308104dc5e118">
+<h3><a href="#d-223308104dc5e118">TopComb.PersistenceModules.betti₀</a></h3>
+<p>The zeroth Betti number of a persistence module: the least number of generators in a finite presentation.</p><pre class="source" tabindex="0"><code>def betti₀ : ℕ := sInf {n | ∃ m, Nonempty (FreePresentation M (Fin m) (Fin n))}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/PersistenceModules/FreePresentations.lean#L196">Source · L196 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/Audit/PersistenceBettiNumbers.lean#L318">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-068efa364733c2a9">
+<h3><a href="#d-068efa364733c2a9">TopComb.PersistenceModules.betti₁</a></h3>
+<p>The first Betti number of a persistence module: the least number of relations in a finite presentation.</p><pre class="source" tabindex="0"><code>def betti₁ : ℕ := sInf {m | ∃ n, Nonempty (FreePresentation M (Fin m) (Fin n))}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/PersistenceModules/FreePresentations.lean#L201">Source · L201 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/Audit/PersistenceBettiNumbers.lean#L335">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e24f330366a4b600">
+<h3><a href="#d-e24f330366a4b600">TopComb.PersistenceModules.IsFinitelyPresented.exists_betti₀</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsFinitelyPresented.exists_betti₀ (h : IsFinitelyPresented M) :
+    ∃ m, Nonempty (FreePresentation M (Fin m) (Fin (betti₀ M)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/PersistenceModules/FreePresentations.lean#L203">Source · L203 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/Audit/PersistenceBettiNumbers.lean#L579">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 paper</summary>
+<p><a href="../../papers/2607.06524/">Rips filtration approximation</a></p></details></section>
+<section class="declaration" data-item id="d-a10c69f5002b2862">
+<h3><a href="#d-a10c69f5002b2862">TopComb.PersistenceModules.IsFinitelyPresented.exists_betti₁</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsFinitelyPresented.exists_betti₁ (h : IsFinitelyPresented M) :
+    ∃ n, Nonempty (FreePresentation M (Fin (betti₁ M)) (Fin n))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/PersistenceModules/FreePresentations.lean#L208">Source · L208 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/Audit/PersistenceBettiNumbers.lean#L598">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 paper</summary>
+<p><a href="../../papers/2607.06524/">Rips filtration approximation</a></p></details></section>
+<section class="declaration" data-item id="d-b4f6bdbd75b5fcb4">
+<h3><a href="#d-b4f6bdbd75b5fcb4">TopComb.PersistenceModules.FreePresentation.betti₀_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem FreePresentation.betti₀_le {ι₁ ι₀ : Type} [Finite ι₁] [Finite ι₀]
+    (p : FreePresentation M ι₁ ι₀) : betti₀ M ≤ Nat.card ι₀</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/PersistenceModules/FreePresentations.lean#L213">Source · L213 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/Audit/PersistenceBettiNumbers.lean#L615">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 paper</summary>
+<p><a href="../../papers/2607.06524/">Rips filtration approximation</a></p></details></section>
+<section class="declaration" data-item id="d-dd67337afc07d922">
+<h3><a href="#d-dd67337afc07d922">TopComb.PersistenceModules.FreePresentation.betti₁_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem FreePresentation.betti₁_le {ι₁ ι₀ : Type} [Finite ι₁] [Finite ι₀]
+    (p : FreePresentation M ι₁ ι₀) : betti₁ M ≤ Nat.card ι₁</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/PersistenceModules/FreePresentations.lean#L217">Source · L217 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/Audit/PersistenceBettiNumbers.lean#L632">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 paper</summary>
+<p><a href="../../papers/2607.06524/">Rips filtration approximation</a></p></details></section>
+<section class="declaration" data-item id="d-ab32093e5883b26d">
+<h3><a href="#d-ab32093e5883b26d">TopComb.PersistenceModules.FreePresentation.IsMinimal</a></h3>
+<p>A finite presentation is minimal if the numbers of its generators and of its relations are as small as possible.</p><pre class="source" tabindex="0"><code>def FreePresentation.IsMinimal {m n : ℕ} (_ : FreePresentation M (Fin m) (Fin n)) : Prop :=
+  ∀ m&#39; n&#39; : ℕ, Nonempty (FreePresentation M (Fin m&#39;) (Fin n&#39;)) → m ≤ m&#39; ∧ n ≤ n&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/PersistenceModules/FreePresentations.lean#L223">Source · L223 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/Audit/PersistenceBettiNumbers.lean#L355">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-68af876a043ff498">
+<h3><a href="#d-68af876a043ff498">TopComb.PersistenceModules.FreePresentation.IsMinimal.betti₀_eq</a></h3>
+<p>The zeroth Betti number is the number of generators of a minimal presentation.</p><pre class="source" tabindex="0"><code>theorem FreePresentation.IsMinimal.betti₀_eq {m n : ℕ} {p : FreePresentation M (Fin m) (Fin n)}
+    (h : p.IsMinimal) : betti₀ M = n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/PersistenceModules/FreePresentations.lean#L227">Source · L227 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/Audit/PersistenceBettiNumbers.lean#L651">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f95a38c34a8a7dd4">
+<h3><a href="#d-f95a38c34a8a7dd4">TopComb.PersistenceModules.FreePresentation.IsMinimal.betti₁_eq</a></h3>
+<p>The first Betti number is the number of relations of a minimal presentation.</p><pre class="source" tabindex="0"><code>theorem FreePresentation.IsMinimal.betti₁_eq {m n : ℕ} {p : FreePresentation M (Fin m) (Fin n)}
+    (h : p.IsMinimal) : betti₁ M = m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/PersistenceModules/FreePresentations.lean#L234">Source · L234 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/Audit/PersistenceBettiNumbers.lean#L670">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-08e1dcf6b35d4e80">
+<h3><a href="#d-08e1dcf6b35d4e80">TopComb.PersistenceModules.betti₀_eq_of_iso</a></h3>
+<pre class="source" tabindex="0"><code>theorem betti₀_eq_of_iso (e : M ≅ N) : betti₀ M = betti₀ N</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/PersistenceModules/FreePresentations.lean#L240">Source · L240 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/Audit/PersistenceBettiNumbers.lean#L686">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4f2bbe8d3df8106d">
+<h3><a href="#d-4f2bbe8d3df8106d">TopComb.PersistenceModules.betti₁_eq_of_iso</a></h3>
+<pre class="source" tabindex="0"><code>theorem betti₁_eq_of_iso (e : M ≅ N) : betti₁ M = betti₁ N</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/PersistenceModules/FreePresentations.lean#L244">Source · L244 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/Audit/PersistenceBettiNumbers.lean#L702">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-64494020a915697d">
+<h3><a href="#d-64494020a915697d">TopComb.PersistenceModules.IsFinitelyPresented.finite</a></h3>
+<p>The values of a finitely presented module are finite-dimensional.</p><pre class="source" tabindex="0"><code>theorem IsFinitelyPresented.finite (h : IsFinitelyPresented M) (v : P) :
+    Module.Finite k (M.obj v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/PersistenceModules/FreePresentations.lean#L249">Source · L249 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 paper</summary>
+<p><a href="../../papers/2607.06524/">Rips filtration approximation</a></p></details></section>
+<section class="declaration" data-item id="d-13d0b028313016a6">
+<h3><a href="#d-13d0b028313016a6">TopComb.PersistenceModules.finrank_le_betti₀</a></h3>
+<p>The dimension of a finitely presented module at every index is at most its zeroth Betti number.</p><pre class="source" tabindex="0"><code>theorem finrank_le_betti₀ (h : IsFinitelyPresented M) (v : P) :
+    Module.finrank k (M.obj v) ≤ betti₀ M</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/PersistenceModules/FreePresentations.lean#L258">Source · L258 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/Audit/PersistenceBettiNumbers.lean#L719">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 paper</summary>
+<p><a href="../../papers/2607.06524/">Rips filtration approximation</a></p></details></section>
+<section class="declaration" data-item id="d-6571574d8737a608">
+<h3><a href="#d-6571574d8737a608">TopComb.PersistenceModules.betti₀_eq_zero_of_subsingleton</a></h3>
+<p>The Betti numbers of a zero module vanish.</p><pre class="source" tabindex="0"><code>theorem betti₀_eq_zero_of_subsingleton (h : ∀ v, Subsingleton (M.obj v)) : betti₀ M = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/TopComb/PersistenceModules/FreePresentations.lean#L271">Source · L271 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/lib/Audit/PersistenceBettiNumbers.lean#L735">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 paper</summary>
+<p><a href="../../papers/2607.06524/">Rips filtration approximation</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Papers (1)</h3>
+<a href="../../papers/2607.06524/">Lower Bounds for Approximating the Vietoris–Rips Filtration</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (6)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Algebra.Category.ModuleCat.Basic</span><span class="ref muted">Mathlib.Algebra.Exact.Basic</span><span class="ref muted">Mathlib.LinearAlgebra.Finsupp.LSum</span><span class="ref muted">Mathlib.LinearAlgebra.Dimension.Constructions</span><span class="ref muted">Mathlib.LinearAlgebra.Dimension.StrongRankCondition</span><span class="ref muted">Mathlib.Order.Category.Preord</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Simplicial.FiltrationChains/">TopComb.Simplicial.FiltrationChains</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/dadcb347569c9120c4c18c455a4e9fd93c72d5b7">dadcb34</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/dadcb347569c9120c4c18c455a4e9fd93c72d5b7/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>
