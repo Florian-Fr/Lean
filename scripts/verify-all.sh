@@ -46,9 +46,21 @@ verify() {
 }
 verify "$root/lib"
 shopt -s nullglob
-for p in "$root"/papers/*/ "$root"/books/*/ "$root"/new-results/*/ "$root"/examples/*/; do
-  verify "${p%/}"
-done
+if [[ -n "${PACKAGE_VERIFIER:-}" ]]; then
+  package_dirs=()
+  for p in "$root"/papers/*/ "$root"/books/*/ "$root"/new-results/*/ "$root"/examples/*/; do
+    package_dirs+=("${p%/}")
+  done
+  if [[ -z "${KEEP_GOING:-}" ]]; then
+    "$PACKAGE_VERIFIER" "${package_dirs[@]}"
+  elif ! "$PACKAGE_VERIFIER" "${package_dirs[@]}"; then
+    failed+=(packages)
+  fi
+else
+  for p in "$root"/papers/*/ "$root"/books/*/ "$root"/new-results/*/ "$root"/examples/*/; do
+    verify "${p%/}"
+  done
+fi
 if [[ ${#failed[@]} -gt 0 ]]; then
   echo "Failed verifications: ${failed[*]}"
   exit 1

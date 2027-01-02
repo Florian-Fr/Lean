@@ -1,0 +1,9 @@
+module
+
+public import SmallCoverColoring.Truncations
+public import SmallCoverColoring.Resolutions
+public import SmallCoverColoring.MainTheorem
+public import SmallCoverColoring.PairwiseIntersecting
+public import SmallCoverColoring.FiniteFields
+public import SmallCoverColoring.IntegralCase
+public import SmallCoverColoring.OrientedCase

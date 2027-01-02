@@ -8,11 +8,11 @@ Every result is proved without `sorry` and depends only on the axioms `propext`,
 `Classical.choice` and `Quot.sound`: each package has an audit that prints its main statements
 and checks their axioms, and its `scripts/verify.sh` replays every module through Lean's kernel.
 
-**Website: [florian-fr.github.io/Lean](https://florian-fr.github.io/Lean/)**, with a search by
+**Website: [TopComb.org](https://topcomb.org/)**, with a search by
 subject and by name, the statement of each result next to its Lean form, and the differences from
-the printed statements. [Get started](https://florian-fr.github.io/Lean/get-started/) explains how to
+the printed statements. [Get started](https://topcomb.org/get-started/) explains how to
 use the library in a project of your own. How to cite a result:
-[website](https://florian-fr.github.io/Lean/about/#cite), [`CITATION.cff`](CITATION.cff).
+[website](https://topcomb.org/about/#cite), [`CITATION.cff`](CITATION.cff).
 
 ## Papers
 
@@ -75,6 +75,18 @@ Lean declarations and explains where the formal statements differ from the print
 | [`papers/2609.10402`](papers/2609.10402/) | Frick et al., *A Topological Figiel–Lindenstrauss–Milman Theorem and its Applications*, [arXiv:2609.10402](https://arxiv.org/abs/2609.10402) | `topologicalFLM` | `lib/` |
 | [`papers/2609.26723`](papers/2609.26723/) | Frick, *Counterexamples to the Ramos conjecture for two hyperplanes*, [arXiv:2609.26723](https://arxiv.org/abs/2609.26723) | `ramosCounterexamples` | `lib/` |
 | [`papers/2612.02152`](papers/2612.02152/) | Blagojević, Frick, Sadovek, *The admissible-prescribable conjecture*, [arXiv:2612.02152](https://arxiv.org/abs/2612.02152) | `admissiblePrescribable` | `lib/` |
+| [`papers/2607.06524`](papers/2607.06524/) | McCabe, *Lower Bounds for Approximating the Vietoris–Rips Filtration*, [arXiv:2607.06524](https://arxiv.org/abs/2607.06524) | `ripsApproximation` | `lib/` |
+| [`papers/2607.20717`](papers/2607.20717/) | Gómez, *Shellability of relative squeezed balls and spheres*, [arXiv:2607.20717](https://arxiv.org/abs/2607.20717) | `squeezedShellings` | `lib/` |
+| [`papers/2609.19938`](papers/2609.19938/) | Lauff, *The face lattice of any simplicial polytope is Hamiltonian*, [arXiv:2609.19938](https://arxiv.org/abs/2609.19938) | `hamiltonFaceLattices` | `lib/` |
+| [`papers/2609.36242`](papers/2609.36242/) | Rao, *Dimensional colorful Helly theorems and topological variants*, [arXiv:2609.36242](https://arxiv.org/abs/2609.36242) | `dimensionalHelly` | `lib/` |
+| [`papers/2609.38628`](papers/2609.38628/) | Anholcer et al., *A rainbow partition theorem for trees and connected maximin share allocations of chores*, [arXiv:2609.38628](https://arxiv.org/abs/2609.38628) | `rainbowTrees` | `lib/` |
+| [`papers/2610.41125`](papers/2610.41125/) | Wang, Xue, *Bounds for lattice points in terms of volume and successive minima*, [arXiv:2610.41125](https://arxiv.org/abs/2610.41125) | `latticePointBounds` | `lib/` |
+| [`papers/2611.17183`](papers/2611.17183/) | Chandran, Sahoo, *New bounds on the boxicity of Kneser graphs*, [arXiv:2611.17183](https://arxiv.org/abs/2611.17183) | `kneserBoxicity` | `lib/` |
+| [`papers/2611.20240`](papers/2611.20240/) | Krachun, *A Proof of Stein's Equidissection Conjecture*, [arXiv:2611.20240](https://arxiv.org/abs/2611.20240) | `steinEquidissection` | `lib/` |
+| [`papers/2611.20820`](papers/2611.20820/) | Selvaraja, *Collapsibility of Vietoris–Rips complexes of hypercube graphs in codimension two*, [arXiv:2611.20820](https://arxiv.org/abs/2611.20820) | `hypercubeRips` | `lib/` |
+| [`papers/2611.31219`](papers/2611.31219/) | Baralić, Škrekovski, *Upper bound 2ⁿ − 1 for chromatic number of orbit polytope of a small cover is attained for every n ≥ 4*, [arXiv:2611.31219](https://arxiv.org/abs/2611.31219) | `smallCoverColoring` | `lib/` |
+| [`papers/2612.09956`](papers/2612.09956/) | Alon, Grabarz, Grytczuk, Więcławska, *Fair splitting of necklaces with valued beads*, [arXiv:2612.09956](https://arxiv.org/abs/2612.09956) | `valuedNecklaces` | `lib/` |
+| [`papers/2612.31138`](papers/2612.31138/) | Mighdoll, Soberón, *Partitions of mass assignments with hypercubes*, [arXiv:2612.31138](https://arxiv.org/abs/2612.31138) | `hypercubeHalving` | `lib/` |
 
 ## Books
 
@@ -114,6 +126,8 @@ they continue, and lists what is not formalized.
 | [`new-results/topological-hedetniemi`](new-results/topological-hedetniemi/) | Counterexamples to the topological Hedetniemi conjecture | `topologicalHedetniemi` | `lib/` |
 | [`new-results/evasiveness-four-fifths`](new-results/evasiveness-four-fifths/) | A four-fifths lower bound for the query complexity of monotone graph properties | `evasivenessFourFifths` | `lib/` |
 | [`new-results/random-simple-connectivity`](new-results/random-simple-connectivity/) | Sharp thresholds for simple connectivity of random complexes | `randomThresholds` | `lib/` |
+| [`new-results/spherical-rips`](new-results/spherical-rips/) | Vietoris–Rips complexes of spheres beyond the simplex scale | `sphericalRips` | `lib/` |
+| [`new-results/hanani-tutte-genus-three`](new-results/hanani-tutte-genus-three/) | A counterexample to the strong Hanani–Tutte theorem in orientable genus three | `hananiTutteGenusThree` | `lib/` |
 
 ## The library
 
@@ -122,7 +136,7 @@ everything that is not specific to one package, such as equivariant topology and
 theory, PL topology and PL manifolds, obstruction theory, convex geometry, simplicial complexes, the
 Z/2-index, singular and mod-2 cohomology, and Skopenkov's theorem on the removal of `r`-fold
 intersections. This release contains the part of the library that the papers, books and new results
-above and the catalogue use, and further modules: 14,605 modules, about 4,144,000 lines, plus 201
+above and the catalogue use, and further modules: 14,742 modules, about 4,175,000 lines, plus 201
 modules vendored from the PaperLib library of
 [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers)
 (`lib/Vendor/PaperLib`), 291 modules vendored from

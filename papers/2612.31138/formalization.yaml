@@ -1,0 +1,138 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Partitions of mass assignments with hypercubes in Lean
+  description: Lean 4 formalization of the theorem that d + 1 mass assignments on the k-dimensional
+    subspaces of R^d are halved by a hypercube of a subspace that contains a prescribed
+    (k-1)-dimensional subspace, from arXiv:2612.31138.
+  authors:
+  - AI coding agents under the direction of Florian Frick
+  responsible_maintainers:
+  - Florian Frick
+  license: Apache-2.0
+sources:
+- title: Partitions of mass assignments with hypercubes
+  authors:
+  - E. Mighdoll
+  - P. Soberón
+  id: arXiv:2612.31138
+  type: article
+  location: Theorem 1, Theorem 2, Definition 1, Lemma 1, and the remark on balls in the last section
+  relationship: formalizes
+related_formalizations:
+- id: ../../lib
+  relationship: builds-on
+  note: Required by path. TopComb.Products supplies the theorem of Chan, Chen, Frick and Hull on
+    Stiefel manifolds and its version with linear conditions on the frame; TopComb.MassPartition
+    supplies masses with null hyperplanes, the continuity of masses for the weak topology and the
+    theorem on common levels.
+- id: https://github.com/leanprover-community/mathlib4
+  relationship: builds-on
+- id: https://github.com/TauCetiProject/TauCeti
+  relationship: builds-on
+classification:
+  arxiv:
+  - math.CO
+  - math.MG
+status:
+  scope: All numbered results, that is Theorem 1, Theorem 2 (cited in the paper, proved in the
+    library), Definition 1 and Lemma 1 (with invariance under the other signs and a shifted index),
+    and the version of Theorem 1 for balls. The theorems quoted in the introduction are not
+    formalized, apart from the case of balls.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: HypercubeHalving.theorem_1
+    file: HypercubeHalving/Main.lean
+    sorry_count: 0
+  - declaration: HypercubeHalving.theorem_1_halfspace
+    file: HypercubeHalving/Main.lean
+    sorry_count: 0
+  - declaration: HypercubeHalving.theorem_2
+    file: HypercubeHalving/NorthFacing.lean
+    sorry_count: 0
+  - declaration: HypercubeHalving.lemma_1
+    file: HypercubeHalving/NorthFacing.lean
+    sorry_count: 0
+  - declaration: HypercubeHalving.lemma_1_succ
+    file: HypercubeHalving/NorthFacing.lean
+    sorry_count: 0
+  - declaration: HypercubeHalving.lemma_1_invariance_needed
+    file: HypercubeHalving/Examples.lean
+    sorry_count: 0
+  - declaration: HypercubeHalving.lemma_1_index_sharp
+    file: HypercubeHalving/Examples.lean
+    sorry_count: 0
+  - declaration: HypercubeHalving.apply_rotate_of_inv
+    file: HypercubeHalving/Equivariance.lean
+    sorry_count: 0
+  - declaration: HypercubeHalving.remark_balls
+    file: HypercubeHalving/Balls.lean
+    sorry_count: 0
+automation:
+  methods:
+  - method: agent
+    framework: Claude Code
+    tool_setup: Lean 4 and Lake with the Mathlib and TauCeti caches; scripts/verify.sh runs the
+      build, an axiom audit and a kernel replay.
+  notes: The Lean code was written by AI coding agents under the direction of Florian Frick.
+fidelity:
+  divergences: >-
+    A mass is a finite Borel measure for which all affine hyperplanes are null sets, which includes
+    the absolutely continuous measures; in remark_balls the measures are absolutely continuous. The
+    equivariance of a mass assignment is mu(v.U)(A) = mu(v)(U A) for the right action v.U; the
+    printed form with the inverse of U implies it (apply_rotate_of_inv). The mass of a subspace L is
+    a measure on R^d, independent of the orthonormal basis (MassAssignment.onSubspace_range).
+    theorem_1_halfspace is sharper than Theorem 1, as it gives a hypercube with edges of positive
+    length or a closed half-space. The formal proof determines the size of the cube by a perturbed
+    equation followed by a limit, in place of the midpoint of the interval of halving sizes. In
+    Theorem 2 the group is (Z/2)^k, for the printed (Z/2)^{d+1}. Lemma 1 has the additional
+    hypothesis that f is invariant under the signs of v_1, ..., v_d, and the conclusion q_i in span
+    {p_d, p_0, ..., p_{i+1}} in place of span {p_d, p_0, ..., p_i}; lemma_1_invariance_needed (d >=
+    1) and lemma_1_index_sharp (d >= 2) show that the printed statement does not hold without these
+    changes. lemma_1_succ gives the printed conclusion for q_1, ..., q_d, so only q_0 is concerned.
+    Theorem 1 is not affected. remark_balls concludes with a closed ball of positive radius or a
+    closed half-space, where the introduction quotes the result with spheres. The general claim of
+    Section 4 for symmetric sets is covered by exists_halving_gauge for sublevel sets of gauges,
+    under its hypotheses on continuity and null level sets.
+review:
+  status: agent-reviewed
+  notes: The statements were compared against arXiv v1. Audit.lean checks the statements and the
+    transitive axioms of the indexed results; scripts/verify.sh replays the modules through Lean's
+    kernel.
+alignment:
+  namespace: HypercubeHalving
+  statements:
+  - source: Theorem 1
+    lean: theorem_1, theorem_1_halfspace
+    module: HypercubeHalving/Main.lean
+    status: proved
+    note: theorem_1_halfspace gives a hypercube with edges of positive length or a closed
+      half-space.
+  - source: Theorem 2 (Chan, Chen, Frick, Hull)
+    lean: theorem_2
+    module: HypercubeHalving/NorthFacing.lean
+    status: proved
+    note: Cited in the paper; proved in the library (TopComb.Products.exists_zero_stiefel_le).
+  - source: Definition 1
+    lean: north, northFacing
+    module: HypercubeHalving/NorthFacing.lean
+    status: proved
+  - source: Lemma 1
+    lean: lemma_1, lemma_1_succ, lemma_1_invariance_needed, lemma_1_index_sharp
+    module: HypercubeHalving/NorthFacing.lean, HypercubeHalving/Examples.lean
+    status: proved
+    note: With invariance under the signs of v_1, ..., v_d and the index i + 1; two examples show
+      that the statement does not hold without these changes. lemma_1_succ has the printed index for
+      i >= 1.
+  - source: Section 4, balls
+    lean: remark_balls, exists_halving_gauge
+    module: HypercubeHalving/Balls.lean, HypercubeHalving/Gauges.lean
+    status: proved
+    note: The conclusion is a closed ball of positive radius or a closed half-space, and the masses
+      are absolutely continuous. exists_halving_gauge covers the general claim of Section 4 for
+      sublevel sets of gauges, under its hypotheses on continuity and null level sets.

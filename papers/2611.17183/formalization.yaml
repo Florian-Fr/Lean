@@ -1,0 +1,146 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Lower bounds for the boxicity of Kneser graphs in Lean
+  description: Lean 4 formalization of the lower bound n - 2k for the boxicity of the Kneser graph
+    K(n,k) and of the value n - 2k of its intersection dimension with respect to C4-free graphs,
+    from arXiv:2611.17183.
+  authors:
+  - AI coding agents under the direction of Florian Frick
+  responsible_maintainers:
+  - Florian Frick
+  license: Apache-2.0
+sources:
+- title: New bounds on the boxicity of Kneser graphs
+  authors:
+  - L. S. Chandran
+  - S. K. Sahoo
+  id: arXiv:2611.17183
+  type: article
+  location: Theorem 1.2, Corollary 1.3, Definitions 1.1 and 2.1, Observation 2.2 and Section 3
+  relationship: formalizes
+related_formalizations:
+- id: ../../lib
+  relationship: builds-on
+  note: Required by path. TopComb.Boxicity supplies boxicity, interval graphs, intersection
+    dimension and covering number; TopComb/Kneser/GeneralPositionCover.lean supplies Greene's proof
+    of Kneser's conjecture, and TopComb/BorsukUlamOpenClosedCovers.lean his theorem on covers of a
+    sphere.
+- id: https://github.com/google-deepmind/formal-papers
+  relationship: builds-on
+  note: The definition of the Kneser graph is vendored verbatim in the library.
+- id: https://github.com/leanprover-community/mathlib4
+  relationship: builds-on
+- id: https://github.com/TauCetiProject/TauCeti
+  relationship: builds-on
+classification:
+  arxiv:
+  - math.CO
+status:
+  scope: Theorem 1.2, Corollary 1.3, Definitions 1.1 and 2.1, Observation 2.2 and Section 3 (Lemmas
+    3.1, 3.3 and 3.4, and Theorem 3.2 of Greene). Theorems 1.4 and 1.5 (upper bounds) with
+    Lemma 4.1, Definition 2.3 and Observations 2.4 and 2.5 are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: KneserBoxicity.theorem_1_2
+    file: KneserBoxicity/Main.lean
+    sorry_count: 0
+  - declaration: KneserBoxicity.theorem_1_2_of_subset
+    file: KneserBoxicity/Main.lean
+    sorry_count: 0
+  - declaration: KneserBoxicity.corollary_1_3
+    file: KneserBoxicity/Main.lean
+    sorry_count: 0
+  - declaration: KneserBoxicity.corollary_1_3_of_isBoxRepresentation
+    file: KneserBoxicity/Main.lean
+    sorry_count: 0
+  - declaration: KneserBoxicity.lemma_3_1
+    file: KneserBoxicity/UpperBound.lean
+    sorry_count: 0
+  - declaration: KneserBoxicity.lemma_3_4
+    file: KneserBoxicity/LowerBound.lean
+    sorry_count: 0
+  - declaration: KneserBoxicity.theorem_3_2
+    file: KneserBoxicity/Preliminaries.lean
+    sorry_count: 0
+  - declaration: KneserBoxicity.lemma_3_3
+    file: KneserBoxicity/Preliminaries.lean
+    sorry_count: 0
+  - declaration: KneserBoxicity.boxicity_eq
+    file: KneserBoxicity/Preliminaries.lean
+    sorry_count: 0
+  - declaration: KneserBoxicity.coveringNumber_eq
+    file: KneserBoxicity/Preliminaries.lean
+    sorry_count: 0
+  - declaration: KneserBoxicity.observation_2_2
+    file: KneserBoxicity/Preliminaries.lean
+    sorry_count: 0
+automation:
+  methods:
+  - method: agent
+    framework: Claude Code
+    tool_setup: Lean 4 and Lake with the Mathlib and TauCeti caches; scripts/verify.sh runs the
+      build, an axiom audit and a kernel replay.
+  notes: The Lean code was written by AI coding agents under the direction of Florian Frick.
+fidelity:
+  divergences: >-
+    Boxicity, intersection dimension and covering number are infima in the natural numbers; the
+    library proves that the sets are not empty for finite vertex sets, so the infima are minima.
+    Complete graphs have the value 0 by the empty intersection and by boxes in R^0. A class of
+    graphs is the set of its graphs on a given vertex set, and the conditions on the class are
+    hypotheses of the statements that need them. corollary_1_3_of_isBoxRepresentation restates
+    Corollary 1.3 for box representations. Lemma 3.4 is derived from the theorem of Lovász for
+    K(n,k+1) in the form of Greene, which the library proves from Theorem 3.2 and Lemma 3.3, in
+    place of a direct application of Theorem 3.2.
+review:
+  status: agent-reviewed
+  notes: The statements were compared against arXiv v1. Audit.lean checks the statements and the
+    transitive axioms of the indexed results; scripts/verify.sh replays the modules through Lean's
+    kernel.
+alignment:
+  namespace: KneserBoxicity
+  statements:
+  - source: Definitions 1.1 and 2.1
+    lean: TopComb.Boxicity.intersectionDim, TopComb.Boxicity.coveringNumber
+    module: ../../lib/TopComb/Boxicity/IntersectionDimension.lean
+    status: proved
+    note: Infima in the natural numbers; the minimum exists by exists_eq_iInf.
+  - source: Theorem 1.2
+    lean: theorem_1_2, theorem_1_2_of_subset
+    module: KneserBoxicity/Main.lean
+    status: proved
+  - source: Corollary 1.3
+    lean: corollary_1_3, corollary_1_3_of_isBoxRepresentation
+    module: KneserBoxicity/Main.lean
+    status: proved
+  - source: Section 2, box = dim_INT and cov_A(G) = dim_co-A of the complement
+    lean: boxicity_eq, coveringNumber_eq
+    module: KneserBoxicity/Preliminaries.lean
+    status: proved
+  - source: Observation 2.2
+    lean: observation_2_2
+    module: KneserBoxicity/Preliminaries.lean
+    status: proved
+  - source: Lemma 3.1
+    lean: lemma_3_1
+    module: KneserBoxicity/UpperBound.lean
+    status: proved
+  - source: Theorem 3.2 (Greene)
+    lean: theorem_3_2
+    module: KneserBoxicity/Preliminaries.lean
+    status: proved
+    note: Cited in the paper; proved in the library.
+  - source: Lemma 3.3
+    lean: lemma_3_3
+    module: KneserBoxicity/Preliminaries.lean
+    status: proved
+  - source: Lemma 3.4
+    lean: lemma_3_4
+    module: KneserBoxicity/LowerBound.lean
+    status: proved
+    note: Proved from the theorem of Lovász on K(n,k+1) in Greene's form.

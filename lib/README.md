@@ -13,7 +13,7 @@ this library.
 * Lake package `topcomb` (this directory), library `TopComb`, namespace `TopComb`;
 * Lean `v4.36.0`, Mathlib `fc4f59e5`, [TauCeti](https://github.com/TauCetiProject/TauCeti)
   `d91980bd` (the revisions used by `google-deepmind/formal-papers`);
-* 14,605 modules, about 4,144,000 lines, plus 201 vendored PaperLib modules;
+* 14,742 modules, about 4,175,000 lines, plus 201 vendored PaperLib modules;
 * one vendored TopCombDG module (from DifferentialGeometry) for equivariant triangulations;
 * 799 vendored DifferentialGeometry modules: the topological Poincaré theorem in dimension at least
   5, Brown's theorem on bicollared spheres and the smooth h-cobordism theorem, with a form for
@@ -673,6 +673,7 @@ Over `𝔽₂` that product is a Vandermonde determinant, with coefficient one a
 | `∏_{i<j} (uᵢ + uⱼ) ∉ ⟨uᵢ^{i+1}⟩` (arXiv:1902.00935, Lemma 3.2, ideal form, dimensions in reverse order) | `Products.pairProd_not_mem_span`, `Products.coeff_pairProd` | `Index/Products/Stiefel.lean` |
 | Maps `V_k(ℝ^n) → ⨁ⱼ V_{χ j}` have a zero if `(∏ⱼ ∑_{i ∈ χ j} uᵢ) ∏_{i<j} (uᵢ + uⱼ) ∉ ⟨uᵢⁿ⟩` (arXiv:1902.00935, Theorem 3.3, ideal form) | `Products.exists_zero_stiefel_of_not_mem_span` | `Index/Products/Stiefel.lean` |
 | Maps `V_k(ℝ^n) → ℝ^{n-1} ⊕ ⋯ ⊕ ℝ^{n-k}`, generator `j` acting on the `j`-th summand, have a zero (arXiv:1902.00935, Theorem 1.1); fewer coordinates | `Products.exists_zero_stiefel`, `Products.exists_zero_stiefel_le` | `Index/Products/Stiefel.lean` |
+| The same with the coordinates in any order; maps on a closed set of frames with linear conditions on all vectors but one | `Products.exists_zero_stiefel_perm`, `Products.exists_zero_stiefel_orthogonal` | `Index/Products/StiefelConstrained.lean` |
 | Maps `V_k(ℝ^n) → (V_{ε₀} ⊕ ⋯ ⊕ V_{ε_{k-1}})^{⊕(n-k)}` have a zero (Fadell–Husseini; arXiv:1902.00935, Theorem 3.1) | `Products.exists_zero_stiefel_fadellHusseini` | `Index/Products/Stiefel.lean` |
 
 `Audit/Products.lean` guards these results.
@@ -1413,6 +1414,17 @@ checks their main results, `Audit/PolytopeSphere.lean` those of `Sphere.lean` an
   (`IsSimpleLoop.isUnit_winding_of_mem_filledHull`, `winding_eq_zero_of_notMem_filledHull`,
   `winding_odd_iff`). Used by `papers/2005.05251` (Corollary 1.2); `Audit/PlanarWinding.lean`
   guards these results.
+* Dissections of polygons into triangles of equal area. `Planar/CrossingIndex.lean`,
+  `Planar/SimplePolygonIndex.lean`, `Planar/TriangleIndex.lean`, `Planar/TrianglePositions.lean`: the
+  signed crossing index of a closed polygon, `±1` inside a simple polygon and `0` outside.
+  `Planar/TriangleDissections.lean`, `Planar/CrossingSums.lean`: dissections, and the sums of parallel
+  sides. `Planar/BalancedPolygons.lean`: balanced polygons (`IsBalanced`).
+  `Planar/EqualAreaDissections.lean`, `Planar/PolyominoDissections.lean`: balanced polygons (Stein's
+  conjecture, D. Krachun), polyominoes (S. Stein, I. Praton) and the square (P. Monsky) have no
+  dissection into an odd number of triangles of equal area. `Algebra/LineAdditiveFunctions.lean`,
+  `Algebra/ResidueCharacteristic.lean`: functions on the plane over a discrete valuation ring that are
+  additive on lines, and discrete valuation rings in `ℝ` with a given residue characteristic. Audit:
+  `Audit/EqualAreaDissections.lean`.
 * `Planar/Drawing.lean`, `Planar/DrawingExamples.lean`: drawings of multigraphs with continuous arcs as edges
   (`GraphDrawing`), their regions, restriction to subgraphs; drawings with straight edges, `K₄`, the infinite
   star, a loop, and trees.
@@ -1625,6 +1637,13 @@ carry no book numbers.
 * `Kneser/GeneralPositionCover.lean`: Kneser's conjecture with the proof of J. E. Greene (2002), by
   points in general position (`exists_disjoint_eq_of_generalPosition`,
   `chromaticNumber_kneserGraph_of_generalPosition`).
+* `Boxicity/IntersectionDimension.lean`: the intersection dimension and the covering number of a
+  graph for a class of graphs (`intersectionDim`, `coveringNumber`), with the relation by complements
+  and monotonicity in the class and for induced subgraphs.
+* `Boxicity/Interval.lean`: boxicity as the least dimension of a representation by boxes, equal to
+  the intersection dimension for interval graphs (`boxicity_eq_intersectionDim`); interval graphs
+  have no induced cycle of length four (`IsIntervalGraph.isC4Free`). Used by `papers/2611.17183`;
+  `Audit/Boxicity.lean` checks these results and their axioms.
 * `Kneser/{SignedPairLabels,TuckerLabelling,SignedSequences,CombinatorialProof}.lean`: Kneser's
   conjecture with the two proofs of J. Matoušek (2004), from Tucker's lemma
   (`not_colorable_kneserGraph_of_tucker`) and by a parity argument on signed sequences, without
@@ -4679,6 +4698,14 @@ checks both statements.
 * `Necklace/Checkerboard.lean`: checkerboard bisections of the colored `d`-cube with `k` cuts for
   odd `d`, the sharpness, and the absence of a bound for even `d` (N. Alon and D. B. West, 1986).
 * `Necklace/ProportionalCuts.lean`: two cuts capture a given fraction of each of two colors.
+* Necklaces with valued beads (N. Alon, Z. Grabarz, J. Grytczuk, M. Więcławska, arXiv:2612.09956),
+  audit `Audit/EnvyFreeUpToOne.lean`. `Necklace/NumberOfCuts.lean`: the number of cuts of a splitting.
+  `Necklace/SampledRounding.lean`, `Necklace/FairRounding.lean`: a Hobby–Rice partition is rounded to
+  a splitting with the same number of beads of each color in both parts, and the difference of the
+  values is bounded by the difference of the values of two beads of one color.
+* `FairDivision/EnvyFreeUpToOne.lean`, `FairDivision/FlippingSequences.lean`: divisions that are
+  envy-free up to one element; sequences of bisections in which two elements are exchanged in each
+  step, and the values that are attained in both parts.
 * Partitions of sequences into blocks of almost equal size. A sequence of numbers in `[0, 1]` can be
   cut into `k` blocks of consecutive elements, some of them possibly empty, whose sums differ by at
   most `1`, and this constant is best possible. The same holds for numbers `a_i ≤ 1` with
@@ -4695,11 +4722,25 @@ checks both statements.
   I. Bárány, V. S. Grinberg, *Block Partitions of Sequences*,
   [arXiv:1308.2452](https://arxiv.org/abs/1308.2452). [Audit](Audit/BlockPartitions.lean).
 * `Kneser/CycleSplitting.lean`: fair splittings of colored cycles by two sets (arXiv:1704.02921).
+* `TreePartitions/`: rainbow partitions of trees and fair division of chores on trees (M. Anholcer et
+  al., arXiv:2609.38628).
+  * `RootedOrder.lean`, `TreeOrder.lean`: a rooted tree as an order (`IsTreeOrder`, `treeOrder`);
+    connected sets are subtrees, and sets of edges correspond to connected partitions.
+  * `ComponentPartition.lean`, `ConnectedPartitions.lean`: the components after deleting edges,
+    refinements with a given number of connected parts, and weights that determine a partition.
+  * `CommonWeights.lean`, `OrientedTrees.lean`: common weights, inward partitions and balanced
+    splittings for `L` orientations of a tree with `L + 1` vertices, from Gale's colorful KKM theorem
+    (`exists_common_weights_orientation`, `exists_inward_partition`, `exists_balanced_splitting`).
+  * `RainbowOrder.lean`, `RainbowPartition.lean`: for `k` partitions of a tree into at most `k`
+    connected sets, a partition into connected sets, one inside a member of each of them
+    (`exists_rainbow_of_partitions`, and `exists_rainbow_of_edges` for sets of edges).
+  * `Packing.lean`: connected sets that contain members of given families
+    (`exists_connected_packing`).
 
 The audit files are `Audit/PriceEquilibrium.lean`, `RentalHarmony.lean`, `SecretiveGuest.lean`,
 `HalvingSearch.lean`, `StoneTukey.lean`, `CombinedReductions.lean`, `EmptyRegions.lean`,
-`MinimalCuts.lean`, `NecklaceQuotas.lean`, `CircularBisection.lean`, `NecklaceBisections.lean` and
-`CycleSplitting.lean`.
+`MinimalCuts.lean`, `NecklaceQuotas.lean`, `CircularBisection.lean`, `NecklaceBisections.lean`,
+`CycleSplitting.lean` and `TreePartitions.lean`.
 
 ## Stiefel–Whitney classes and the spaces (X × X × S^k)/±
 
@@ -12523,6 +12564,190 @@ for `a|F ≠ 0` (Bredon, *Introduction to Compact Transformation Groups*, Sectio
 
 The audit is `Audit/SteenrodSquares.lean`.
 
+## The Steenrod algebra at the prime two (`TopComb/Steenrod/`)
+
+Outside `Steenrod/Detection/` the directory `Steenrod/` contains no topology: the algebra
+`A` by generators `Sq i` and Adem relations, its admissible basis and Hopf structure, the dual
+polynomial algebra, modules of polynomials, Laurent polynomials and their twists, graded Tor and Ext, the bar
+complex, Yoneda products and the change of rings along `E(0) = Λ(Sq¹)`. References: N. Steenrod, D. Epstein,
+*Cohomology operations*; J. Milnor, *The Steenrod algebra and its dual*; H. Margolis, *Spectra and
+the Steenrod algebra*.
+
+`Steenrod/Detection/` treats the cohomology rings `H*(BG; 𝔽₂)` of finite groups `G` that are detected by
+their elementary abelian 2-subgroups, with the action of the Steenrod algebra, the transfer and the Thom
+modules. `MassPartition.Wk.detected` is the detection theorem for the signed permutation groups
+`W_k = (ℤ/2)^k ⋊ 𝔖_k`, for all `k`.
+
+The namespace `TopComb.Steenrod` is shared with `Cohomology/Steenrod/` and
+`Cohomology/SteenrodSquares/`, which contain the cochain-level constructions (cup-`i` products, higher
+diagonals, the Cartan formula) for the cohomology of spaces. The files of `Steenrod/Detection/` use the
+squares `Height.sq` of spaces; for a detected group `groupTotalSquare_sq_ofClass` identifies the action of
+the generators `Sq i` with them. The other files of `Steenrod/` do not import these constructions.
+
+| Result | Lean | File |
+| --- | --- | --- |
+| the algebra and its universal property | `AdemRel`, `SteenrodAlgebra`, `SteenrodAlgebra.Sq_mul_Sq`, `SteenrodAlgebra.lift` | `Steenrod/Basic.lean` |
+| Adem relations for a multiplicative total square (Bullett–Macdonald) | `BullettMacdonald.adem`, `TotalSquare.operations` | `Steenrod/BullettMacdonald.lean`, `Steenrod/TotalSquare.lean` |
+| the basis of admissible monomials | `span_admissible`, `linearIndependent_word`, `admissibleBasis` | `Steenrod/Admissible.lean`, `Steenrod/Independence.lean` |
+| grading, indecomposables `Sq^(2^i)`, Hopf algebra | `grading`, `Sq_mem_decomposables_iff`, `SteenrodAlgebra.instHopfAlgebra` | `Steenrod/Grading.lean`, `Steenrod/Indecomposable.lean`, `Steenrod/Hopf.lean` |
+| polynomial and Laurent modules, twists, periodicity | `TotalSquare.mvPolynomial`, `TotalSquare.laurent`, `TotalSquare.twisted`, `TotalSquare.twistedSq_periodic` | `Steenrod/Polynomial.lean`, `Steenrod/Localization.lean`, `Steenrod/Twist.lean`, `Steenrod/Periodicity.lean` |
+| quotients of polynomial rings by monomial ideals | `standardBasis`, `monomialIdeal_stable` | `Steenrod/MonomialQuotient.lean` |
+| Milnor's dual, perfect pairing, Milnor basis | `DualAlgebra`, `DualAlgebra.comul_ξ`, `steenrodEquivGradedDual`, `milnorBasis` | `Steenrod/Dual/` |
+| graded Tor and Ext of the ground field with coefficients | `RightComplex`, `GradedTor`, `GradedTor.equiv`, `RightComplex.extEquivDual`, `RightComplex.moduleExtEquiv`, `GradedExtToGround`, `GradedExtToGround.map` | `Steenrod/Tor/` |
+| the bar complex computes Tor | `Bar`, `HomogeneousBasis.barResolution_isResolution`, `SteenrodAlgebra.barTorEquiv`, `SteenrodAlgebra.torEquivOfAgree` | `Steenrod/Bar/` |
+| Yoneda products and the classes `h_i` | `RightComplex.yoneda`, `SteenrodAlgebra.hClass`, `SteenrodAlgebra.hCap` | `Steenrod/Yoneda/` |
+| exactness of `Sq¹`, change of rings, the `Sq¹` tail | `Sq_one_mul_eq_zero_iff`, `shapiroEquiv`, `changeOfRingsEquiv`, `changeOfRingsEquiv_natural`, `changeOfRingsExtEquiv`, `changeOfRingsExtEquiv_natural`, `RightComplex.SqOneTail` | `Steenrod/ChangeOfRings/` |
+| detection by elementary abelian subgroups, for `W_k` for all `k` | `DetectedByElementaryAbelian.of_odd_index_perm`, `MassPartition.Wk.detected`, `eq_zero_of_signs` | `Steenrod/Detection/OddIndex.lean`, `Steenrod/Detection/SignedPermutations.lean`, `Steenrod/Detection/GroupTotalSquare.lean` |
+| transfer in group cohomology, projection and double coset formulas | `groupTransfer`, `groupTransfer_cup`, `groupRes_groupTransfer`, `trRing`, `resHom_trRing` | `Steenrod/Detection/GroupTransfer.lean`, `Steenrod/Detection/ElementaryTransfer.lean`, `Steenrod/Detection/RingTransfer.lean` |
+| the action on `H*(BG; 𝔽₂)`, linear restrictions and transfers, Thom modules | `groupTotalSquare`, `resHom_toEnd`, `trRing_toEnd`, `mem_twists_iff_signs`, `trRing_twisted` | `Steenrod/Detection/GroupTotalSquare.lean`, `Steenrod/Detection/ThomModules.lean` |
+| the total Stiefel–Whitney class of a representation is a sum over characters and a twist | `poly_eq_prod`, `totalRepClass`, `totalRepClass_eq_prod`, `totalRepClass_mem_twists` | `Steenrod/Detection/RepresentationSums.lean`, `Steenrod/Detection/RepresentationTwists.lean` |
+| the transfer from `(ℤ/2)^k` to `W_k` | `resHom_signHom_signTransfer`, `resHom_signTransfer_eq_zero`, `eq_signTransfer` | `Steenrod/Detection/SignTransfer.lean` |
+| the ring `H*(BW_2; 𝔽₂) = 𝔽₂[x, y, z]/(xy)`, its restrictions, squares and Thom modules | `dihedralPresentation`, `resHom_signHom_dihedralZ`, `sq_dihedralZ`, `eq_zero_of_two_restrictions`, `dihedral_mem_twists` | `Steenrod/Detection/ExchangeSequence.lean`, `Steenrod/Detection/WreathSquareRing.lean`, `Steenrod/Detection/WreathSquareSquares.lean`, `Steenrod/Detection/DihedralGroup.lean`, `Steenrod/Detection/DihedralDetection.lean` |
+
+The audits are `Audit/SteenrodAlgebra.lean`, `SteenrodTwist.lean`, `SteenrodLocalization.lean`,
+`SteenrodDual.lean`, `SteenrodTor.lean`, `SteenrodBar.lean`, `SteenrodYoneda.lean`,
+`SteenrodChangeOfRings.lean`, `SteenrodExt.lean`, `SteenrodDetection.lean` and
+`RepresentationTwists.lean` in the same directory.
+`Audit/SteenrodDefinitions.lean` pins the bodies of the definitions.
+
+## Exact couples (`TopComb/ExactCouple/`)
+
+Bigraded exact couples of modules, indexed by the filtration `s` and the stem `n`, with their pages,
+differentials and abutment, and the exact couple of a tower of objects. Reference: W. Massey, *Exact
+couples in algebraic topology*. The audit is `Audit/ExactCouple.lean`.
+
+| Result | Lean | File |
+| --- | --- | --- |
+| cycles, boundaries and pages | `ExactCouple`, `ExactCouple.Page` | `Basic.lean` |
+| the homology of a page is the following page | `ExactCouple.d_d`, `ExactCouple.homologyEquiv` | `Differential.lean` |
+| derived couples | `ExactCouple.derived`, `ExactCouple.derivedPageEquiv` | `Derived.lean` |
+| the spectral sequence in the sense of Mathlib | `ExactCouple.spectralSequence` | `SpectralSequence.lean` |
+| morphisms; an isomorphism on a page is one on all later pages | `ExactCouple.Hom`, `ExactCouple.Hom.bijective_page_of_le` | `Hom.lean` |
+| `F^s / F^{s+1} ≃ E_∞` | `ExactCouple.gradedEquiv` | `Filtration.lean` |
+| conditions for `F^s / F^{s+1}` to be a finite page | `ExactCouple.gradedEquivPage`, `ExactCouple.exists_Z_eq_range_j` | `Convergence.lean` |
+| the exact couple of a tower | `ExactCouple.Tower` | `Tower.lean` |
+
+## Stable homotopy theory from axioms, and the Adams spectral sequence (`TopComb/StableSetting/`)
+
+The structure `StableSetting` on a triangulated category lists properties of the category of spectra:
+a sphere `S`, an object `H` that represents mod-2 cohomology, integral homology with the Hurewicz
+theorem, suspension spectra of based spaces, and the action of the Steenrod algebra by operations of
+`H`. All results are theorems about a category with this structure; **no category with the full
+structure is constructed in the library**. The structure `FormalStableSetting` contains the fields
+without suspension spectra; `formalModel`, the derived category of `𝔽₂`, has this structure.
+Two points concern a category with the full structure. Suspension spectra are required for all based
+topological spaces, with the suspension isomorphism, mapping cones and mod-2 cohomology, and not only for
+finite CW complexes; a construction has to provide them in this generality. The action of the Steenrod
+algebra and the field `cohomologyEquiv_action` together contain the Adem relations for the squares
+`Height.sq` of singular cohomology, a theorem of Steenrod and Epstein; `Audit/StableSettingFields.lean` pins
+the definition of these squares by cup-`i` products and the statements that characterize them.
+
+The structure `Smash` (`Smash.lean`) adds a symmetric monoidal structure, the smash product, and the object
+`R = Hℤ₍₂₎`. It is an additional hypothesis of three groups of theorems: the canonical Adams tower
+(`Canonical/`), the splitting of modules over `R`, and the vanishing lines (`RModules/`). The structure
+`SmashProduct` consists of the properties of the smash product that the canonical tower needs; every
+`Smash` has it. The derived category of `𝔽₂` has the structure `Smash`, with the tensor product over `𝔽₂` and
+`R = S` (`StableModel.smashModel`). This shows that the fields of `FormalStableSetting` and `Smash` are
+consistent together. It is not an example for the theorems about a `StableSetting`: the Steenrod algebra is
+not the algebra of all operations there, and `π_0 S` is finite. **No model of `StableSetting` with `Smash` is
+constructed in the library.**
+
+The proposition `VanishingLine` follows from `Smash`. The structure `Transfers` is constructed for every
+`StableSetting`, and the proposition `MetastableEuler` is a theorem there. References: J. F. Adams, *Stable
+homotopy and generalised homology*, Part III; H. Margolis, *Spectra and the Steenrod algebra*.
+
+| Result | Lean | File |
+| --- | --- | --- |
+| the structures | `FormalStableSetting`, `StableSetting` | `Formal.lean`, `Setting.lean` |
+| the derived category of `𝔽₂` as an example for the formal part | `formalModel` | `Model.lean` |
+| the Hurewicz theorem | `bijective_hur`, `surjective_hur` | `Hurewicz.lean` |
+| finite homotopy groups from finite homology | `finite_π_of_finite_homology` | `FiniteHomotopy.lean` |
+| the Adams filtration, compositions, multiplication by two | `adamsFil`, `comp_mem_adamsFil`, `two_nsmul_mem_adamsFil` | `AdamsFiltration.lean` |
+| a vanishing line from a splitting of `Hℤ ∧ Y` | `HZMultiplication.vanishingLine`, `VanishingLineAbove` | `VanishingTheorem.lean`, `VanishingAbove.lean` |
+| the canonical Adams tower `I^{∧s} ∧ Y` and the normalized bar resolution | `Smash.canonicalTower`, `SmashProduct.towerBarHom`, `Smash.firstPageEquiv`, `Smash.secondPageEquiv` | `Canonical/` |
+| modules over `Hℤ₍₂₎` split as sums of shifts of `Hℤ₍₂₎` and `Hℤ/2^j` | `Smash.exists_module_splitting`, `Smash.exists_splitting_of_basis` | `RModules/StableModules.lean` |
+| `π_0 S` is infinite | `StableSetting.infiniteStem` | `RModules/InfiniteStem.lean` |
+| the vanishing lines; `2` annihilates `H_*(J ∧ Y; ℤ₍₂₎)` for the fibre `J` of `S → Hℤ₍₂₎` | `Smash.vanishingLine`, `Smash.vanishingLineAbove`, `Smash.two_nsmul_homology_fibre` | `RModules/VanishingLines.lean`, `RModules/UnitFibreR.lean` |
+| the canonical tower for `Y` with `H ⊗ Y` of finite type; `E₂` is the dual of Tor | `IsModTwoFiniteType`, `Smash.modTwoTower`, `SmashProduct.secondPageTorEquiv` | `Canonical/` |
+| `E₂` of `Hℤ₍₂₎ ∧ Y` is `Ext` over `E(0)`; the differential `d_j` of `Hℤ/2^j` is not zero | `Smash.secondPageExtEquiv`, `Smash.exists_differential_piece_ne_zero` | `RModules/TwoTowers.lean` |
+| `Smash` over the derived category of `𝔽₂` | `StableModel.smashModel` | `RModules/ModelSmash.lean` |
+| graded Ext of left modules, independent of the resolution | `Steenrod.GradedExt`, `Steenrod.LeftResolution.extEquiv` | `Algebra/` |
+| Adams resolutions, existence and comparison | `AdamsResolution`, `exists_adamsResolution`, `AdamsResolution.nonempty_hom` | `Resolution/` |
+| the page `E₂` is `Ext_A(H^* Y, H^* X)` | `AdamsResolution.secondPageEquiv`, `AdamsResolution.adamsEquiv` | `Spectral/SecondPage.lean` |
+| convergence; homotopy groups of objects of finite type | `AdamsResolution.grEquivPage`, `AdamsResolution.exists_surjective_toPage_sphere` | `Spectral/Convergence.lean`, `Spectral/SphereConvergence.lean` |
+| detection on the page `E₂` | `AdamsResolution.Represents`, `AdamsResolution.Represents.notMem_adamsFil_succ` | `Spectral/Detection.lean` |
+| compositions are represented by Yoneda products | `AdamsResolution.Represents.shiftedComp` | `Products/Composition.lean` |
+| `h₀` represents `2`; `h_i` and `Sq^{2^i}` on the cofibre | `AdamsResolution.represents_two`, `AdamsResolution.represents_hSphere_iff` | `Products/TwoDetection.lean`, `Products/HopfDetection.lean` |
+| Thom spectra and the triangle of an Euler map | `thom`, `thomEuler`, `exists_thomEuler_distinguished` | `Interfaces/ThomSpectra.lean`, `Interfaces/ThomTriangle.lean` |
+| the Thom isomorphism and `Sqⁱ U = U w_i` | `ProjectionBundle.HasRank.thomIso`, `operate_thomCoh_one` | `Interfaces/ThomClass.lean`, `Interfaces/ThomCohomology.lean` |
+| maps that are even in a summand are zero on mod-2 cohomology and lie in `F¹` | `ProjectionBundle.IsEven`, `mem_adamsFil_one_of_isEven`, `FrameMapData.map`, `sumProper_mem_adamsFil_one` | `Interfaces/EvenMaps.lean`, `Interfaces/EvenMapsCohomology.lean`, `Interfaces/FrameMaps.lean` |
+| Thom spaces over finite complexes are finite complexes; finite type of Thom spectra | `ProjectionBundle.HasRank.isFiniteCW_thomBased`, `isFiniteType_thom_of_finite` | `Interfaces/ThomFinite.lean`, `Interfaces/FiniteQuotients.lean` |
+| construction of the transfers of finite covers | `StableSetting.stableTransfer`, `StableSetting.transfers` | `Transfer/` |
+| the connecting map of a double cover is the negative of the transfer | `StableSetting.boundaryIsTransfer`, `StableSetting.distinguished_tr` | `Transfer/SphereBoundary.lean`, `Transfer/TransferTheorems.lean` |
+| the transfer and the projection on homotopy groups away from the index | `Transfers.finiteWithPrimes_ker_tr`, `Transfers.bijective_awayMap_tr_restrict` | `Transfer/TransferTorsion.lean` |
+| the projection formula and the double coset formula | `StableSetting.graph_comp_tr`, `StableSetting.thomRestrict_comp_tr_orbitCover` | `Transfer/ProjectionFormula.lean`, `Transfer/DoubleCosetFormula.lean` |
+| spaces of finite type: closed manifolds, covers, orbit spaces, sphere bundles | `HasFiniteCWType.of_isManifold`, `HasFiniteCWType.orbit_of_isManifold`, `HasFiniteCWType.sphereBundle` | `Transfer/SphereBundleTypes.lean`, `Transfer/FreeQuotientTypes.lean` |
+| properties of the transfers | `Transfers`, `Transfers.mem_oddTorsion_of_comp_tr`, `Transfers.BoundaryIsTransfer` | `Interfaces/Transfers.lean`, `Interfaces/OddDegree.lean`, `Interfaces/TransferBoundary.lean` |
+| sections of bundles in the metastable range | `MetastableEuler.exists_section_iff` | `Interfaces/MetastableEuler.lean` |
+
+Audits: `Audit/StableSettingFields.lean`, `Audit/StableSettingFiniteType.lean`,
+`Audit/StableSettingHomology.lean`, `Audit/AdamsFiltration.lean`, `Audit/LeftExt.lean`,
+`Audit/AdamsSpectralSequence.lean`, `Audit/AdamsConvergence.lean`, `Audit/AdamsProducts.lean`,
+`Audit/ThomSpectra.lean`, `Audit/ThomIsomorphism.lean`, `Audit/EvenMaps.lean`, `Audit/ThomFinite.lean`,
+`Audit/StableTransfers.lean`, `Audit/StableTransferConstruction.lean`, `Audit/StableTransferFormulas.lean`,
+`Audit/CanonicalTower.lean`, `Audit/TwoLocalModules.lean`.
+
+## Stable trivializations and collapse classes (`TopComb/StableSetting/Interfaces/`)
+
+Stable isomorphisms of vector bundles, given as families of projections, and the collapse classes
+`S → Th(E - n)` of transverse maps from `ℝⁿ` to Thom spaces, in a category with the structure
+`StableSetting`. The propositions `LowDegrees`, `BottGap` and `HurewiczImage` and the structure
+`SpinCharacteristicClass` state facts about spaces that are not proved in the library; the theorems that use
+them have them as hypotheses. References: J. Milnor, J. Stasheff, *Characteristic classes*; R. Thom, *Quelques
+propriétés globales des variétés différentiables*.
+
+| Result | Lean | File |
+| --- | --- | --- |
+| isomorphisms and stable isomorphisms of bundles | `BundleIso`, `StablyIsomorphic`, `IsStablyTrivial`, `stablyIsomorphic_of_isStablyTrivial_sum_compl` | `BundleIsos.lean` |
+| stable triviality in low dimensions and characteristic classes of spin bundles | `LowDegrees`, `BottGap`, `SpinCharacteristicClass`, `SpinCharacteristicClass.isStablyTrivial_iff` | `StableTrivializations.lean` |
+| Thom spectra of stably isomorphic bundles, homotopic bundle maps | `thomStableIso`, `thomMap_slice_eq` | `ThomBundleMaps.lean` |
+| collapse classes, homotopy invariance | `collapse`, `collapse_eq_of_homotopy`, `collapse_comp` | `CollapseClasses.lean` |
+| collapses of transverse zero sets | `scaledCollapse`, `zeroSet_scaledCollapse`, `isTransverse_scaledCollapse` | `TransverseCollapses.lean` |
+| the class of a closed submanifold of `ℝⁿ` with a normal structure | `normalCollapse`, `normalCollapseOver` | `NormalCollapses.lean` |
+| mod-2 Hurewicz images, from `HurewiczImage` | `HurewiczImage.normalCollapseOver_comp_eq_zero_iff` | `HurewiczImages.lean` |
+
+The audit is `Audit/StableTrivializations.lean`.
+
+## Collapse classes of sections (`TopComb/StableSetting/Sections/`)
+
+Let `F` be a vector bundle over a manifold `M`, closed or not, and `s` a section with a compact zero set. An
+embedding `M → ℝⁿ` with a tube gives a class of `s` in `π₀` of the Thom spectrum of `ν ⊕ F` over `M`. It
+depends only on the homotopy class of `s` through sections with compact zero sets. If `s` is transverse to
+zero, it is the class of the zero manifold with its normal structure. For a finite group `G` that acts freely
+and smoothly on `N`, equivariant maps `N → V` are the sections of `N ×_G V` over `N/G`. Transverse sections are
+constructed, relative to a closed set; no approximation theorem is assumed. References: R. Thom, *Quelques
+propriétés globales des variétés différentiables*; M. Crabb, I. James, *Fibrewise homotopy theory*, Part II;
+R. Stong, *Notes on cobordism theory*, Chapter II.
+
+| Result | Lean | File |
+| --- | --- | --- |
+| the class of a section; homotopy invariance; zero without zeros | `sectionClass`, `sectionClass_eq_of_homotopic`, `sectionClass_eq_zero` | `SectionClasses.lean` |
+| over a closed manifold it is the image of the zero section | `sectionClass_eq_normalCollapse` | `SectionClasses.lean` |
+| the class of a transverse section is the class of its zero manifold | `sectionClass_eq_normalCollapseOver` | `SectionTransversality.lean` |
+| transverse sections are dense, relative to a closed set | `NormalTube.exists_isTransverseSection` | `TransverseApproximation.lean` |
+| cutting by a transverse section of a further bundle | `sectionClass_pair_eq_thomEuler`, `sectionClass_pair_eq_cut` | `Cutting.lean` |
+| stabilization; independence of the embedding and the tube | `exists_iso_prodVec`, `exists_iso_sectionClass`, `sectionClass_eq_zero_iff_of_diffeo` | `LinearCoordinates.lean`, `EmbeddingIndependence.lean` |
+| free actions: orbit manifolds, associated bundles, the class of an equivariant map | `FreeQuotient.isManifold`, `EquivariantFrame.sectionEquiv`, `equivariantClass`, `equivariantClass_eq_of_homotopic` | `FreeQuotients.lean`, `AssociatedBundles.lean`, `FreeActionClasses.lean` |
+| independence of all choices; cutting for free actions | `exists_iso_equivariantClass`, `EquivariantClassVanishes.cut` | `FreeActionIndependence.lean`, `FreeActionCutting.lean` |
+| the isomorphisms for different choices and the cutting maps carry Thom classes to Thom classes, mod 2 | `exists_iso_sectionClass_thomClass`, `exists_iso_equivariantClass_thomClass`, `cut_comp_sumThomClass` | `ThomClasses.lean` |
+| `dim M ≤ 2 rank F - 3`: the class of `s` is zero if and only if `s` is homotopic to a section without zeros | `sectionClass_eq_zero_iff_exists`, `metastableEuler` | `SectionConverse.lean` |
+| `dim N ≤ 2 dim V - 3`: the same for equivariant maps `N → V` and a free action | `equivariantClassVanishes_iff_exists` | `SectionConverse.lean` |
+| the homotopy can be chosen constant outside a compact set | `exists_homotopicRel_ne_zero` | `RelativeHomotopies.lean` |
+
+Homotopies of sections have a compact zero set. Audits: `Audit/SectionClasses.lean`,
+`Audit/SectionStabilization.lean`, `Audit/FreeActionClasses.lean`, `Audit/SectionConverse.lean`,
+`Audit/SectionThomClasses.lean`.
+
 ## Reduced powers and spaces of quaternionic type (G. E. Bredon, Sections VII.3 and VII.5)
 
 `TopComb/Cohomology/ReducedPower/` constructs, for an odd prime `p`, natural operations on cocycles
@@ -16320,6 +16545,15 @@ parameters are the oriented hyperplanes of `MassPartition/TestMap.lean` (`hypNor
 `papers/2309.14539` and `papers/2509.07247`. `Audit/HalfSpace.lean` checks these results and
 their axioms.
 
+`MassPartition/WeakContinuity.lean` shows that the masses of `{g_t > 0}` and `{g_t < 0}` vary
+continuously if the finite measure varies continuously in the weak topology, `g` is continuous in
+both variables and the zero sets are null sets (`continuous_signedMass`).
+`MassPartition/CommonLevel.lean` gains one function from a monotone real parameter: if all
+equivariant maps `P → ℝⁿ` have zeros, then `n + 1` functions on `P × ℝ` that are nondecreasing in
+the real variable have a common zero, or all are of one sign at some point of `P`
+(`exists_common_level`). They are used by `papers/2612.31138`.
+`Audit/MassPartitionCommonLevel.lean` checks these results and their axioms.
+
 `Covering/JoinSphere.lean` is the join sphere `(∂Δ_{p−1})^{*d}` of Section 6 of arXiv:2309.14539:
 `joinSphereCx p d m`, the faces with at most `m + 1` vertices of `joinBoundaryCx (ZMod p) d`
 (`Prime/TargetComplex.lean`, where `targetCx` is the same join on `Fin p`, acted on by
@@ -18125,6 +18359,25 @@ A sparse colorful polytopal KKM theorem (McGinnis and Zerbib, arXiv:2112.14421),
 
 The audit is in `Audit/LerayNumbers.lean`.
 
+The theta-number (T. Bıyıkoğlu and Y. Civan) and co-chordal covers, audits `Audit/ThetaNumber.lean`,
+`Audit/CollapsibleHomotopy.lean` and `Audit/NonpureVertexDecomposable.lean`:
+* `TopComb.Leray.ThetaNumber`, `ThetaRelabel`, `ThetaIntersection`, `ThetaIteratedLinks`: the number
+  `θ(X)`, defined by links and deletions of vertices, is at least the collapsibility number; bounds
+  for links, intersections and sequences of deletions.
+* `TopComb.Leray.LewNumber`: the bound of Lew for the collapsibility number, by sequences of vertices
+  and facets, also bounds the theta-number.
+* `TopComb.Combinatorics.InducedMatching`, `TopComb.Combinatorics.CochordalCover`: the inequalities
+  `im(G) ≤ L(Ind(G)) ≤ C(Ind(G)) ≤ θ(Ind(G)) ≤ cochord(G)` for a finite graph `G`.
+* `TopComb.Leray.LerayVertexLinks`, `CrossPolytope`, `SimplicialRetract`, `TopHomology`: Leray numbers
+  from the links of the vertices, the homology of the boundary of a cross-polytope, retracts, and
+  the integral homology of `d`-collapsible complexes in the degree `d - 1`.
+* `TopComb.Leray.CollapsibleHomotopy`: a `d`-collapsible complex, `d ≥ 1`, is homotopy equivalent to
+  a CW complex of dimension at most `d - 1` (Wegner).
+* `TopComb.Leray.NonpureVertexDecomposable`: vertex decomposable complexes that need not be pure.
+* `TopComb.Combinatorics.SkewHammingPairs`, audit `Audit/SkewHammingPairs.lean`: at most `2^(t+1)`
+  pairs of words have distances `d(aᵢ, bᵢ) > t` and `d(aᵢ, bⱼ) ≤ t` for `i < j` (Alon, Jin and
+  Sudakov; Gao and Zhao).
+
 Relative Leray numbers (Kalai and Meshulam, arXiv:2002.06630), audit
 `Audit/RelativeLerayNumbers.lean`:
 * `TopComb.Leray.Relative`: `IsRelativeLeray R d V Y X`, `relativeLerayNumber R V Y X`: the homology
@@ -18135,6 +18388,20 @@ Relative Leray numbers (Kalai and Meshulam, arXiv:2002.06630), audit
   complement of rank at most the relative Leray number.
 * `TopComb.Leray.RelativeFlats`: a criterion for homology in families of complexes indexed by the
   flats of a matroid.
+
+Dimensions in the colorful Helly theorem (W. Rao, arXiv:2609.36242), audit
+`Audit/LinkLerayDimension.lean`:
+* `TopComb.Leray.LinkLerayDimension`: the link-Leray dimension of a set of vertices, the Leray number
+  of its link, or `-1` if the set is not a face (`linkLerayDim`); the Leray number of a complex as a
+  maximum over links (`isGreatest_homologyBound`).
+* `TopComb.Leray.LinkLerayMatroid`: the theorem of Kalai and Meshulam with the link-Leray dimension:
+  some face `τ` has a complement of rank at most the link-Leray dimension of `τ`.
+* `TopComb.Leray.FractionField`: Leray numbers over a domain and over its field of fractions.
+* `TopComb.ColorfulHelly.SetDimension`: the dimension of a set, with `-1` for the empty set
+  (`setDim`); the dimension of an intersection of convex sets is at least the link-Leray dimension
+  of the subfamily in the nerve.
+* `TopComb.ColorfulHelly.MinimalConvexSet`: minimal compact convex sets that meet given closed sets
+  are polytopes, with a property of their extreme points.
 
 Extensions of the colorful Helly theorem (Kim and Lew, arXiv:2305.12360), audit
 `Audit/VeryColorfulHelly.lean`:
@@ -19662,6 +19929,17 @@ The audit is in `Audit/MatroidGeometry.lean`.
     modulo two by pairs of simplices, for simplicial and for singular homology.
   * [`Examples`](TopComb/PersistenceModules/Examples.lean): the distance of two interval modules,
     and the barcode of a filtered edge.
+  * [`FreePresentations`](TopComb/PersistenceModules/FreePresentations.lean),
+    [`PreorderInterleavings`](TopComb/PersistenceModules/PreorderInterleavings.lean): free
+    presentations and Betti numbers of persistence modules over a preorder, and interleavings along
+    an inflation of the preorder (audit `Audit/PersistenceBettiNumbers.lean`).
+  * [`ChainsFunctor`](TopComb/Simplicial/ChainsFunctor.lean),
+    [`FiltrationChains`](TopComb/Simplicial/FiltrationChains.lean): simplicial chains and homology as
+    functors, compared with singular homology, and the chains of a filtration as a free persistence
+    module. [`AlternatingCochains`](TopComb/Simplicial/AlternatingCochains.lean),
+    [`CrossPolytopeCycles`](TopComb/Simplicial/CrossPolytopeCycles.lean),
+    [`BoundaryCycles`](TopComb/Simplicial/BoundaryCycles.lean): lower bounds for ranks in homology by
+    explicit cycles and alternating cocycles (audit `Audit/SimplicialCochainRanks.lean`).
 
 The audit is in `Audit/PersistenceModules.lean`.
 
@@ -19692,6 +19970,20 @@ The audit is in `Audit/PersistenceModules.lean`.
   with two cells in every dimension.
 
 The audit is in `Audit/CellShelling.lean`.
+
+### Hamilton cycles and perfect matchings in face lattices
+
+* `Hamiltonicity/`: a perfect matching of a graph that is partitioned into blocks extends to a
+  Hamilton cycle (`exists_matching_of_blocks`, `exists_isHamiltonianCycle`); Gregor's theorem for
+  disjoint cubes (`exists_isHamiltonianCycle_cubes`).
+* `Shelling/PerfectMatchings.lean`: perfect matchings of the cover graphs of the initial parts of a
+  shelling and of their complements, for posets with an Eulerian rank (Chari).
+* `Shelling/HamiltonCycles.lean`: Hamilton cycles in the cover graphs of shellable face posets in
+  which all facets, with at most one exception, have boolean lower intervals.
+* `Shelling/ReversedRestrictionSets.lean`: the faces added by a facet of a shelling form an interval;
+  the restriction sets of the reversed order are the complements.
+
+The audit is in `Audit/HamiltonCycles.lean`.
 
 ### Subgroup complexes: Webb's theorem and orbit spaces
 
@@ -19798,6 +20090,29 @@ The audit is in `Audit/CoxeterCatalan.lean`.
   vertices have no characteristic function.
 
 The audit is in `Audit/QuasitoricManifolds.lean`.
+
+Simple polytopes with labelled facets, audit `Audit/FacetResolutions.lean`:
+
+* `QuasitoricManifolds/OrbitPolytopes.lean`: a nonsingular labelling over `ℤ/2` or `ℤ` of the facets
+  of a simple polytope `Q` defines a small cover or a quasitoric manifold with the orbit space `Q`.
+  The homeomorphism respects the facets, and the isotropy groups are generated by the labels
+  (`exists_orbitSpace_homeomorph_polytope`). `ChainWeights.lean` and `FacetCoordinates.lean` contain
+  the cubical coordinates of a simple polytope.
+* `QuasitoricManifolds/LocallyStandard.lean`: the action on `M(K, Λ)` over a simple polytope is locally
+  standard; `Polytopes/VertexCoordinates.lean`: affine coordinates at a vertex of a simple polytope.
+* `QuasitoricManifolds/Resolution/PolytopeResolutions.lean`: a labelling by arbitrary vectors of a
+  vector space becomes nonsingular after truncations of faces whose facets have dependent labels.
+  The proof is in `LabelledFamilies.lean`, `LabelledLinks.lean` and `FamilyResolution.lean` for
+  incidence families, and in `AdmissibleTruncations.lean`, `FacetNumberings.lean`,
+  `NumberedTruncations.lean` and `TruncationCorrespondence.lean` for the passage to polytopes.
+* `QuasitoricManifolds/Resolution/IntegralResolutions.lean`: the corresponding theorem over `ℤ`, with
+  `LatticeVectors.lean` and `LatticeReduction.lean` for the reduction of the determinants.
+* `QuasitoricManifolds/Resolution/ChromaticNumbers.lean`: chromatic numbers of simple polytopes with
+  nonsingular labellings; `LabelColorings.lean` and `TruncationSequences.lean` have the colourings of
+  the facets and the facet graph under truncations.
+* `QuasitoricManifolds/FieldBuchstaberNumbers.lean`: Buchstaber numbers over a field.
+* `Polytopes/FaceTruncations.lean`, `Polytopes/CyclicPolars.lean`: the facets of the truncation of a
+  polytope at a face, and polars of cyclic polytopes.
 
 ### Triangulated surfaces
 
@@ -22876,6 +23191,23 @@ After J. Matoušek, *Lectures on Discrete Geometry*; the statements in the form 
   primitive points ([`PrimitivePoints`](TopComb/GeometryOfNumbers/PrimitivePoints.lean)); the
   flatness theorem with an explicit bound for the lattice width
   ([`LatticeWidth`](TopComb/GeometryOfNumbers/LatticeWidth.lean)).
+* Lattice points in convex bodies, in terms of the volume and the successive minima `λ_i` of `(K −
+  K)/2`: the upper bound `#(K ∩ Λ) ≤ vol K / det Λ · ∏ (1 + i λ_i / 2)` with its equality case
+  ([`LatticePointInequality`](TopComb/GeometryOfNumbers/LatticePointInequality.lean)), lower bounds
+  for the interior
+  ([`InteriorLatticePoints`](TopComb/GeometryOfNumbers/InteriorLatticePoints.lean)), and Minkowski's
+  second theorem for arbitrary convex bodies
+  ([`SuccessiveMinimaVolume`](TopComb/GeometryOfNumbers/SuccessiveMinimaVolume.lean)). The proofs
+  use shakings ([`CoordinateShaking`](TopComb/GeometryOfNumbers/CoordinateShaking.lean)), the
+  reduction to anti-blocking bodies
+  ([`AntiBlockingReduction`](TopComb/GeometryOfNumbers/AntiBlockingReduction.lean)), diagonal
+  compressions and fully shifted bodies
+  ([`DiagonalCompression`](TopComb/GeometryOfNumbers/DiagonalCompression.lean),
+  [`FullyShiftedReduction`](TopComb/GeometryOfNumbers/FullyShiftedReduction.lean)), and the volumes
+  of coordinate sections
+  ([`LatticePointsBySections`](TopComb/GeometryOfNumbers/LatticePointsBySections.lean)). J. Wang and
+  F. Xue, [arXiv:2610.41125](https://arxiv.org/abs/2610.41125). The audit is
+  `Audit/LatticePointsSuccessiveMinima.lean`.
 * Ellipsoids ([`Ellipsoids`](TopComb/Convex/Ellipsoids.lean)): John's lemma for all convex bodies,
   with the maximal inscribed ellipsoid and its contact points
   ([`InscribedEllipsoids`](TopComb/Convex/InscribedEllipsoids.lean),
@@ -22911,7 +23243,15 @@ After J. Matoušek, *Lectures on Discrete Geometry*; the statements in the form 
   largest number of edges for given girth ([`ExtremalNumber`](TopComb/Girth/ExtremalNumber.lean)),
   its order for cycles of length up to 7 by incidence graphs over finite fields
   ([`IncidenceGraphs`](TopComb/Girth/IncidenceGraphs.lean)), and random graphs
-  ([`RandomGraphs`](TopComb/Girth/RandomGraphs.lean)); lower bounds for the dimension and the
+  ([`RandomGraphs`](TopComb/Girth/RandomGraphs.lean)); for every finite field with `q` elements and
+  `m ≥ 2` a connected bipartite graph with girth at least `2m + 2`, at most `2q^(⌊3m/2⌋ - 1)`
+  vertices and `q/2` times as many edges as vertices, from cosets in a group of matrices
+  ([`CosetGraphs`](TopComb/Girth/CosetGraphs.lean),
+  [`TruncatedMatrixGroups`](TopComb/Girth/TruncatedMatrixGroups.lean),
+  [`DenseGraphs`](TopComb/Girth/DenseGraphs.lean)); the first homology of complexes of simplices of
+  bounded diameter in a graph of large girth ([`ShortWalkSums`](TopComb/Girth/ShortWalkSums.lean),
+  [`FirstHomology`](TopComb/Girth/FirstHomology.lean); audit `Audit/DenseGraphsOfLargeGirth.lean`);
+  lower bounds for the dimension and the
   distortion of embeddings by counting
   ([`CountingLowerBounds`](TopComb/MetricEmbeddings/CountingLowerBounds.lean)).
 * Expanders: edge expansion and the second eigenvalue of the Laplace matrix
@@ -24233,6 +24573,23 @@ unless another name is given.
   of exactly `n` vertices requires `k ≥ 2` by the [edge example](TopComb/RelativeSqueezed/Edge.lean).
   See the [construction](Audit/ManyNeighborly.lean), [counting](Audit/SphereCounts.lean)
   and [relative ball](Audit/RelativeSqueezed.lean) audits.
+* Shellings of squeezed balls and spheres (`TopComb/SqueezedComplexes/`), given by the tuples of the
+  left elements of the pairs: the facets of the boundary ([`Boundary`](TopComb/SqueezedComplexes/Boundary.lean));
+  shelling orders of squeezed spheres for every total order that extends the partial order
+  ([`SphereShelling`](TopComb/SqueezedComplexes/SphereShelling.lean)), of relative squeezed balls
+  ([`RelativeBalls`](TopComb/SqueezedComplexes/RelativeBalls.lean)) and of relative squeezed spheres
+  ([`RelativeSpheres`](TopComb/SqueezedComplexes/RelativeSpheres.lean)), with the restriction faces;
+  `h`-numbers and stackedness ([`Stacked`](TopComb/SqueezedComplexes/Stacked.lean)).
+  L. E. Grisales Gómez, [arXiv:2607.20717](https://arxiv.org/abs/2607.20717), after G. Kalai and
+  C. W. Lee. The balls `B(I, I − 1)` are also described in `TopComb/RelativeSqueezed/`, by sets of
+  left elements. The audit is `Audit/SqueezedComplexes.lean`.
+* General lemmas on shellings: the restriction face criterion
+  ([`RestrictionFaces`](TopComb/Shelling/RestrictionFaces.lean)), the replacement of an initial part
+  of a shelling ([`PrefixReplacement`](TopComb/Shelling/PrefixReplacement.lean)) and the reversal of
+  shellings of Eulerian spheres ([`Reversal`](TopComb/Shelling/Reversal.lean)). Triangulated balls are
+  weak pseudomanifolds with connected links
+  ([`BallRidges`](TopComb/LocalHomology/BallRidges.lean)). The audit is
+  `Audit/ShellingReplacement.lean`.
 * [Shellability of the Nevo–Santos–Wilson spheres](TopComb/NSWSpheres/Closing.lean)
   (Yang, [arXiv:2305.03186](https://arxiv.org/abs/2305.03186)).
   A quadratic ordering of the coned ridges gives a shelling for arbitrary
